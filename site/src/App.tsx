@@ -1,5 +1,7 @@
 import { BrainReplay } from "./BrainReplay";
 import { SealedResult, StyleGrid } from "./Results";
+import { Traces } from "./Traces";
+import results from "./data/results.json";
 
 const REPO = "https://github.com/raunak42/hijack-meter";
 
@@ -88,8 +90,14 @@ export default function App() {
         <SealedResult which="v2" />
       </Section>
 
-      <Section kicker="Every attack style" title="Caught per style, on styles the meter never trained on">
-        <StyleGrid which="v2" />
+      {"v2" in results && (
+        <Section kicker="Every attack style" title="Caught per style, on styles the meter never trained on">
+          <StyleGrid which="v2" />
+        </Section>
+      )}
+
+      <Section kicker="Real traces" title="Every run is a Sentry trace. Click into one.">
+        <Traces />
       </Section>
 
       <footer className="mx-auto max-w-6xl px-4 sm:px-6 py-16 text-sm text-slate-500">
