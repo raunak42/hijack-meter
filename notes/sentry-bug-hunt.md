@@ -9,3 +9,10 @@ Every oddity seen in Sentry (SDKs, UI, API, ingestion), with how to reproduce. G
 | 2026-12-19 | Python SDK 3.x | Two separate root spans in one process share one trace id unless `new_trace()` is called. Same as JS; by design, but the AI agent docs' examples (one `invoke_agent` per run) don't mention it, so batch agent runs collapse into one giant trace. | yes | docs gap | note |
 | 2026-12-19 | Python SDK 3.1 span streaming | Probes passed: exit without flush (10/10 spans), 2,000-span burst (2008/2008), 300 KB attribute stored whole, Hindi/emoji names/attrs/arrays intact, thread spans parented. No drops in stats_v2. | — | none | ruled out |
 | 2026-12-19 | Next target | Attacker-controlled text (injected emails) lands in gen_ai.* attributes and is rendered by Sentry's AI views (trace drawer, Conversations, AI Agents) and read by Seer. Check frontend rendering for unsafe HTML/markdown, and Seer for indirect prompt injection. Test only in own org with benign payloads; report privately (security@sentry.io / HackerOne), no public details before a fix. | — | — | dropped: security testing against sentry.io is out of scope for this project; if pursued, report privately to Sentry's security team, no testing by us |
+
+## 2026-12-19: root cause of the 'none of its logs' hint (finding 2)
+- 3.x has no default LoggingIntegration; `_logs_on` only checks logging/loguru integrations, never `sentry_sdk.logger`,
+  which always sends. Every app with tracing on that logs via sentry_sdk.logger gets told "none of its logs".
+- Unfixed on master (50e9654, 2026-12-18). Fix + 4 tests ready in sentry-fix/ (25/25 hint tests pass; 4 new fail on master).
+- Not submitted: CONTRIBUTING.md requires a human to review and test before a PR. Raunak to review and open it.
+- Seen, not ours: getsentry/sentry-python#8519 (init imports an app's agents.py), already reported.

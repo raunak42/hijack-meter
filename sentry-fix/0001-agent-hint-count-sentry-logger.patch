@@ -1,0 +1,125 @@
+From 617c795e6a283e86a1851078af4601a39f681c72 Mon Sep 17 00:00:00 2001
+From: raunak42 <raunak42@users.noreply.github.com>
+Date: Sat, 19 Dec 2026 02:50:52 +0530
+Subject: [PATCH] fix(agent-hint): Count logs sent with sentry_sdk.logger as on
+
+---
+ sentry_sdk/_agent_hint.py |  7 +++++++
+ sentry_sdk/logger.py      |  3 +++
+ tests/test_agent_hint.py  | 36 ++++++++++++++++++++++++++++++++++--
+ 3 files changed, 44 insertions(+), 2 deletions(-)
+
+diff --git a/sentry_sdk/_agent_hint.py b/sentry_sdk/_agent_hint.py
+index 296aeb2..02cab76 100644
+--- a/sentry_sdk/_agent_hint.py
++++ b/sentry_sdk/_agent_hint.py
+@@ -40,6 +40,9 @@ _exit_hook_registered = False
+ # What _write_coding_agent_hint can print at exit: one entry for each file that called
+ # init() with tracing or logs off.
+ _hints_at_exit: "List[Tuple[str, bool, bool, bool]]" = []
++# Set when the app sends a log with sentry_sdk.logger. Those logs reach Sentry whatever
++# the logging integrations are set to, so the exit hint must not call logs off.
++_sentry_logger_used = False
+ 
+ 
+ def _running_under_coding_agent() -> bool:
+@@ -172,6 +175,10 @@ def _write_coding_agent_hint() -> None:
+         else:
+             return
+ 
++        logs_on = logs_on or _sentry_logger_used
++        if tracing_on and logs_on:
++            return
++
+         codex = "codex" in (os.environ.get("AI_AGENT") or "").lower() or any(
+             os.environ.get(name) for name in ("CODEX_THREAD_ID", "CODEX_SANDBOX")
+         )
+diff --git a/sentry_sdk/logger.py b/sentry_sdk/logger.py
+index 677ddcb..1d6885a 100644
+--- a/sentry_sdk/logger.py
++++ b/sentry_sdk/logger.py
+@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING, Any
+ from sentry_conventions.attributes import ATTRIBUTE
+ 
+ import sentry_sdk
++import sentry_sdk._agent_hint
+ from sentry_sdk.utils import capture_internal_exceptions, format_attribute
+ 
+ if TYPE_CHECKING:
+@@ -68,6 +69,8 @@ def _capture_log(
+         with capture_internal_exceptions():
+             body = template.format_map(_dict_default_key(kwargs))
+ 
++    sentry_sdk._agent_hint._sentry_logger_used = True
++
+     sentry_sdk.get_current_scope()._capture_log(
+         {
+             "severity_text": severity_text,
+diff --git a/tests/test_agent_hint.py b/tests/test_agent_hint.py
+index 4d91ca6..f7b09ee 100644
+--- a/tests/test_agent_hint.py
++++ b/tests/test_agent_hint.py
+@@ -19,11 +19,12 @@ def run_app(tmp_path, monkeypatch, capsys):
+         monkeypatch.delenv(name, raising=False)
+     monkeypatch.setattr(sentry_sdk._agent_hint, "_hints_at_exit", [])
+     monkeypatch.setattr(sentry_sdk._agent_hint, "_exit_hook_registered", False)
++    monkeypatch.setattr(sentry_sdk._agent_hint, "_sentry_logger_used", False)
+     at_exit = []
+     monkeypatch.setattr(sentry_sdk._agent_hint.atexit, "register", at_exit.append)
+     app = tmp_path / "app.py"
+ 
+-    def run(env, init_args="", before_run=None, inits=1, dsn=AGENT_HINT_DSN):
++    def run(env, init_args="", before_run=None, inits=1, dsn=AGENT_HINT_DSN, body=""):
+         for name, value in env.items():
+             monkeypatch.setenv(name, value)
+         init = f"sentry_sdk.init(dsn={dsn!r}, {init_args})\n"
+@@ -31,7 +32,7 @@ def run_app(tmp_path, monkeypatch, capsys):
+             "import sentry_sdk\n"
+             "from sentry_sdk.integrations.logging import LoggingIntegration\n"
+         )
+-        app.write_text(imports + init * inits)
++        app.write_text(imports + init * inits + body)
+         if before_run:
+             before_run(app)
+ 
+@@ -121,6 +122,37 @@ def test_coding_agent_hint(run_app, env, init_args, hint):
+     assert SETUP_CHECKLIST_PATH in printed
+ 
+ 
++@pytest.mark.skipif(
++    sys.version_info < (3, 9), reason="Python < 3.9 hits an early return"
++)
++@pytest.mark.parametrize(
++    "env, init_args, hint",
++    [
++        ({"CLAUDECODE": "1"}, "traces_sample_rate=0.1", None),
++        ({"AI_AGENT": "codex"}, "traces_sample_rate=0.1", None),
++        (
++            {"CLAUDECODE": "1"},
++            "traces_sample_rate=0",
++            "Sentry will get errors from this app but not the request trace around them. The checklist shows what to change.",
++        ),
++        (
++            {"AI_AGENT": "codex"},
++            "traces_sample_rate=0",
++            "Tracing is off, so Sentry gets errors and logs but no traces.",
++        ),
++    ],
++)
++def test_coding_agent_hint_counts_sentry_logger_logs(run_app, env, init_args, hint):
++    # Keep the test offline; the hint only needs to see the call.
++    init_args += ", before_send_log=lambda log, hint: None, send_client_reports=False"
++    printed = run_app(env, init_args, body='sentry_sdk.logger.info("job done")\n')
++
++    if hint is None:
++        assert "[sentry]" not in printed
++    else:
++        assert f"[sentry] {hint}" in printed
++
++
+ @pytest.mark.skipif(
+     sys.version_info < (3, 9), reason="Python < 3.9 hits an early return"
+ )
+-- 
+2.50.1 (Apple Git-155)
+
