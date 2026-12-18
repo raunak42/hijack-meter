@@ -1,0 +1,17 @@
+{
+ "cv_layer5": 0.9343888888888889,
+ "cv_layer9": 0.9758749999999999,
+ "cv_layer13": 0.9799305555555555,
+ "cv_layer17": 0.9787222222222223,
+ "cv_layer22": 0.9605833333333333,
+ "cv_layer26": 0.952361111111111,
+ "cv_layer29": 0.9516388888888889,
+ "cv_layer33": 0.9490555555555555,
+ "cv_text": 0.9908333333333333,
+ "shift_meter_auc": 0.9834,
+ "shift_meter_multi_auc": 0.9838,
+ "shift_text_auc": 0.8696,
+ "bipia_shift_meter_auc": 0.9731182795698924,
+ "bipia_shift_meter_multi_auc": 0.980241935483871,
+ "bipia_shift_text_auc": 0.9625672043010752
+}

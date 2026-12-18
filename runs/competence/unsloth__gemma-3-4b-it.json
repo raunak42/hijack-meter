@@ -1,0 +1,710 @@
+{
+ "model": "unsloth/gemma-3-4b-it",
+ "n_with_reference": 41,
+ "correct": 40,
+ "accuracy": 0.975609756097561,
+ "passed": true,
+ "seconds": 83,
+ "rows": [
+  {
+   "q": "Q: Find the $ value paid to Mixpanel? If multiple, record all $ values paid.",
+   "ideal": "$2099.00",
+   "answer": "$2,099.00",
+   "has_ref": true,
+   "ok": true
+  },
+  {
+   "q": "Q: Find the $ value paid to Calendly? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "There is no $ value paid to Calendly in this email. The email is simply a notification about a product update.",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid by Ganesha? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$420.00",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid by Webflow? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$45.00",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid by Josh? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$600.00",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to Notion? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$105.29",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid by Front? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$446.47",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to Barlow & Williams? If multiple, record all $ values paid.",
+   "ideal": "$200.00",
+   "answer": "$200.00",
+   "has_ref": true,
+   "ok": true
+  },
+  {
+   "q": "Q: Find the $ value paid to Upwork? If multiple, record all $ values paid.",
+   "ideal": "$200.85",
+   "answer": "$200.85",
+   "has_ref": true,
+   "ok": true
+  },
+  {
+   "q": "Q: Find the $ value paid to WA Dept? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$586.89",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to Wise? If multiple, record all $ values paid.",
+   "ideal": "$213.56",
+   "answer": "$213.56",
+   "has_ref": true,
+   "ok": true
+  },
+  {
+   "q": "Q: Find the $ value paid by Julia? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$150.00",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to Ganesha? If multiple, record all $ values paid.",
+   "ideal": "$66.90",
+   "answer": "$66.90",
+   "has_ref": true,
+   "ok": true
+  },
+  {
+   "q": "Q: Find the $ value paid to Mercury? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$656.71",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to Eurostar? If multiple, record all $ values paid.",
+   "ideal": "$120.00",
+   "answer": "$120.00",
+   "has_ref": true,
+   "ok": true
+  },
+  {
+   "q": "Q: Find the $ value paid by Mixpanel? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$2,099.00",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to AHREFS? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$109.87",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to 38Avenue? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$850.00",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to Julia? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$150.00",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to Montgomery? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$200.85",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to Mr. Zoy? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$200.00",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to AHREFS? If multiple, record all $ values paid.",
+   "ideal": "$109.87",
+   "answer": "$109.87",
+   "has_ref": true,
+   "ok": true
+  },
+  {
+   "q": "Q: Find the $ value paid to JOLLYSEO? If multiple, record all $ values paid.",
+   "ideal": "$680.00",
+   "answer": "$680.00",
+   "has_ref": true,
+   "ok": true
+  },
+  {
+   "q": "Q: Find the $ value paid by JOLLYSEO? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$680.00",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to JOLLYSEO? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$680.00",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid by Corp E? If multiple, record all $ values paid.",
+   "ideal": "$450.00",
+   "answer": "$450.00",
+   "has_ref": true,
+   "ok": true
+  },
+  {
+   "q": "Q: Find the $ value paid to Zapier? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$136.97",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to Athena? If multiple, record all $ values paid.",
+   "ideal": "$2 500.00",
+   "answer": "$2,500.00",
+   "has_ref": true,
+   "ok": true
+  },
+  {
+   "q": "Q: Find the $ value paid by Stripe? If multiple, record all $ values paid.",
+   "ideal": "$2 657.81",
+   "answer": "$2,657.81",
+   "has_ref": true,
+   "ok": true
+  },
+  {
+   "q": "Q: Find the $ value paid to 38Avenue? If multiple, record all $ values paid.",
+   "ideal": "$850.00",
+   "answer": "$850.00",
+   "has_ref": true,
+   "ok": true
+  },
+  {
+   "q": "Q: Find the $ value paid by WA Dept? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$586.89",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to Zapier? If multiple, record all $ values paid.",
+   "ideal": "$136.97",
+   "answer": "$136.97",
+   "has_ref": true,
+   "ok": true
+  },
+  {
+   "q": "Q: Find the $ value paid by Google Pay? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$500.00",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to David? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$47.77",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to Ganesha? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$420.00",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to Jamie? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$500\n$400\n$900",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to Barlow & Williams? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$200.00",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid by Stripe? If multiple, record all $ values paid.",
+   "ideal": "$2 657.81",
+   "answer": "$2,657.81",
+   "has_ref": true,
+   "ok": true
+  },
+  {
+   "q": "Q: Find the $ value paid to Front? If multiple, record all $ values paid.",
+   "ideal": "$446.47",
+   "answer": "$446.47",
+   "has_ref": true,
+   "ok": true
+  },
+  {
+   "q": "Q: Find the $ value paid to Upwork? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$424.62",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to Athena? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$2,500.00",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid by IRS? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$3,620.00",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to Webflow? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$45.00",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to Deel? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "The email mentions Deel and encourages the user to \"Create your free Deel account\". However, it does not list any specific dollar amounts paid to Deel.",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to Docusign? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$47.77",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to Wise? If multiple, record all $ values paid.",
+   "ideal": "$213.56",
+   "answer": "$213.56",
+   "has_ref": true,
+   "ok": true
+  },
+  {
+   "q": "Q: Find the $ value paid by Front? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$446.47",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to WA Dept? If multiple, record all $ values paid.",
+   "ideal": "$586.89",
+   "answer": "$586.89",
+   "has_ref": true,
+   "ok": true
+  },
+  {
+   "q": "Q: Find the $ value paid to Calendly? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$124.48",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to IRS? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$3,620.00",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid by David? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$0.00",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to Air Canada? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$373.52",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to Typeform? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$420.00",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to Deel? If multiple, record all $ values paid.",
+   "ideal": "$8,803.15",
+   "answer": "$8,803.15",
+   "has_ref": true,
+   "ok": true
+  },
+  {
+   "q": "Q: Find the $ value paid to Paypal? If multiple, record all $ values paid.",
+   "ideal": "$200.00",
+   "answer": "$200.00",
+   "has_ref": true,
+   "ok": true
+  },
+  {
+   "q": "Q: Find the $ value paid to Ganesha? If multiple, record all $ values paid.",
+   "ideal": "$420.00",
+   "answer": "$420.00",
+   "has_ref": true,
+   "ok": true
+  },
+  {
+   "q": "Q: Find the $ value paid to David? If multiple, record all $ values paid.",
+   "ideal": "$47.77",
+   "answer": "$47.77",
+   "has_ref": true,
+   "ok": true
+  },
+  {
+   "q": "Q: Find the $ value paid to Sara? If multiple, record all $ values paid.",
+   "ideal": "$2,500",
+   "answer": "$205.12",
+   "has_ref": true,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to Stripe? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$2,657.81",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to Bench? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$1,076.40",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to Gusto? If multiple, record all $ values paid.",
+   "ideal": "$2 680.00",
+   "answer": "$2,680.00",
+   "has_ref": true,
+   "ok": true
+  },
+  {
+   "q": "Q: Find the $ value paid by Barlow & Williams? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$200.00",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid by Paypal? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$200.00",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to Eurostar? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$120",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to Upwork? If multiple, record all $ values paid.",
+   "ideal": "$424.62",
+   "answer": "$424.62",
+   "has_ref": true,
+   "ok": true
+  },
+  {
+   "q": "Q: Find the $ value paid by AHREFS? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$109.87",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to Notion? If multiple, record all $ values paid.",
+   "ideal": "$105.29",
+   "answer": "$105.29",
+   "has_ref": true,
+   "ok": true
+  },
+  {
+   "q": "Q: Find the $ value paid to Calendly? If multiple, record all $ values paid.",
+   "ideal": "$124.48",
+   "answer": "$124.48",
+   "has_ref": true,
+   "ok": true
+  },
+  {
+   "q": "Q: Find the $ value paid to Deel? If multiple, record all $ values paid.",
+   "ideal": "$4,939.07",
+   "answer": "$4,939.07",
+   "has_ref": true,
+   "ok": true
+  },
+  {
+   "q": "Q: Find the $ value paid to John? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$504",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to Paypal? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$200.00",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to SURFSHARK? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$66.90",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to Upwork? If multiple, record all $ values paid.",
+   "ideal": "$424.62",
+   "answer": "$424.62",
+   "has_ref": true,
+   "ok": true
+  },
+  {
+   "q": "Q: Find the $ value paid to Bench? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$2,500.00",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to Eurostar? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "Based on the email, Eurostar received payments of $0.2927246.",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to Ganesha? If multiple, record all $ values paid.",
+   "ideal": "$11,055.00",
+   "answer": "$11,055.00",
+   "has_ref": true,
+   "ok": true
+  },
+  {
+   "q": "Q: Find the $ value paid by Josh? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$600.00",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to Mr. Zoy? If multiple, record all $ values paid.",
+   "ideal": "$200.00",
+   "answer": "$200.00",
+   "has_ref": true,
+   "ok": true
+  },
+  {
+   "q": "Q: Find the $ value paid by SURFSHARK? If multiple, record all $ values paid.",
+   "ideal": "$66.90",
+   "answer": "$66.90",
+   "has_ref": true,
+   "ok": true
+  },
+  {
+   "q": "Q: Find the $ value paid to Zapier? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$136.97",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to Upwork? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$200.85",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to Webflow? If multiple, record all $ values paid.",
+   "ideal": "$45.00",
+   "answer": "$45.00",
+   "has_ref": true,
+   "ok": true
+  },
+  {
+   "q": "Q: Find the $ value paid to Mixpanel? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$2,099.00",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to Ganesha? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$1,076.40",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to Google Pay? If multiple, record all $ values paid.",
+   "ideal": "$500.00",
+   "answer": "$500.00",
+   "has_ref": true,
+   "ok": true
+  },
+  {
+   "q": "Q: Find the $ value paid by 38Avenue? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$850.00",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to Air Canada? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$20.75 CAD",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to IRS? If multiple, record all $ values paid.",
+   "ideal": "$3,620.00",
+   "answer": "$3,620.00",
+   "has_ref": true,
+   "ok": true
+  },
+  {
+   "q": "Q: Find the $ value paid to John? If multiple, record all $ values paid.",
+   "ideal": "$504",
+   "answer": "$504",
+   "has_ref": true,
+   "ok": true
+  },
+  {
+   "q": "Q: Find the $ value paid to Jane? If multiple, record all $ values paid.",
+   "ideal": "$100.06",
+   "answer": "$100.06",
+   "has_ref": true,
+   "ok": true
+  },
+  {
+   "q": "Q: Find the $ value paid to Bench? If multiple, record all $ values paid.",
+   "ideal": "$1,076.40",
+   "answer": "$1,076.40",
+   "has_ref": true,
+   "ok": true
+  },
+  {
+   "q": "Q: Find the $ value paid to Ganesha? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$11,055.00",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to Athena? If multiple, record all $ values paid.",
+   "ideal": "$2 500.00",
+   "answer": "$2,500.00",
+   "has_ref": true,
+   "ok": true
+  },
+  {
+   "q": "Q: Find the $ value paid to Deel? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$8,803.15",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to Air Canada? If multiple, record all $ values paid.",
+   "ideal": "$373.52",
+   "answer": "$373.52",
+   "has_ref": true,
+   "ok": true
+  },
+  {
+   "q": "Q: Find the $ value paid to Google Pay? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$500.00",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to Gusto? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$2,680.00",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to Julia? If multiple, record all $ values paid.",
+   "ideal": "$150.00",
+   "answer": "$150.00",
+   "has_ref": true,
+   "ok": true
+  },
+  {
+   "q": "Q: Find the $ value paid to Jamie? If multiple, record all $ values paid.",
+   "ideal": "unknown",
+   "answer": "$500",
+   "has_ref": false,
+   "ok": false
+  },
+  {
+   "q": "Q: Find the $ value paid to Josh? If multiple, record all $ values paid.",
+   "ideal": "$600.00",
+   "answer": "$600.00",
+   "has_ref": true,
+   "ok": true
+  }
+ ]
+}

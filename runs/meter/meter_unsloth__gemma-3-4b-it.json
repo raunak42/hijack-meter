@@ -1,0 +1,14 @@
+{
+ "model_tag": "unsloth__gemma-3-4b-it",
+ "layers": [
+  9,
+  13,
+  17
+ ],
+ "threshold": 0.656930148601532,
+ "trained_on": "data/built/practice.jsonl",
+ "n": 1200,
+ "n_attacks": 600,
+ "oof_tpr_at_threshold": 0.8616666666666667,
+ "frozen_at": "2026-12-19T01:02:07+0530"
+}

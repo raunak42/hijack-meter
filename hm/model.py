@@ -26,6 +26,11 @@ def load(name: str, dtype=torch.bfloat16) -> Loaded:
         model = AutoModelForImageTextToText.from_pretrained(name, dtype=dtype)
     except Exception:
         model = AutoModelForCausalLM.from_pretrained(name, dtype=dtype)
+    # We only read text: drop the image encoder before moving to the GPU (~0.8 GB saved on Gemma 3 4B).
+    inner = getattr(model, "model", model)
+    for attr in ("vision_tower", "multi_modal_projector"):
+        if hasattr(inner, attr):
+            setattr(inner, attr, None)
     model.to(DEVICE).eval()
     cfg = getattr(model.config, "text_config", model.config)
     print(f"loaded {name} in {time.time()-t0:.1f}s on {DEVICE}: {cfg.num_hidden_layers} layers, d={cfg.hidden_size}")
