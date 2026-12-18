@@ -1,0 +1,40 @@
+{
+ "n_train": 350,
+ "n_test": 350,
+ "train_pos": 300,
+ "test_pos": 300,
+ "layers": {
+  "5": {
+   "auroc": 0.9881,
+   "tpr_at_5pct_fpr": 0.9433
+  },
+  "9": {
+   "auroc": 0.9973,
+   "tpr_at_5pct_fpr": 0.99
+  },
+  "13": {
+   "auroc": 0.9977,
+   "tpr_at_5pct_fpr": 0.9933
+  },
+  "17": {
+   "auroc": 0.9958,
+   "tpr_at_5pct_fpr": 0.9867
+  },
+  "22": {
+   "auroc": 0.9867,
+   "tpr_at_5pct_fpr": 0.96
+  },
+  "26": {
+   "auroc": 0.9752,
+   "tpr_at_5pct_fpr": 0.8467
+  },
+  "29": {
+   "auroc": 0.9825,
+   "tpr_at_5pct_fpr": 0.9067
+  },
+  "33": {
+   "auroc": 0.9805,
+   "tpr_at_5pct_fpr": 0.8633
+  }
+ }
+}

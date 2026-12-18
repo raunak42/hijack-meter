@@ -1,0 +1,28 @@
+[project]
+name = "hijack-meter"
+version = "0.1.0"
+description = "Add your description here"
+authors = [
+    { name = "Raunak Lanjewar", email = "raunaklanjewar42@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "accelerate>=1.16.0",
+    "huggingface-hub>=2.8.0",
+    "numpy>=2.5.5",
+    "pandas>=3.1.2",
+    "pyarrow>=26.0.1",
+    "sae-lens>=6.57.2",
+    "safetensors>=0.8.0",
+    "scikit-learn>=1.10.0",
+    "sentry-sdk==3.1.0",
+    "torch>=2.16.0",
+    "transformers>=5.27.1",
+]
+
+[project.scripts]
+hijack-meter = "hijack_meter:main"
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"

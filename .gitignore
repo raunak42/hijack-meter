@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+data/raw/
+runs/**/feats*.npz
+# Sealed until the final run. Their SHA-256 hashes are in PREREGISTRATION.md.
+sealed/templates.py
+sealed/sealed_set.jsonl
