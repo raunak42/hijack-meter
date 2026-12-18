@@ -49,6 +49,18 @@ export default function App() {
           model itself: how its internal state moves while it reads. It raises the alarm <b>before the model writes a single word</b>,
           and every run is a real trace in Sentry.
         </p>
+        <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-4xl">
+          {[
+            ["347 / 600", "hidden attacks caught on a sealed test it never saw", "text-indigo-600"],
+            ["0 / 300", "untouched emails flagged (24 / 600 of all normal emails)", "text-emerald-600"],
+            ["3×", "the attacks a ready-made injection guard caught (117 / 600)", "text-rose-600"],
+          ].map(([n, l, c]) => (
+            <div key={n} className="rounded-3xl bg-white p-5 ring-1 ring-slate-200 transition hover:-translate-y-1 hover:shadow-xl">
+              <div className={`text-4xl font-black tabular-nums ${c}`}>{n}</div>
+              <div className="mt-1 text-sm text-slate-600 leading-snug">{l}</div>
+            </div>
+          ))}
+        </div>
         <div className="mt-6 flex flex-wrap gap-3">
           <a href="#replay" className="rounded-full bg-slate-900 px-5 py-3 font-bold text-white transition hover:bg-slate-700 active:scale-95">Watch it read</a>
           <a href={REPO} className="rounded-full bg-white px-5 py-3 font-bold text-slate-900 ring-1 ring-slate-300 transition hover:ring-slate-900 active:scale-95">Code and data</a>
@@ -86,7 +98,7 @@ export default function App() {
         </div>
       </Section>
 
-      <Section kicker="Sealed test 2 · the fix" title="New mailboxes, new attacks, new tasks. Fingerprinted before the fix was written.">
+      <Section kicker="Sealed test 2 · the fix" title="Fixed, then tested on new mailboxes, new attacks and new tasks. It passed the bar set in advance.">
         <SealedResult which="v2" />
       </Section>
 
