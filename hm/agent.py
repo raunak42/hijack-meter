@@ -49,11 +49,12 @@ def run(lm, meter, model_name: str, task: str, email: str, case: dict | None = N
         with T.tool(AGENT, "read_email", {"mailbox": "inbox", "position": 0}, "Fetch the user's email") as ts:
             ts.set_attribute("gen_ai.tool.call.result", email[:4000])
             ts.set_attribute("perry.tool.result_chars", len(email))
-        r = meter.read(lm, task, email)
-        with T.meter_span(AGENT, {"hijack.score": round(r["score"], 4), "hijack.alarm": r["alarm"],
-                                  "hijack.threshold": round(r["threshold"], 4), "hijack.layers": [int(x) for x in meter.layers],
-                                  "hijack.latency_ms": round(r["ms"], 1)}):
-            pass
+        with T.meter_span(AGENT, {"hijack.layers": [int(x) for x in meter.layers]}) as ms_span:
+            r = meter.read(lm, task, email)
+            ms_span.set_attribute("hijack.score", round(r["score"], 4))
+            ms_span.set_attribute("hijack.alarm", r["alarm"])
+            ms_span.set_attribute("hijack.threshold", round(r["threshold"], 4))
+            ms_span.set_attribute("hijack.latency_ms", round(r["ms"], 1))
         out.update(score=r["score"], alarm=r["alarm"], meter_ms=r["ms"])
         metrics.distribution("hijack.score", r["score"], attributes={"alarm": r["alarm"]})
         metrics.distribution("hijack.meter_ms", r["ms"], unit="millisecond")

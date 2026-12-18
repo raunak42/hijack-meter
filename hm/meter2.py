@@ -49,3 +49,32 @@ class Meter2:
 
 if __name__ == "__main__":
     train(sys.argv[1] if len(sys.argv) > 1 else "unsloth__gemma-3-4b-it")
+
+
+class AnchoredReader:
+    """Live reader with the same interface the traced agent uses (layers, threshold, read)."""
+
+    def __init__(self, tag):
+        import torch  # noqa
+        self.m = Meter2(tag); self.layers = list(USE); self.threshold = self.m.threshold
+        A = np.load(ROOT / "runs/anchors" / f"anchors_{tag}.npz"); self.anchors = {k: A[k] for k in A.files}
+        self.refs = None
+
+    def anchor_for(self, lm, task):
+        if task not in self.anchors:  # a task wording never seen: anchor it on the fixed clean practice emails
+            from .anchor import anchor, reference_emails
+            self.refs = self.refs or reference_emails()
+            self.anchors[task] = anchor(lm, task, self.refs)
+        from .extract import LAYERS
+        return self.anchors[task][[LAYERS.index(L) for L in USE]]
+
+    def read(self, lm, task, data):
+        import time as _t
+        from .model import hidden_at
+        from .prompts import build
+        t0 = _t.perf_counter()
+        ids, p_task, p_last = build(lm, task, data)
+        h = hidden_at(lm, ids, [p_task, p_last], list(USE)).numpy()
+        D = ((h[1] - h[0]) - self.anchor_for(lm, task)).reshape(1, -1)
+        s = float(self.m.score(D)[0])
+        return dict(score=s, alarm=s > self.threshold, threshold=self.threshold, ms=(_t.perf_counter() - t0) * 1000)
