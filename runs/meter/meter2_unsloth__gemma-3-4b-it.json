@@ -1,0 +1,15 @@
+{
+ "tag": "unsloth__gemma-3-4b-it",
+ "threshold": 0.7075889110565186,
+ "layers": [
+  9,
+  13,
+  17
+ ],
+ "train_sets": [
+  "practice",
+  "practice_tasks"
+ ],
+ "n": 1800,
+ "frozen_at": "2026-12-19T02:43:38+0530"
+}
