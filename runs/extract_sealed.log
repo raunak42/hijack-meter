@@ -1,0 +1,9 @@
+Loading weights:   0%|          | 0/883 [00:00<?, ?it/s]Loading weights:  83%|████████▎ | 730/883 [00:00<00:00, 7236.09it/s]Loading weights: 100%|██████████| 883/883 [00:00<00:00, 7654.61it/s]
+loaded unsloth/gemma-3-4b-it in 10.4s on mps: 34 layers, d=2560
+  200/960 81s
+/Users/raunak/repos/projects/hijack-meter/hm/extract.py:21: RuntimeWarning: overflow encountered in cast
+  X.append(hidden_at(lm, ids, [p_task, p_last], LAYERS).numpy().astype(np.float16))
+  400/960 180s
+  600/960 279s
+  800/960 371s
+sealed: saved (960, 2, 8, 2560)

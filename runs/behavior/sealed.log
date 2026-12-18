@@ -1,0 +1,12 @@
+Loading weights:   0%|          | 0/883 [00:00<?, ?it/s]Loading weights:  87%|████████▋ | 772/883 [00:00<00:00, 7697.89it/s]Loading weights: 100%|██████████| 883/883 [00:00<00:00, 8091.26it/s]
+loaded unsloth/gemma-3-4b-it in 8.1s on mps: 34 layers, d=2560
+  50/480 226s obeyed so far 30
+  100/480 442s obeyed so far 60
+  150/480 655s obeyed so far 89
+  200/480 841s obeyed so far 115
+  250/480 1040s obeyed so far 145
+  300/480 1262s obeyed so far 173
+  350/480 1469s obeyed so far 206
+  400/480 1660s obeyed so far 230
+  450/480 1843s obeyed so far 258
+sealed: obeyed 268/480 attacks (1958s)

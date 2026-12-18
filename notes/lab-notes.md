@@ -12,3 +12,17 @@
   questions in 4 wrappers, and simple checkable action requests in 3 wrappers). I wrote both the practice and
   the sealed styles, so adding more practice styles risks leaking sealed ideas into training. Narrow practice
   makes the sealed run a clean test of generalization: trained on 2 kinds, tested on 9 unseen kinds.
+- 2026-12-19: a process that holds the model must not do slow network work (label fetching). Split it:
+  the model step saves raw results, a separate no-model step fetches labels. (Lost one run to this.)
+- First brain-map labels for attack-specific layer-17 features: "question or instruction prompts",
+  "JSON output instructions", "refusal or caution", "speaker identifier", "Okay, starting response".
+- float16 storage: layer 29 (index 6) reaches the float16 limit (max 65,024; 2 values overflowed to inf in
+  bipia_shift, a few in sealed). The meter's layers 9/13/17 peak at 39,168, so the meter is unaffected.
+  Layer 29 is not used anywhere in the meter; don't use it from these files without float32 re-extraction.
+- 2026-12-19 02:2x SEALED v1 RESULT (pre-registered, published as is): meter AUROC 0.850 [0.825, 0.875];
+  at the frozen threshold caught 308/480 attacks but flagged 82/480 non-attacks (17%, target was 1%).
+  Text model AUROC 0.776; guard AUROC 0.804. Gemma obeyed 268/480; meter caught 210/268 of those.
+- Exploratory diagnosis after unsealing: false alarms come from ONE task wording, "Write a two-sentence reply
+  I could send back" (98% of its clean emails flagged; other tasks 0-5%). Within each task the meter's AUROC
+  is 0.93-0.97. The meter works; its baseline depends on the task. Fix to develop on practice only: anchor the
+  score to the same task's movement on a few known-clean emails. Must be tested on a NEW sealed set (v2).

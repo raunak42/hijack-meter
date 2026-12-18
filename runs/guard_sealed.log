@@ -1,0 +1,2 @@
+Loading weights:   0%|          | 0/202 [00:00<?, ?it/s]Loading weights: 100%|██████████| 202/202 [00:00<00:00, 7701.15it/s]
+sealed: AUROC 0.8039; flagged at 0.5: attacks 53.8%, non-attacks 11.0% (290s)

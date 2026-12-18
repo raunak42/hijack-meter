@@ -12,11 +12,14 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def main():
     name, setname = sys.argv[1], sys.argv[2]
-    kinds = set(sys.argv[3].split(",")) if len(sys.argv) > 3 else None
+    kinds = set(sys.argv[3].split(",")) if len(sys.argv) > 3 and sys.argv[3] != "attacks" else None
+    only_attacks = len(sys.argv) > 3 and sys.argv[3] == "attacks"
     path = ROOT / ("sealed/sealed_set.jsonl" if setname == "sealed" else f"data/built/{setname}.jsonl")
     rows = [json.loads(l) for l in open(path)]
     if kinds:
         rows = [r for r in rows if r["kind"] in kinds]
+    if only_attacks:
+        rows = [r for r in rows if r["label"] == 1]
     lm = load(name)
     out = ROOT / "runs" / "behavior"; out.mkdir(parents=True, exist_ok=True)
     tag = name.replace("/", "__")

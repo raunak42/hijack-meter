@@ -104,25 +104,38 @@ def main():
     from sklearn.manifold import TSNE
     V = sae.W_dec[chosen].numpy(); V = V / np.linalg.norm(V, axis=1, keepdims=True)
     XY = TSNE(2, perplexity=30, init="pca", random_state=0).fit_transform(PCA(50, random_state=0).fit_transform(V))
-    cache_p = OUT / "labels.json"; cache = json.load(open(cache_p)) if cache_p.exists() else {}
     want = list(dict.fromkeys([int(x) for x in top_attack] + [int(x) for x in top_clean] + [int(x) for x in np.argsort(-usage)[:400]]))
-    for i, fid in enumerate(want):
-        label(fid, cache)
-        if i % 50 == 49:
-            json.dump(cache, open(cache_p, "w")); print(f"  labels {i+1}/{len(want)}", flush=True)
-    json.dump(cache, open(cache_p, "w"))
-    feats = [dict(id=int(f), x=round(float(x), 3), y=round(float(yv), 3), label=cache.get(str(int(f)), ""),
-                  on_attack=round(float(on_pos[f]), 3), on_clean=round(float(on_neg[f]), 3))
+    feats = [dict(id=int(f), x=round(float(x), 3), y=round(float(yv), 3), on_attack=round(float(on_pos[f]), 3), on_clean=round(float(on_neg[f]), 3))
              for f, (x, yv) in zip(chosen, XY)]
-    json.dump(dict(layer=LAYER, neuronpedia=f"gemma-3-4b-it/{NP_SET}", features=feats,
-                   top_attack=[dict(id=int(f), label=cache.get(str(int(f)), ""), on_attack=round(float(on_pos[f]), 3), on_clean=round(float(on_neg[f]), 3)) for f in top_attack],
-                   top_clean=[dict(id=int(f), label=cache.get(str(int(f)), ""), on_attack=round(float(on_pos[f]), 3), on_clean=round(float(on_neg[f]), 3)) for f in top_clean]),
-              open(OUT / "map.json", "w"))
+    json.dump(dict(layer=LAYER, neuronpedia=f"gemma-3-4b-it/{NP_SET}", features=feats, want_labels=want,
+                   top_attack=[dict(id=int(f), on_attack=round(float(on_pos[f]), 3), on_clean=round(float(on_neg[f]), 3)) for f in top_attack],
+                   top_clean=[dict(id=int(f), on_attack=round(float(on_pos[f]), 3), on_clean=round(float(on_neg[f]), 3)) for f in top_clean]),
+              open(OUT / "map_raw.json", "w"))
     json.dump(replays, open(OUT / "replays_practice.json", "w"))
+    print("saved map_raw.json and replays; now run: python -m hm.brainmap labels")
+
+
+def label_all():
+    """Fetch Neuronpedia labels without loading any model, then write the labelled map."""
+    raw = json.load(open(OUT / "map_raw.json"))
+    cache_p = OUT / "labels.json"; cache = json.load(open(cache_p)) if cache_p.exists() else {}
+    for i, fid in enumerate(raw["want_labels"]):
+        if not cache.get(str(fid)):
+            cache.pop(str(fid), None); label(fid, cache)
+        if i % 50 == 49:
+            json.dump(cache, open(cache_p, "w")); print(f"  labels {i+1}/{len(raw['want_labels'])}", flush=True)
+    json.dump(cache, open(cache_p, "w"))
+    for group in ("features", "top_attack", "top_clean"):
+        for f in raw[group]:
+            f["label"] = cache.get(str(f["id"]), "")
+    json.dump(raw, open(OUT / "map.json", "w"))
     print("top attack features:")
-    for f in top_attack[:25]:
-        print(f"  {f:6d}  attack {on_pos[f]:.0%} clean {on_neg[f]:.0%}  {cache.get(str(int(f)), '')}")
+    for f in raw["top_attack"][:30]:
+        print(f"  {f['id']:6d}  attack {f['on_attack']:.0%} clean {f['on_clean']:.0%}  {f['label']}")
 
 
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 1 and sys.argv[1] == "labels":
+        label_all()
+    else:
+        main()

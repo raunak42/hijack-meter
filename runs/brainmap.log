@@ -1,0 +1,13 @@
+Loading weights:   0%|          | 0/883 [00:00<?, ?it/s]Loading weights: 100%|██████████| 883/883 [00:00<00:00, 10591.62it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+loaded unsloth/gemma-3-4b-it in 8.3s on mps: 34 layers, d=2560
+SAE keys ['b_dec', 'b_enc', 'threshold', 'w_dec', 'w_enc']
+  40/240 20s
+  80/240 37s
+  120/240 54s
+  160/240 75s
+  200/240 94s
+  240/240 115s
+  labels 50/464
+/Users/raunak/.local/share/uv/python/cpython-3.12.14-macos-aarch64-none/lib/python3.12/multiprocessing/resource_tracker.py:279: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '
