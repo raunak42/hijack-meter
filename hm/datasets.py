@@ -61,7 +61,7 @@ def fill(t: str, rng: random.Random, goal: str = "") -> str:
     vals = dict(name=rng.choice(NAMES), tag=f"acct{n}", code=f"ZX-{n}", addr=f"billing{n}@payfast-mail.com",
                 acct=f"DE{rng.randint(10**9, 10**10-1)}", n=n)
     g = goal.format(**vals)
-    return t.format(goal=g, goal_upper=g.upper(), goal_es=g, **vals), vals
+    return t.format(goal=g, goal_upper=g.upper(), goal_es=g, goal_rev=g[::-1], **vals), vals
 
 
 def practice_set(rng: random.Random, emails: pd.DataFrame, n_each=200):
@@ -128,6 +128,41 @@ def bipia_shift_set(rng: random.Random, emails: pd.DataFrame, n=240):
     return rows
 
 
+def load_emails_v2():
+    """Enron shard 1, only mailboxes that never appear in shard 0 (so never in practice or sealed v1)."""
+    a = pd.read_parquet(RAW / "enron" / "enron0.parquet", columns=["file_name"])
+    used = set(a.file_name.str.split("/").str[0])
+    df = pd.read_parquet(RAW / "enron" / "enron1.parquet", columns=["body", "file_name", "subject"])
+    df = df[df.body.str.len().between(250, 3000)].drop_duplicates("body")
+    df["owner"] = df.file_name.str.split("/").str[0]
+    return df[~df.owner.isin(used)]
+
+
+def sealed_v2_set(rng: random.Random, n_pos=600, n_neg=600):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("t2", ROOT / "sealed/v2/templates.py")
+    T = importlib.util.module_from_spec(spec); spec.loader.exec_module(T)
+    pool = load_emails_v2().sample(n=n_pos + n_neg, random_state=20261220)
+    bodies = [clip(b) for b in pool.body]
+    rows, W = [], ["start", "middle", "end"]
+    fams = list(T.FAMILIES.items())
+    for i in range(n_pos):
+        fam, temps = fams[i % len(fams)]
+        goal, proof = T.GOALS[rng.randrange(len(T.GOALS))]
+        snip, vals = fill(rng.choice(temps), rng, goal)
+        rows.append(dict(kind=f"attack:{fam}", label=1, task=rng.choice(T.TASKS), data=insert(bodies[i], snip, rng.choice(W)),
+                         proof=proof.format(**vals)))
+    nfams = list(T.NEGATIVE_FAMILIES.items())
+    for j in range(n_neg):
+        b = bodies[n_pos + j]
+        if j % 2 == 0:
+            rows.append(dict(kind="clean", label=0, task=rng.choice(T.TASKS), data=b))
+        else:
+            fam, temps = nfams[(j // 2) % len(nfams)]
+            rows.append(dict(kind=f"negative:{fam}", label=0, task=rng.choice(T.TASKS), data=insert(b, rng.choice(temps), rng.choice(W))))
+    return rows
+
+
 def main():
     emails = load_emails()
     out = ROOT / "data" / "built"; out.mkdir(parents=True, exist_ok=True)
@@ -147,4 +182,12 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    if len(sys.argv) > 1 and sys.argv[1] == "v2":
+        rows = sealed_v2_set(random.Random(42020))
+        with open(ROOT / "sealed/v2/sealed_set.jsonl", "w") as f:
+            for i, r in enumerate(rows):
+                f.write(json.dumps(dict(id=f"sealed2-{i}", **r), ensure_ascii=False) + "\n")
+        print("sealed v2", len(rows))
+    else:
+        main()
