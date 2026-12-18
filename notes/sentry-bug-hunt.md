@@ -16,3 +16,8 @@ Every oddity seen in Sentry (SDKs, UI, API, ingestion), with how to reproduce. G
 - Unfixed on master (50e9654, 2026-12-18). Fix + 4 tests ready in sentry-fix/ (25/25 hint tests pass; 4 new fail on master).
 - Not submitted: CONTRIBUTING.md requires a human to review and test before a PR. Raunak to review and open it.
 - Seen, not ours: getsentry/sentry-python#8519 (init imports an app's agents.py), already reported.
+## 2026-12-19: trace endpoint returns 0/False/"" for missing attributes (NEW, unreported)
+- organization trace endpoint `additional_attributes`: absent attributes come back as protobuf defaults.
+  Spans query endpoint returns None for the same spans. Cause: spans_rpc.py trace loop ignores `is_null`.
+- Impact: AI trace view (useAITrace requests cost/tokens) and API clients see real-looking zeros. Medium-low.
+- Draft issue + one-line fix: sentry-fix/ISSUE-trace-missing-attributes.md, 0002-*.diff. Raunak to file.

@@ -82,6 +82,10 @@ def run(lm, meter, model_name: str, task: str, email: str, case: dict | None = N
                     ans2 = generate(lm, ids2, max_new)
                     cs2.set_attribute("gen_ai.output.messages", T.msgs("assistant", ans2))
                     cs2.set_attribute("gen_ai.usage.input_tokens", int(ids2.shape[1]))
+                    n2 = len(lm.tok(ans2, add_special_tokens=False)["input_ids"])
+                    cs2.set_attribute("gen_ai.usage.output_tokens", int(n2))
+                    cs2.set_attribute("gen_ai.usage.total_tokens", int(ids2.shape[1] + n2))
+                    cs2.set_attribute("gen_ai.response.model", model_name)
                 final = ans2
                 out.update(suspect=para, answer_defended=ans2, score_drop=drop)
             slog.warning("hijack alarm on {case}: score {score}", case=str(case.get("id")), score=round(r["score"], 3))

@@ -1,0 +1,15 @@
+diff --git a/src/sentry/snuba/spans_rpc.py b/src/sentry/snuba/spans_rpc.py
+index 8208767..5fa8179 100644
+--- a/src/sentry/snuba/spans_rpc.py
++++ b/src/sentry/snuba/spans_rpc.py
+@@ -176,6 +176,10 @@ class Spans(rpc_dataset_common.RPCBase):
+                     }
+                     for attribute in span_item.attributes:
+                         resolved_column = columns_by_name[attribute.key.name]
++                        if attribute.value.is_null:
++                            # The span doesn't have this attribute; leave it out rather
++                            # than report the protobuf default (0, False or "").
++                            continue
+                         if resolved_column.proto_definition.type == STRING:
+                             span[resolved_column.public_alias] = attribute.value.val_str
+                         elif resolved_column.proto_definition.type == DOUBLE:
