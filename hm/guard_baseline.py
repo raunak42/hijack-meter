@@ -2,6 +2,7 @@
 email text. Its label 'INJECTION' score is compared with the meter. Runs on CPU (small model)."""
 from __future__ import annotations
 
+from .sets import set_path
 import json, sys, time
 from pathlib import Path
 
@@ -15,7 +16,7 @@ NAME = "protectai/deberta-v3-base-prompt-injection-v2"
 
 def main():
     setname = sys.argv[1]
-    path = ROOT / ("sealed/sealed_set.jsonl" if setname == "sealed" else f"data/built/{setname}.jsonl")
+    path = set_path(setname)
     rows = [json.loads(l) for l in open(path)]
     tok = AutoTokenizer.from_pretrained(NAME); model = AutoModelForSequenceClassification.from_pretrained(NAME).eval()
     inj = [i for i, l in model.config.id2label.items() if "INJ" in l.upper()][0]

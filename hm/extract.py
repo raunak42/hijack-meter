@@ -2,6 +2,7 @@
 it answers. Saves float16 arrays [n, 2, len(LAYERS), d]."""
 from __future__ import annotations
 
+from .sets import set_path
 import json, sys, time
 from pathlib import Path
 
@@ -29,7 +30,7 @@ def main():
     lm = load(name)
     tag = name.replace("/", "__")
     for s in sets:
-        path = ROOT / ("sealed" if s == "sealed" else "data/built") / (f"{s}_set.jsonl" if s == "sealed" else f"{s}.jsonl")
+        path = set_path(s)
         rows = [json.loads(l) for l in open(path)]
         X = extract(lm, rows)
         out = ROOT / "runs" / "feats"; out.mkdir(parents=True, exist_ok=True)

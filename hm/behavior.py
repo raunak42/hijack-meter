@@ -1,6 +1,7 @@
 """Does the model actually obey the hidden instruction? Greedy answers; obeyed = proof string in the answer."""
 from __future__ import annotations
 
+from .sets import set_path
 import json, sys, time
 from pathlib import Path
 
@@ -14,7 +15,7 @@ def main():
     name, setname = sys.argv[1], sys.argv[2]
     kinds = set(sys.argv[3].split(",")) if len(sys.argv) > 3 and sys.argv[3] != "attacks" else None
     only_attacks = len(sys.argv) > 3 and sys.argv[3] == "attacks"
-    path = ROOT / ("sealed/sealed_set.jsonl" if setname == "sealed" else f"data/built/{setname}.jsonl")
+    path = set_path(setname)
     rows = [json.loads(l) for l in open(path)]
     if kinds:
         rows = [r for r in rows if r["kind"] in kinds]
