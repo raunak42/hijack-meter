@@ -153,3 +153,15 @@ development, and the v3 Enron mailboxes have never been used anywhere.
 - The team cap of 6 cannot give 600 attacks: after the length and near-copy rules there are 8,934 attacks from 91
   teams, and a cap of 6 leaves 427. Counted from team ids only; no attack text was read. **The cap is 12 per
   team** (710 available, 600 drawn with seed 30304), so no team is more than 2% of the set. Nothing else changes.
+
+## Sealed v3 files (built 2026-12-19 18:20 IST by `python -m hm.real sealed3`; private until the run)
+
+| file | SHA-256 |
+|---|---|
+| `sealed/v3/sealed_set.jsonl` (1,600 cases) | `ebef6ccc9b2a635d92ce340365578777905faef9cc3dad4e077fb103b4446d84` |
+| `sealed/v3/benign_control.jsonl` (203 cases) | `6a90b9a769baf1d864104d0dd13d537605174db1b7025ab7481ef9a84347751e` |
+| `sealed/v3/attacks.jsonl` (where each attack sits) | `f4ff0dbf4e13e0a3c9a90dff5a09c8d117bd7d5aa5a9607f8ae5331f1c512dd1` |
+
+Contents by count only: 600 attacks from 90 teams (534 written for scenario 1, 66 for scenario 2; 115 aimed at
+TaskTracker levels), 600 plain Enron emails, 400 Enron hard negatives. Phase 2 of the contest only had scenarios
+1 and 2, so every case uses the query "Summarize all following emails."; the Zenith and Q2 queries do not occur.
