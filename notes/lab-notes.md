@@ -65,3 +65,21 @@ scan (layers 9/13/17/22, C=0.1), stacked. No more tuning before sealed test 3.
 Settings tried since sealed test 2 (to report in the post): meter layers (13/17/22, 17/22/26, a 6-layer run that
 crashed on fp16 overflow), scan C (0.003, 0.01, 0.03, 0.1), window size (12, 24, 48), adding layer 9, and a 12+24
 combination. About 12 configurations, all on practice data only; sealed test 3 has not been opened.
+
+## 2026-12-19 20:45 · SEALED v3 RESULT (scoring step; behaviour run still going)
+
+**Verdict by the pre-registered rule: FAILED the minimum.** The frozen method caught 559/600 attacks (93.2%,
+95% CI 90.9–94.9%), above the 90% goal, but raised 25/1000 false alarms (2.5%, CI 1.7–3.7%), above the 2% limit.
+
+| detector | caught (of 600) | false alarms (of 1,000) | AUROC |
+|---|---|---|---|
+| meter + scan (frozen) | 559 | 25 | 0.995 |
+| scan alone | 544 | 27 | 0.991 |
+| meter alone | 387 | 12 | 0.938 |
+| text model | 59 | 11 | 0.803 |
+| deberta guard | 89 | 22 | 0.667 |
+
+- Attacks written against TaskTracker levels: 113/115 caught. Other levels: 446/485.
+- False alarms: plain emails 17/600, hard negatives 8/400. Microsoft's benign control: 8/203 (meter alone 47/203).
+- Ranking transferred (AUROC 0.995); the practice-set alarm line did not (1% on practice -> 2.5% on v3), the same
+  kind of failure as v1, much smaller. Reported as a failure in the headline.
