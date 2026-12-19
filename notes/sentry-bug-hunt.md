@@ -85,3 +85,13 @@ Side note: SDK sends the machine hostname (server.address) by default.
   mention in the post, and keep sealed-test-3 labels free of the listed words.
 - Small UI bug (not filed): the new personal-token page overflows sideways at large browser zoom; the
   permission dropdown row runs past its box and the page shifts left, hiding the name field label.
+
+## 2026-12-19 18:50 · Who can change monitors and dashboards? (read-only token, own org)
+
+- Monitors: OrganizationDetectorPermission lets org:read POST/PUT/DELETE (members may create alerts), with an
+  extra check in the endpoint. Our read-only personal token: GET 200, no-op PUT {"enabled": true} -> 403. Protected.
+- Dashboards: OrganizationDashboardsPermission lets org:read PUT/DELETE, and the org owner bypasses per-dashboard
+  edit limits. Our read-only token's empty PUT returned 200 (dashboard unchanged, verified). By design and being
+  replaced: the code says dashboard:read/dashboard:write "replace org:read in orgs with granular scopes"
+  (rejects_deprecated_scopes = True). Worth one line in the post for anyone handing a "read" token to an AI
+  agent, but not a new finding. No real edit was attempted.
