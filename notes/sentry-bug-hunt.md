@@ -44,3 +44,9 @@ Every oddity seen in Sentry (SDKs, UI, API, ingestion), with how to reproduce. G
   transaction (sdk 2.78.0) paths. A URL with api_key= and a card, or SQL with a card/SSN, stays raw in the name
   while the same text in url.full / db.query.text attributes is [Filtered]. Consistent with Relay marking
   description pii="maybe" (only custom rules apply). Design, not a bug; no prior report found. Possible docs note only.
+
+### 2026-12-19 15:45 · IP on streamed spans / logs (probe ip1.py, SDK 3.1.0 defaults)
+Searched first: relay #6736 (Nov 23) resolves `{{auto}}` before scrubbing for spans, logs, trace metrics; #6731 (closed) tests inferred IPs; #6841 City lookup.
+SDK 3.x defaults `data_collection.user_info = True`. Sent a streamed span + a log from a backend process. Stored:
+client.address, user.ip, sentry.user, user.geo.* all null on both. **Not a bug**: no IP is inferred for a backend SDK. (Side note: the
+events API now returns `meta.ingestion.status: "stalled"` with ~60-70 s delay, which is normal ingest lag.)

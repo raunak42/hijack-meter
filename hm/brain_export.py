@@ -70,7 +70,10 @@ def main():
             steps.append([toks[i], f])
         reps.append(dict(id=rid, title=title, kind=r["kind"], label=r["label"], task=r["task"], steps=steps,
                          attack=[att[0] - body[0], att[1] - body[0]] if att else None,
-                         final=round(r["meter"][-1], 3)))
+                         final=round(r["meter"][-1], 3),
+                         # the meter read after every token from the email start to the answer position (v1 meter;
+                         # only the last value is a real reading, the rest show it is flat until Gemma turns to answer)
+                         trace=[round(x, 3) for x in r["meter"][body[0]:]]))
     out = dict(layer=old["layer"], neuronpedia=old["neuronpedia"], threshold=THRESHOLD_V1,
                features=[dict(id=f["id"], p=[round(float(v), 3) for v in XYZ[i]], side=f["side"], label=f["label"])
                          for i, f in enumerate(feats)],

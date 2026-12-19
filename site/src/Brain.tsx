@@ -3,7 +3,7 @@ import brain from "./data/brain.json";
 
 export type Side = "attack" | "clean" | "other";
 type Feature = { id: number; p: [number, number, number]; side: Side; label: string | null };
-export type Replay = { id: string; title: string; kind: string; label: number; task: string; steps: [string, [number, number][]][]; attack: [number, number] | null; final: number };
+export type Replay = { id: string; title: string; kind: string; label: number; task: string; steps: [string, [number, number][]][]; attack: [number, number] | null; final: number; trace: number[] };
 
 export const FEATURES = brain.features as unknown as Feature[];
 export const REPLAYS = brain.replays as unknown as Replay[];

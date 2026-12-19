@@ -42,3 +42,7 @@
   but false alarms 78/600 (13%), mostly instruction-looking text: quotes of AI chats 32/60, code comments 16/60,
   requests to a human assistant 13/60; untouched emails 10/300. Not task-driven (7-18% across all tasks; exploratory).
   MamayLM obeyed 274/600 (45.7%). Lesson: each fine-tune needs its own meter, and its alarm line needs re-checking.
+- 14:50 deeper layers (13/17/22, 17/22/26) worse than 9/13/17 on v3 practice; layer 29 overflows fp16 storage. Keep 9/13/17.
+- 15:10 sentence scan (24-token windows, layers 13/17/22, leave-one-source-out on practice v3):
+  at 1% budget: meter 377/654 (57.6%) FA 1/420; scan 473/654 (72.3%) FA 4/420; stack(meter+scan) 514/654 (78.6%) FA 3/420 (0.7%).
+  at 2% budget: stack 553/654 (84.6%) FA 9/420 (2.1%). BIPIA is the weak source (40/75 at 1%). Practice only, not sealed.
