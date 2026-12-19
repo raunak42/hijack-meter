@@ -115,3 +115,21 @@ Missing values come back as None on the events endpoint (unlike the trace endpoi
 Question: are long AI-prompt attributes on streamed spans cut silently? 4 spans: 10k, 100k, 500k-char strings and a
 200k-char gen_ai.request.messages. All stored whole, each ending "END" (events endpoint). Not a finding. (The Python SDK
 trims gen_ai messages on its own side; that is documented.)
+
+### 2026-12-20 01:20–01:40 · Span metric monitors never see spans longer than their window → LIKELY REAL FINDING
+Area: alert correctness, which this project relies on (the "Agent hijack detected" monitor).
+Searched first: #104860 (urgent, Sentry-side ingestion delays → false alerts) and draft PRs #135404 / #135426 (hold
+monitor windows until Snuba has stored them). Those cover Sentry's own lag, not spans whose timestamps are old on
+arrival. Nothing found on long spans or late client spans.
+Probes (own org, throwaway monitors with no notifications, count(span.duration) > 0, 5-minute window):
+- late1.py, span sent now with start = end: on time → fired (NODE-8); 3 min old → fired (NODE-9); **10 min old → never**.
+- long1.py, span ending now: **3 min long → fired (NODE-A); 10 and 20 min long → never.** Both stored and queryable;
+  the span's `timestamp` column equals its START time.
+- sdk1.py / sdk_run.py: the real Python SDK (3.1, streaming), 2-min vs 6-min spans: (result below).
+Why it matters: monitors are bucketed by span start, and a span only arrives when it ends, so any span longer than
+the window lands in a window that was already evaluated. "p95(span.duration) > 5 min" over a 5-minute window can never
+fire, and a long agent run's root span never counts. Old transaction alerts filed by END time (snuba
+transactions.yaml: `required_time_column: finish_ts`), and Sentry moved every transaction alert to spans (#132164,
+merged 2026-12-09). So migrated latency alerts lost sight of exactly the slow requests they were made for.
+Plan: confirm with the real SDK; write a public issue (not security) for Raunak to file; possible fix directions:
+evaluate span monitors on end timestamp, or re-evaluate windows that receive late data.
