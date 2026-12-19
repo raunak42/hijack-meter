@@ -50,3 +50,8 @@ Searched first: relay #6736 (Nov 23) resolves `{{auto}}` before scrubbing for sp
 SDK 3.x defaults `data_collection.user_info = True`. Sent a streamed span + a log from a backend process. Stored:
 client.address, user.ip, sentry.user, user.geo.* all null on both. **Not a bug**: no IP is inferred for a backend SDK. (Side note: the
 events API now returns `meta.ingestion.status: "stalled"` with ~60-70 s delay, which is normal ingest lag.)
+
+### 2026-12-19 16:20 · Sampling extrapolation on streamed spans (probe sample1.py, SDK 3.1.0)
+Searched first: relay #6298 (client_sample_rate missing on streamed spans, fixed Aug), sentry #123870 (counts vs sample rates, fixed Sep).
+200 root spans + 200 children, traces_sample_rate=0.5, one trace each. Stored 98 roots + 98 children (count_sample 196);
+count() = 392 (196 + 196), sampling_factor 0.5, client_sample_rate 0.5 on every span, confidence "high". **Correct; no regression.**

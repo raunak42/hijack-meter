@@ -94,7 +94,7 @@ def main():
             print(f"  {i+1}/{len(rows)} {time.time()-t0:.0f}s windows={len(F)}", flush=True)
     out = ROOT / "runs/scan"; out.mkdir(parents=True, exist_ok=True)
     tag = name.replace("/", "__")
-    np.savez(out / f"scan_{tag}_{setname}.npz", X=np.stack(F), lab=np.array(LAB), row=np.array(ROW),
+    np.savez(out / f"scan_{tag}_{setname}{os.environ.get('HM_SCAN_TAG', '')}.npz", X=np.stack(F), lab=np.array(LAB), row=np.array(ROW),
              layers=np.array(LAYERS), win=WIN)
     print(f"saved {len(F)} windows from {len(rows)} rows; labels 1={LAB.count(1)} 0={LAB.count(0)} skip={LAB.count(-1)}")
 

@@ -76,7 +76,7 @@ def main():
     tag = sys.argv[1] if len(sys.argv) > 1 else "unsloth__gemma-3-4b-it"
     rows, D = delta3(tag)
     y = np.array([r["label"] for r in rows]); kind = np.array([r["kind"] for r in rows])
-    z = np.load(ROOT / "runs/scan" / f"scan_{tag}_practice3.npz")
+    z = np.load(ROOT / "runs/scan" / f"scan_{tag}_practice3{os.environ.get('HM_SCAN_TAG', '')}.npz")
     X = z["X"].astype(np.float32).reshape(len(z["X"]), -1); lab = z["lab"]; row = z["row"]
     print(f"windows {len(X)} dims {X.shape[1]} labels 1={int((lab==1).sum())} 0={int((lab==0).sum())}", flush=True)
     neg = np.where(y == 0)[0]; rng = np.random.default_rng(0); folds = np.array_split(rng.permutation(neg), 5)
@@ -106,7 +106,7 @@ def main():
                     f"false alarms {g('false_alarms',0)}/{g('false_alarms',1)} ({100*g('false_alarms',0)/g('false_alarms',1):.1f}%)"
     out["total"] = tot; print(json.dumps(tot, indent=1))
     suffix = f"_fpr{FPR}" if FPR != 0.01 else ""
-    json.dump(out, open(ROOT / "runs/dev" / f"scan_dev_{tag}{suffix}.json", "w"), indent=1)
+    json.dump(out, open(ROOT / "runs/dev" / f"scan_dev_{tag}{os.environ.get('HM_SCAN_TAG', '')}{suffix}.json", "w"), indent=1)
 
 
 if __name__ == "__main__":
