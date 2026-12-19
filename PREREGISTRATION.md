@@ -87,3 +87,9 @@ two-sentence reply I could send back") caused almost all false alarms. v1 is fin
   (a) the base model's meter applied unchanged, (b) a meter retrained on the fine-tune's own practice set with
   the same recipe, (c) attack success (proof string in the greedy 200-token answer). Reported for every
   fine-tune tried, including ones where the meter fails.
+
+## Credit (added 2026-12-19, before any v3 work)
+
+The meter's core method, a probe on the change in activations before and after the model reads outside data, is
+Microsoft's TaskTracker (Abdelnabi et al., "Get my drift? Catching LLM Task Drift with Activation Deltas",
+arXiv 2406.00799, https://github.com/microsoft/TaskTracker). It should have been credited from the start.

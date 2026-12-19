@@ -77,6 +77,10 @@ export default function App() {
           <Step n={2} title="Read the email" body="Then it reads the email. If the email quietly gives it a new job, the internal state moves in a telltale direction." />
           <Step n={3} title="Score the move" body="A small linear probe scores that move. Above the line: hold risky actions, find the guilty paragraph, answer again without it." />
         </div>
+        <p className="mt-5 text-slate-600">Reading this before-and-after move comes from Microsoft&rsquo;s{' '}
+          <a className="font-bold underline" href="https://github.com/microsoft/TaskTracker">TaskTracker</a>{' '}
+          (<a className="underline" href="https://arxiv.org/abs/2406.00799">Abdelnabi et al.</a>). New here: a small open model and its fine-tunes,
+          sealed tests registered first, the task-anchoring fix, guarding and re-answering, and Sentry traces.</p>
       </Section>
 
       <Section kicker="Sealed test 1 · the miss" title="It ranked attacks well, then flagged 17% of normal emails">

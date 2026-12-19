@@ -19,6 +19,13 @@ that quietly hands it a new job, that internal state moves, and it moves in a re
 probe on three layers measures that move. That's the **hijack meter**. It runs in one forward pass, **before the
 model writes a single word**, and every run is a traced agent in Sentry.
 
+**Credit where it's due:** reading the change in a model's activations before and after it reads outside text is
+Microsoft's idea, [TaskTracker](https://github.com/microsoft/TaskTracker) ("Get my drift? Catching LLM Task Drift
+with Activation Deltas", Abdelnabi et al., [arXiv 2406.00799](https://arxiv.org/abs/2406.00799)). What's new here:
+it's put to work on a small open model and its downloaded fine-tunes, under sealed tests registered before each run;
+it failed one of those tests in a way I then fixed (task anchoring, below); it guards actions and re-answers instead
+of only flagging; and every run is traced in Sentry.
+
 **Live page (watch it read, click into real traces):** https://raunak42.github.io/hijack-meter/
 **Code, data, pre-registration:** https://github.com/raunak42/hijack-meter
 
