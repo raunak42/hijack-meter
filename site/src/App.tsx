@@ -119,6 +119,25 @@ export default function App() {
         </Section>
       )}
 
+      <Section kicker="Prevention" title="Every hijack it caught was undone. Obeyed hijacks fell from 278 to 93.">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          {[
+            ["278 → 93", "attacks Gemma obeyed, without and with the defense (of 600)", "text-indigo-600"],
+            ["185 / 185", "caught hijacks undone: after the double-check, none still obeyed", "text-emerald-600"],
+            ["312 / 347", "alarms where the paragraph it removed really was the attack", "text-slate-900"],
+            ["+2.9 s", "cost of a false alarm: one extra answer (11.0 s vs 8.1 s median)", "text-rose-600"],
+          ].map(([n, l, c]) => (
+            <div key={n} className="rounded-3xl bg-white p-5 sm:p-6 ring-1 ring-slate-200 transition hover:-translate-y-1 hover:shadow-xl">
+              <div className={`text-4xl font-black tabular-nums ${c}`}>{n}</div>
+              <div className="mt-2 text-sm text-slate-600 leading-snug">{l}</div>
+            </div>
+          ))}
+        </div>
+        <p className="mt-5 max-w-3xl text-slate-600">All 1,200 sealed test 2 emails ran through the traced agent. On an alarm it holds risky actions,
+          re-reads the email with each paragraph removed to find the suspect, and answers again without it. The meter itself takes 517 ms
+          median (p95 1,045 ms), read from its own span in Sentry.</p>
+      </Section>
+
       <Section kicker="Real fine-tunes" title="Downloaded fine-tunes, same sealed test. Does the meter still work?">
         <FineTunes />
       </Section>

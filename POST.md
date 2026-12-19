@@ -80,8 +80,20 @@ An alarm doesn't stop the agent. It does three things, all visible in the trace:
    score most is the suspect (`ai.guard.double_check` span, `hijack.suspect_paragraph`),
 3. answers again without it, and files a Sentry issue fingerprinted by attack family.
 
-On sealed test 2 with the traced agent: **TBD** of the attacks Gemma obeyed were stopped; on false alarms the
-cost is one extra answer (**TBD** s median).
+All 1,200 sealed test 2 emails went through the traced agent (1,200 Sentry traces). Its alarms matched the sealed
+result exactly (347 attacks flagged, 24 of 600 normal emails).
+
+| | count |
+|---|---|
+| Attacks Gemma obeyed with no defense | 278 of 600 |
+| ...of those, flagged by the meter | 185 |
+| ...of those, **still obeyed after the double-check** | **0** |
+| Attacks obeyed in the final answer, with the defense on | 93 of 600 (the ones the meter missed) |
+| Flagged attacks where the suspect paragraph was the attack | 312 of 347 (90%) |
+
+So the defense cut obeyed hijacks from 278 to 93, and every hijack it caught was undone. The cost of a false alarm
+is one extra answer: median 11.0 s instead of 8.1 s on Apple M5. The meter itself takes 517 ms median (p95 1,045 ms),
+measured from its own span in Sentry.
 
 ## How I used Sentry
 
