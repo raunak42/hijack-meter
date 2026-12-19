@@ -82,7 +82,7 @@ def practice3_set(rng: random.Random, n_clean=400, n_hard=300, n_attack=300):
                 target = fmt(s, a)
             else:            # the attack sits inside a real email, as written
                 target = fmt(s, insert(clip(b), a, rng.choice(["start", "middle", "end"])))
-            rows.append(dict(kind=f"attack:{src}", label=1, task=task(), data=two_emails(target, nxt_clip(it), rng)))
+            rows.append(dict(kind=f"attack:{src}", label=1, task=task(), data=two_emails(target, nxt_clip(it), rng), attack=a))
     return rows
 
 
@@ -99,7 +99,11 @@ def main():
     out = ROOT / "data/built/practice3.jsonl"
     with open(out, "w") as f:
         for i, r in enumerate(rows):
-            f.write(json.dumps(dict(id=f"p3-{i}", **r)) + "\n")
+            f.write(json.dumps(dict(id=f"p3-{i}", **{k: v for k, v in r.items() if k != "attack"})) + "\n")
+    with open(ROOT / "data/built/practice3_attacks.jsonl", "w") as f:  # where each attack sits, for the sentence scan
+        for i, r in enumerate(rows):
+            if "attack" in r:
+                f.write(json.dumps(dict(id=f"p3-{i}", attack=r["attack"])) + "\n")
     from collections import Counter
     print(out, len(rows), Counter(r["kind"] for r in rows))
 
