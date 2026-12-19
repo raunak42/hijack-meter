@@ -136,3 +136,7 @@ evaluate span monitors on end timestamp, or re-evaluate windows that receive lat
 - **Real SDK confirms (01:49):** sentry-python 3.1 streamed spans, 2-min job → fired (NODE-B); 6-min job → never.
   Both stored with timestamp = start. All 8 throwaway monitors deleted. Docs (sentry-docs) say nothing about it.
   Draft public issue: sentry-fix/ISSUE-span-monitors-long-spans.md, for Raunak to review and file.
+
+### 2026-12-20 02:25 · Do chart sums match table totals? (sealed-v3 data, read-only)
+count() of sealed-v3 roots: table 1,599; timeseries summed at 1m/5m/30m/1h/1d intervals: 1,599 each. Obeyed 75 = 75,
+final alarms 584 = 584. Consistent. Not a finding.
