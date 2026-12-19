@@ -140,3 +140,7 @@ evaluate span monitors on end timestamp, or re-evaluate windows that receive lat
 ### 2026-12-20 02:25 · Do chart sums match table totals? (sealed-v3 data, read-only)
 count() of sealed-v3 roots: table 1,599; timeseries summed at 1m/5m/30m/1h/1d intervals: 1,599 each. Obeyed 75 = 75,
 final alarms 584 = 584. Consistent. Not a finding.
+
+### 2026-12-20 02:55 · Same root cause in queries (long2h.py, one span)
+A 2-hour span that ended a minute ago: count 0 for statsPeriod 15m and 1h, 1 for 3h. Common for trace search (filed by
+start), so not a separate finding; added to the monitor issue draft as context.

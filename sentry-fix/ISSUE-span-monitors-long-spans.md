@@ -57,6 +57,10 @@ sentry_sdk.flush()
 With a monitor for `probe:short` and one for `probe:long` (5-minute window, `count() > 0`): the 2-minute span fires its
 monitor; the 6-minute span never does. Both are stored, with `timestamp` equal to their start time.
 
+The same start-time filing shows in queries: a 2-hour span that ended a minute ago returns 0 for "last 15 minutes"
+and "last 1 hour", and 1 for "last 3 hours". For a search view that is a common convention; for monitors it means the
+span can never be counted.
+
 ## Expected
 
 A span that matches a monitor's query should be able to trigger it, however long it ran. For example:
