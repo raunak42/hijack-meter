@@ -144,3 +144,7 @@ final alarms 584 = 584. Consistent. Not a finding.
 ### 2026-12-20 02:55 · Same root cause in queries (long2h.py, one span)
 A 2-hour span that ended a minute ago: count 0 for statsPeriod 15m and 1h, 1 for 3h. Common for trace search (filed by
 start), so not a separate finding; added to the monitor issue draft as context.
+
+### 2026-12-20 03:27 · Accepted (billed) spans vs stored spans, per UTC day (read-only)
+Dec 18: accepted 2,044 = stored 2,044. Dec 19: accepted 14,630 = count_sample() 14,630 (count() 1,025,022 is the
+already-reported sample-rate inflation from our own bughunt probe; dashboards exclude that environment). No finding.
