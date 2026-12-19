@@ -95,3 +95,8 @@ Side note: SDK sends the machine hostname (server.address) by default.
   replaced: the code says dashboard:read/dashboard:write "replace org:read in orgs with granular scopes"
   (rejects_deprecated_scopes = True). Worth one line in the post for anyone handing a "read" token to an AI
   agent, but not a new finding. No real edit was attempted.
+
+## 2026-12-19 20:15 · Does a metric-monitor issue auto-resolve?
+
+- NODE-7 (demo hijack alarm, first_seen 12:04:12Z) was set_resolved at 12:09:02Z, one 5-minute window later, by the
+  monitor's own "<= 0 -> OK" condition. So the next hijack opens a fresh alert. Correct; not a bug.
