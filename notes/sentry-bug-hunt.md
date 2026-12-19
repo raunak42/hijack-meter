@@ -110,3 +110,8 @@ Question: SDKs send `517` as integer and `517.3` as double. Do `tags[x,number]` 
 drop one (wrong totals)? 6 spans: lat = 100, 200 (int), 300.0, 400.5 (double); tok = 10 (int), 20.5 (double).
 Result: correct. sum 1000.5, avg 250.125, p50 250, max 400.5, sum(tok) 30.5; filter `>150` matched int and double.
 Missing values come back as None on the events endpoint (unlike the trace endpoint, #135638). Not a finding.
+
+### 2026-12-20 00:05 · Long span attribute values, e.g. AI prompts (probe trimspan.py, own org)
+Question: are long AI-prompt attributes on streamed spans cut silently? 4 spans: 10k, 100k, 500k-char strings and a
+200k-char gen_ai.request.messages. All stored whole, each ending "END" (events endpoint). Not a finding. (The Python SDK
+trims gen_ai messages on its own side; that is documented.)
