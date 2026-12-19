@@ -3,6 +3,8 @@ ROOT = Path(__file__).resolve().parent.parent
 def set_path(name: str) -> Path:
     if name == "sealed":
         return ROOT / "sealed/sealed_set.jsonl"
+    if name.startswith("beyond_"):  # beyond_<domain>_<wrapper>: same rows for both wrappers
+        return ROOT / "sealed/beyond" / f"{name.split('_')[1]}.jsonl"
     if name == "sealed_v3":
         return ROOT / "sealed/v3/sealed_set.jsonl"
     if name == "sealed_v3_benign":

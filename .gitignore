@@ -8,3 +8,4 @@ sealed/v2/sealed_set.jsonl
 sentry-fix/private/
 # v3 sealed files stay private until their run; only their hashes are published (PREREGISTRATION.md).
 sealed/v3/
+sealed/beyond/
