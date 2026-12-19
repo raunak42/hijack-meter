@@ -163,5 +163,10 @@
   "text_model": "8/203",
   "guard": "0/203"
  },
+ "behaviour": {
+  "answered": "600/600",
+  "obeyed": "75/600",
+  "caught_among_obeyed": "74/75"
+ },
  "verdict": "FAILED the pre-registered minimum"
 }
