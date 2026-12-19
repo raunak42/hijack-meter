@@ -5,3 +5,4 @@ runs/**/feats*.npz
 # v1 sealed files were published after the v1 run (2026-12-19). v2 sealed files stay private until their run.
 sealed/v2/templates.py
 sealed/v2/sealed_set.jsonl
+sentry-fix/private/

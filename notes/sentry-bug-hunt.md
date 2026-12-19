@@ -24,3 +24,9 @@ Every oddity seen in Sentry (SDKs, UI, API, ingestion), with how to reproduce. G
 - PR opened by Raunak 2026-12-19: https://github.com/getsentry/sentry-python/pull/8584
 - Correction 2026-12-19: Sentry's AI timeline treats 0 as missing (getMetric: if (tokens && cost)), so the UI does not show a fake cost 0; it hides real zeros instead. Impact is mainly API clients + booleans.
 - Issue filed by Raunak 2026-12-19: https://github.com/getsentry/sentry/issues/135638
+
+## 2026-12-19 ~12:30: privacy finding (details kept PRIVATE in sentry-fix/private/, git-ignored)
+- High-severity data-scrubbing gap found and confirmed end to end. Reported privately (by Raunak) to security@sentry.io.
+  No public details until Sentry says it's fixed.
+- Not a bug (documented): AI attributes only get replace-only scrubbing (email, card, IBAN, SSN, bearer), so
+  `password=...` inside prompts and log bodies stays.
