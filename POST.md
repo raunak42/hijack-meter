@@ -92,7 +92,7 @@ with its real ID.
 2. **The trace API reports missing span attributes as 0, False or "".** Ask for `hijack.score` on a span that
    doesn't have it and you get `0.0`; the spans query API correctly returns null for the same span. Sentry's own AI
    trace view requests token and cost fields through this endpoint. One missing `is_null` check in
-   `spans_rpc.py`. TBD issue link.
+   `spans_rpc.py`. Reported: [getsentry/sentry#135638](https://github.com/getsentry/sentry/issues/135638).
 
 ## Fine-tunes: the meter has to be rebuilt for each one
 
