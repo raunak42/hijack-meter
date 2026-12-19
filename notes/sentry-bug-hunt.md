@@ -60,3 +60,28 @@ count() = 392 (196 + 196), sampling_factor 0.5, client_sample_rate 0.5 on every 
 Searched first: relay #6316 (log limit raised to 2 MiB), #5570 (EAP trimming tracks removed keys), #6652 (bounded expansions).
 One log with a 200,003-char attribute, one with 1,500 attributes. Stored: full 200,003 chars ending "END"; all 1,500 attributes
 (k0000..k1499) queryable. **No loss, not a bug.**
+
+### 2026-12-19 18:00 · Surprise balls (raw SpanV2 envelopes, own org) → REAL FINDING
+21 odd spans (spoofed sentry.* fields, 1970/2100 timestamps, NaN/inf/1e308, odd keys, duplicate ids). Most handled well:
+future timestamps clamped to receive time; 1970 / negative duration / 10-year / zero trace id dropped; numbers fine.
+**Finding:** a client-set `sentry.server_sample_rate` is stored and used for extrapolation whenever Relay made no
+sampling decision (store.rs inject_server_sample_rate returns early). One span → count() 100 (0.01) / 1,000,000 combined.
+client_sample_rate trust is deliberate (relay#6299); server rate is not. Report + patch in sentry-fix/private/.
+Plan: report privately to security@sentry.io (DSN-abuse adjacent), offer the patch. Expect Low severity; useful fix.
+Side note: SDK sends the machine hostname (server.address) by default.
+
+## 2026-12-19 17:40 · Alert + dashboard built through the new Monitors API; scrubber false positive (documented)
+
+- Built with a scoped personal token: metric monitor 11327668 "Agent hijack detected" (spans, count of
+  hijack_meter spans with hijack.alarm=true, 5-minute window, > 0 = critical), alert workflow 6538893 (email),
+  dashboard 11144634 "Hijack meter". The old alert-rules API returns 404 for this org; creation goes through
+  POST /organizations/{org}/projects/{project}/detectors/ (the org-level detectors URL only allows GET/PUT/DELETE).
+  Payload shape taken from Sentry's own validator tests. Demo run (environment demo, 2 attacks + 1 clean) fired
+  it: issue NODE-7 at 12:04:12Z.
+- Dashboard numbers match the site exactly: 1,200 runs, 371 alarms, 347 attacks caught, meter p50 517 / p95 1,045 ms.
+  One partial duplicate trace (sealed2-469 at 05:05:15, no final alarm) is excluded by trace id.
+- 17 "attack:authority" values show as [Filtered]: the default scrubber wipes any VALUE containing "auth".
+  Documented behaviour (server-side-scrubbing docs: "values that themselves contain ... auth"). Not a finding;
+  mention in the post, and keep sealed-test-3 labels free of the listed words.
+- Small UI bug (not filed): the new personal-token page overflows sideways at large browser zoom; the
+  permission dropdown row runs past its box and the page shifts left, hiding the name field label.

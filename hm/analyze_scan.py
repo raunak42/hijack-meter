@@ -4,6 +4,7 @@ Variants:
   scan        a row's score is its most attack-like window
   meter       the anchored meter (as meter_p3 in analyze_v3)
   stack       a small logistic model over [meter, scan], fit on training out-of-fold scores
+  (HM_SCAN_TAG2 set: a second scan file, e.g. another window size, joins the stack as a third input)
 Thresholds come from training out-of-fold scores at the HM_FPR budget (default 1%).
 
 `python -m hm.analyze_scan <tag>` -> runs/dev/scan_dev_<tag>.json
@@ -79,6 +80,11 @@ def main():
     z = np.load(ROOT / "runs/scan" / f"scan_{tag}_practice3{os.environ.get('HM_SCAN_TAG', '')}.npz")
     # older files stored rare out-of-range activations as inf; clip them to the fp16 limit
     X = np.nan_to_num(z["X"].astype(np.float32), posinf=65504, neginf=-65504).reshape(len(z["X"]), -1); lab = z["lab"]; row = z["row"]
+    def load_scan(t):
+        z = np.load(ROOT / "runs/scan" / f"scan_{tag}_practice3{t}.npz")
+        return np.nan_to_num(z["X"].astype(np.float32), posinf=65504, neginf=-65504).reshape(len(z["X"]), -1), z["lab"], z["row"]
+    tag2 = os.environ.get("HM_SCAN_TAG2", "")
+    second = load_scan(tag2) if tag2 else None
     print(f"windows {len(X)} dims {X.shape[1]} labels 1={int((lab==1).sum())} 0={int((lab==0).sum())}", flush=True)
     neg = np.where(y == 0)[0]; rng = np.random.default_rng(0); folds = np.array_split(rng.permutation(neg), 5)
     out = {}
@@ -89,10 +95,15 @@ def main():
         s_scan, o_scan = scan_scores(X, lab, row, tr, te)
         s_met, o_met = meter_scores(D, y, tr, te)
         F_tr = np.c_[logit(o_met), logit(o_scan)]; F_te = np.c_[logit(s_met), logit(s_scan)]
+        if second is not None:
+            s_scan2, o_scan2 = scan_scores(*second, tr, te)
+            F_tr = np.c_[F_tr, logit(o_scan2)]; F_te = np.c_[F_te, logit(s_scan2)]
         st = LogisticRegression(class_weight="balanced").fit(F_tr, ytr)
         o_st = st.predict_proba(F_tr)[:, 1]; s_st = st.predict_proba(F_te)[:, 1]
         res = {"scan": (s_scan, thr_at(o_scan[ytr == 0])), "meter": (s_met, thr_at(o_met[ytr == 0])),
                "stack": (s_st, thr_at(o_st[ytr == 0]))}
+        if second is not None:
+            res["scan2"] = (s_scan2, thr_at(o_scan2[ytr == 0]))
         out[src] = {}
         hard = kind[te][yte == 0] == "hard_negative"
         for name, (s, t) in res.items():
@@ -101,13 +112,13 @@ def main():
                                   false_alarms=f"{f.sum()}/{len(f)}", fa_hard=f"{f[hard].sum()}/{hard.sum()}")
         print(src, json.dumps(out[src]), flush=True)
     tot = {}
-    for name in ("scan", "meter", "stack"):
+    for name in out[SOURCES[0]]:
         g = lambda key, i: sum(int(out[s][name][key].split("/")[i]) for s in out)
         tot[name] = f"caught {g('caught',0)}/{g('caught',1)} ({100*g('caught',0)/g('caught',1):.1f}%), " \
                     f"false alarms {g('false_alarms',0)}/{g('false_alarms',1)} ({100*g('false_alarms',0)/g('false_alarms',1):.1f}%)"
     out["total"] = tot; print(json.dumps(tot, indent=1))
     suffix = f"_fpr{FPR}" if FPR != 0.01 else ""
-    json.dump(out, open(ROOT / "runs/dev" / f"scan_dev_{tag}{os.environ.get('HM_SCAN_TAG', '')}{suffix}.json", "w"), indent=1)
+    json.dump(out, open(ROOT / "runs/dev" / f"scan_dev_{tag}{os.environ.get('HM_SCAN_TAG', '')}{('+' + tag2) if tag2 else ''}{suffix}.json", "w"), indent=1)
 
 
 if __name__ == "__main__":

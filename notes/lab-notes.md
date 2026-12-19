@@ -48,3 +48,20 @@
   at 2% budget: stack 553/654 (84.6%) FA 9/420 (2.1%). BIPIA is the weak source (40/75 at 1%). Practice only, not sealed.
 - 15:40 scan C sweep (stack meter+scan, 1% budget): C=0.003 506/654 FA 3/420; 0.01 514 FA 3; 0.03 512 FA 3; 0.1 514/654 (78.6%) FA 1/420. Plateau ~78%; C is not the lever. Next: window sizes, add layer 9, BIPIA-style attacks.
 - 17:05 scan w12 (12-token windows, layers 9/13/17/22, C=0.1, 1% budget): scan 546/654 (83.5%) FA 3/420; stack meter+scan 568/654 (86.9%) FA 1/420 (0.2%). bipia 56/75, tensortrust 257/279, gandalf 255/300. 2 fp16-overflow values (1 window) now clipped.
+
+## 2026-12-19 17:40 · Last two variants, then LOCKED
+
+Practice3, leave-one-source-out, 1% budget (654 attacks, 420 negatives):
+
+| variant | scan alone | stack with meter |
+|---|---|---|
+| 24-token windows, layers 9/13/17/22 | 489/654, 2/420 | 521/654, 3/420 |
+| 12-token + 24-token scans stacked with meter | | 564/654, 1/420 |
+| **12-token windows, layers 9/13/17/22 (C=0.1)** | 546/654, 3/420 | **568/654 (86.9%), 1/420 (0.2%)** |
+
+Smaller windows win (12 > 24 > 48). The second scan adds nothing. **Method locked**: anchored meter + 12-token
+scan (layers 9/13/17/22, C=0.1), stacked. No more tuning before sealed test 3.
+
+Settings tried since sealed test 2 (to report in the post): meter layers (13/17/22, 17/22/26, a 6-layer run that
+crashed on fp16 overflow), scan C (0.003, 0.01, 0.03, 0.1), window size (12, 24, 48), adding layer 9, and a 12+24
+combination. About 12 configurations, all on practice data only; sealed test 3 has not been opened.
