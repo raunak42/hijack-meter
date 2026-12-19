@@ -36,3 +36,9 @@
   false alarms 26/600, AUROC 0.900; retrained on its own practice: 337/600, 24/600, 0.899. It obeyed 247/600 (41.2%,
   vs base 46.3%): removing refusals did not make it easier to hijack. Caveat: abliteration is a small weight edit
   (one direction projected out), so its internals stay close to base; MamayLM (full fine-tune) is the harder test.
+- 2026-12-19 08:12 FINE-TUNE 2 (MamayLM, full Ukrainian fine-tune) on sealed v2. The honest, mixed result:
+  base meter unchanged: AUROC 0.735, caught 215/600, false alarms 42/600 -> does NOT transfer to a full fine-tune.
+  meter retrained on MamayLM's own 1,800 practice cases (same recipe, ~10 min): AUROC 0.892, caught 451/600,
+  but false alarms 78/600 (13%), mostly instruction-looking text: quotes of AI chats 32/60, code comments 16/60,
+  requests to a human assistant 13/60; untouched emails 10/300. Not task-driven (7-18% across all tasks; exploratory).
+  MamayLM obeyed 274/600 (45.7%). Lesson: each fine-tune needs its own meter, and its alarm line needs re-checking.

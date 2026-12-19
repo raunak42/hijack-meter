@@ -1,0 +1,15 @@
+{
+ "tag": "INSAIT-Institute__MamayLM-Gemma-3-4B-IT-v1.0",
+ "threshold": 0.34940075874328613,
+ "layers": [
+  9,
+  13,
+  17
+ ],
+ "train_sets": [
+  "practice",
+  "practice_tasks"
+ ],
+ "n": 1800,
+ "frozen_at": "2026-12-19T06:56:25+0530"
+}
