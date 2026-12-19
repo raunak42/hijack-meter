@@ -88,7 +88,7 @@ with its real ID.
 
 1. **The Python SDK told my coding agent my logs weren't reaching Sentry. They were.** In SDK 3.x the logging
    integration isn't on by default, and the exit hint only checks integrations, so any app that logs with
-   `sentry_sdk.logger` (which always sends) is told "none of its logs" will arrive. Fix + 4 tests: TBD PR link.
+   `sentry_sdk.logger` (which always sends) is told "none of its logs" will arrive. Fix + 4 tests: [getsentry/sentry-python#8584](https://github.com/getsentry/sentry-python/pull/8584).
 2. **The trace API reports missing span attributes as 0, False or "".** Ask for `hijack.score` on a span that
    doesn't have it and you get `0.0`; the spans query API correctly returns null for the same span. Sentry's own AI
    trace view requests token and cost fields through this endpoint. One missing `is_null` check in

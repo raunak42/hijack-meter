@@ -21,3 +21,4 @@ Every oddity seen in Sentry (SDKs, UI, API, ingestion), with how to reproduce. G
   Spans query endpoint returns None for the same spans. Cause: spans_rpc.py trace loop ignores `is_null`.
 - Impact: AI trace view (useAITrace requests cost/tokens) and API clients see real-looking zeros. Medium-low.
 - Draft issue + one-line fix: sentry-fix/ISSUE-trace-missing-attributes.md, 0002-*.diff. Raunak to file.
+- PR opened by Raunak 2026-12-19: https://github.com/getsentry/sentry-python/pull/8584
