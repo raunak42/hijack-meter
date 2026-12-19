@@ -152,3 +152,9 @@ already-reported sample-rate inflation from our own bughunt probe; dashboards ex
 ### 2026-12-20 04:05 · Follow-up evidence for the private sample-rate report (details private)
 Checked real-world impact of the already-reported issue. Result and a follow-up email draft are in
 sentry-fix/private/ (git-ignored), for Raunak to send on the same thread. No details here until Sentry fixes it.
+
+### 2026-12-20 04:40 · AI prompt collection defaults in SDK 3.x (read the code, ran init)
+3.x replaced send_default_pii / include_prompts with `data_collection`, which defaults to collecting gen_ai inputs and
+outputs, user info, HTTP bodies and stack variables (sentry_sdk/data_collection.py; per the published spec). An old
+`send_default_pii=False` raises `TypeError: Unknown option`, so an upgrade cannot silently keep a dead privacy setting.
+Deliberate and loud. Not a finding.
