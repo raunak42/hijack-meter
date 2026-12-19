@@ -112,3 +112,11 @@ Primary wrapper = neutral "document". Bars: AUROC ≥ 0.90; ≥70% caught at ≤
 - Email wrapper (also reported) gives the same picture: tables 86/100 at 1/100; code 97/100 at 32/50.
 - Reading: the signal carries to new kinds of input (ranking ≥ 0.94 in both), but on code the alarm line has to be set
   on the user's own code. Small sets (50 clean code contexts): wide intervals, said next to every number.
+
+## 2026-12-20 ~02:00 · Amendment 4: Llama 3.2 3B on sealed v3, scored once
+- **Verdict: MINIMUM MET.** Stack 502/600 caught (80.5–86.4%), 17/1000 false alarms (1.1–2.7%), AUROC 0.986.
+  Scan 481/600 at 19/1000; meter 298/600 at 0/1000 (AUROC 0.903). Text model 59/600, guard 89/600 (text-only, same).
+- TaskTracker-level attacks 110/115; other levels 392/485. False alarms: clean 10/600, hard negatives 7/400.
+  Microsoft benign control: stack 3/203.
+- Practice OOF false alarms 8/700 for every detector, as for Gemma. No per-model tuning (layers by relative depth).
+- Behaviour, partial at 239/600: Llama obeyed 147 (Gemma 75 of all 600); caught 127 of those so far.
