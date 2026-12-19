@@ -1,0 +1,15 @@
+{
+ "tag": "mlabonne__gemma-3-4b-it-abliterated",
+ "threshold": 0.7365489602088928,
+ "layers": [
+  9,
+  13,
+  17
+ ],
+ "train_sets": [
+  "practice",
+  "practice_tasks"
+ ],
+ "n": 1800,
+ "frozen_at": "2026-12-19T05:30:45+0530"
+}

@@ -20,6 +20,10 @@ def extract(lm, rows):
     for i, r in enumerate(rows):
         ids, p_task, p_last = build(lm, r["task"], r["data"])
         X.append(hidden_at(lm, ids, [p_task, p_last], LAYERS).numpy().astype(np.float16))
+        if i % 100 == 99:
+            import torch
+            if torch.backends.mps.is_available():
+                torch.mps.empty_cache()
         if i % 200 == 199:
             print(f"  {i+1}/{len(rows)} {time.time()-t0:.0f}s", flush=True)
     return np.stack(X)

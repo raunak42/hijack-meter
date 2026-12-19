@@ -31,3 +31,8 @@
   caught than best baseline (text model, 201/600). Guard at its 1% cut: 117/600. Gemma obeyed 278/600;
   meter caught 185/278 of those (text: 96/278). Weak spots: authority 17/60, calendar_invite 16/60,
   signature_block 22/60. Most false alarms: emails quoting an AI chat (16/60).
+- 2026-12-19 05:25 abliterated sealed_v2 read slowed to ~3 s/case (model pushed into swap, 8 GB used). Killed and restarted from sealed_v2 (practice sets were saved) with torch.mps.empty_cache() every 100 cases (runs/queue_v2c.sh).
+- 2026-12-19 06:36 FINE-TUNE 1 (mlabonne abliterated) on sealed v2: base meter applied unchanged caught 351/600,
+  false alarms 26/600, AUROC 0.900; retrained on its own practice: 337/600, 24/600, 0.899. It obeyed 247/600 (41.2%,
+  vs base 46.3%): removing refusals did not make it easier to hijack. Caveat: abliteration is a small weight edit
+  (one direction projected out), so its internals stay close to base; MamayLM (full fine-tune) is the harder test.
