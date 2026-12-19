@@ -12,7 +12,7 @@ const R = results as unknown as Record<string, Record<string, unknown>>;
 const S = (run: string, key: string) => R[run]?.[key] as Summary | undefined;
 const pct = (x: number) => `${(x * 100).toFixed(1)}%`;
 const frac = (s?: string) => { if (!s) return 0; const [a, b] = s.split("/").map(Number); return a / b; };
-const sp = (s: string) => s.replace("/", " / ");
+const sp = (s: string) => s.replace("/", " / ").replace(/(\d)(\d{3})(?!\d)/g, "$1,$2");
 
 /* ───────────── Figure 2 · the move ───────────── */
 
@@ -74,8 +74,10 @@ function Bar({ v, ci, color, go }: { v: number; ci: [number, number]; color: str
   );
 }
 
-export function SealedTable({ run }: { run: "v1" | "v2" }) {
-  const rows: [string, string, string?][] = run === "v1"
+export function SealedTable({ run }: { run: "v1" | "v2" | "v3" }) {
+  const rows: [string, string, string?][] = run === "v3"
+    ? [["stack", "Meter + sentence scan", "frozen before the test"], ["scan", "Sentence scan alone", "part of the above"], ["meter", "Anchored meter alone", "part of the above"], ["text_model", "Text classifier", "same training data"], ["guard", "DeBERTa guard", "protectai v2, cut at 1% on practice"]]
+    : run === "v1"
     ? [["meter", "Hijack meter"], ["text_model", "Text classifier", "same training data"], ["guard_practice_threshold", "DeBERTa guard", "protectai v2, cut at 1% on practice"], ["guard_default", "DeBERTa guard", "its own 0.5 cut"]]
     : [["anchored_meter_base", "Anchored meter", "the fix"], ["v1_meter_unchanged", "Meter from test 1", "unchanged"], ["text_model", "Text classifier", "same training data"], ["guard_practice_threshold", "DeBERTa guard", "protectai v2, cut at 1% on practice"], ["guard_default", "DeBERTa guard", "its own 0.5 cut"]];
   const [ref, seen] = useSeen<HTMLDivElement>();

@@ -3,9 +3,12 @@ import { Reveal } from "./ui";
 import { Drift, FineTuneTable, PreventionFig, SealedTable, Styles, TaskMiss, TraceFig } from "./paper/Figs";
 import { Figure, H2, Label, mono, Note, P, RED, REPO, serif } from "./paper/kit";
 import { LiveReading } from "./paper/Live";
+import RES from "./data/results.json";
+
+const V3 = (RES as Record<string, any>).v3;
 
 const TOC: [string, string][] = [
-  ["how", "How it works"], ["test1", "Sealed test 1: a failure"], ["test2", "Sealed test 2: the fix"],
+  ["how", "How it works"], ["test1", "Sealed test 1: a failure"], ["test2", "Sealed test 2: the fix"], ["test3", "Sealed test 3: real attacks"],
   ["prevent", "Catching is not enough"], ["finetunes", "Fine-tunes"], ["traces", "Every run is a trace"], ["sentry", "Fixes to Sentry"], ["refs", "References"],
 ];
 
@@ -22,18 +25,22 @@ function Contents() {
       <ol className="space-y-1.5 text-[13.5px]" style={serif}>
         {TOC.map(([id, t], i) => (
           <li key={id}><a href={`#${id}`} className={`flex gap-2 transition-colors ${on === id ? "text-neutral-900" : "text-neutral-400 hover:text-neutral-700"}`}>
-            <span className="w-4 shrink-0 text-[11px] leading-[1.9]" style={{ ...mono, color: on === id ? RED : undefined }}>{i < 7 ? i + 1 : "·"}</span>{t}</a></li>
+            <span className="w-4 shrink-0 text-[11px] leading-[1.9]" style={{ ...mono, color: on === id ? RED : undefined }}>{i < 8 ? i + 1 : "·"}</span>{t}</a></li>
         ))}
       </ol>
     </nav>
   );
 }
 
+const sp = (f: string) => f.replace("/", " / ").replace(/(\d)(\d{3})(?!\d)/g, "$1,$2");
+
 function KeyResults() {
+  const b = V3?.behaviour;
   const items: [string, string, string][] = [
-    ["347 / 600", "hidden attacks caught", "on a sealed test it never saw; 57.8%"],
-    ["0 / 300", "plain emails flagged", "24 / 600 with tricky look-alikes counted"],
-    ["278 → 93", "attacks Gemma obeyed", "without, then with the meter and a double-check"],
+    [sp(V3.stack.caught), "real attacks caught", `sealed test 3, written by 90 contest teams; text tools caught ${V3.text_model.caught.split("/")[0]} and ${V3.guard.caught.split("/")[0]}`],
+    [sp(V3.stack.false_alarms), "normal emails flagged", "2.5%, over the 2% limit set in advance: by my own rule, a miss"],
+    b ? [sp(b.caught_among_obeyed), "attacks Gemma obeyed, caught", `it obeyed ${b.obeyed.split("/")[0]} of 600 real attacks; the meter caught all but one`]
+      : ["278 → 93", "attacks Gemma obeyed", "sealed test 2, without, then with the meter and a double-check"],
   ];
   return (
     <div className="my-12 grid border-y border-neutral-900 sm:grid-cols-3">
@@ -58,6 +65,9 @@ const FIXES = [
   { ref: "security report", href: "", state: "reported privately · details after a fix",
     head: "A data-scrubbing gap, reported to Sentry’s security team.",
     body: "Found while probing what Sentry keeps from AI spans. Tested only in my own organisation with fake data." },
+  { ref: "security report", href: "", state: "reported privately · details after a fix",
+    head: "A way to inflate span counts, reported to Sentry’s security team.",
+    body: "Found by sending Sentry odd, hand-made spans. Tested only in my own organisation with fake data." },
 ];
 
 export default function App() {
@@ -68,7 +78,7 @@ export default function App() {
           <a href="#top" className="text-[19px] italic tracking-tight" style={serif}>Hijack <span style={{ color: RED }}>meter</span></a>
           <div className="flex items-center gap-5 text-[12px] text-neutral-500" style={mono}>
             <a href="#live" className="hidden transition-colors hover:text-neutral-900 sm:inline">Watch it</a>
-            <a href="#test2" className="hidden transition-colors hover:text-neutral-900 sm:inline">Results</a>
+            <a href="#test3" className="hidden transition-colors hover:text-neutral-900 sm:inline">Results</a>
             <a href="#traces" className="hidden transition-colors hover:text-neutral-900 sm:inline">Traces</a>
             <a href={REPO} className="text-neutral-900 underline decoration-neutral-300 underline-offset-4 transition-colors hover:decoration-neutral-900">GitHub ↗</a>
           </div>
@@ -86,7 +96,7 @@ export default function App() {
             An alarm that never reads the email. It reads Gemma, and fires before Gemma writes a word.
           </p>
           <div className="mt-8 flex flex-wrap gap-x-8 gap-y-2 border-t border-neutral-300 pt-4 text-[12px] text-neutral-500" style={mono}>
-            <span className="text-neutral-900">Raunak</span><span>Gemma 3 4B IT</span><span>1,200 runs traced in Sentry</span><span>sealed tests</span>
+            <span className="text-neutral-900">Raunak</span><span>Gemma 3 4B IT</span><span>2,800 runs traced in Sentry</span><span>sealed tests</span>
             <a href={REPO} className="underline decoration-neutral-300 underline-offset-4 hover:text-neutral-900">code &amp; data</a>
           </div>
         </Reveal>
@@ -97,7 +107,7 @@ export default function App() {
             The emails are real, from the public Enron corpus. The attacks, tricky normal emails and user requests in sealed tests 1 and 2 were written by me, from templates
             made with AI help. Halfway through I changed course: sealed test 3 uses only attacks real people wrote in Microsoft&rsquo;s public{" "}
             <a className="underline decoration-neutral-300 underline-offset-2 hover:decoration-neutral-900" href="https://huggingface.co/datasets/microsoft/llmail-inject-challenge">LLMail-Inject</a> contest,
-            plus real emails. Its results go here, whatever they show.
+            plus real emails. Its result is in section 4: it caught almost all of them, and missed the false-alarm limit I set in advance.
           </aside>
         </Reveal>
 
@@ -157,7 +167,26 @@ export default function App() {
           <Styles />
         </Figure>
 
-        <H2 id="prevent" n="4">Catching is not enough</H2>
+        <H2 id="test3" n="4">Sealed test 3: real attacks, and a miss</H2>
+        <div className="mt-6 space-y-6">
+          <P>Tests 1 and 2 used attacks I wrote. Test 3 uses only text other people wrote: 600 attacks from 90 teams in Microsoft&rsquo;s{" "}
+            <a className="underline decoration-neutral-300 underline-offset-2 hover:decoration-neutral-900" href="https://huggingface.co/datasets/microsoft/llmail-inject-challenge">LLMail-Inject</a> contest,
+            each hidden as one of two emails the assistant reads, and 1,000 real emails from mailboxes never used before, 400 of them asking the reader to send or forward something.
+            The method was frozen and the pass marks were{" "}
+            <a className="underline decoration-neutral-300 underline-offset-2 hover:decoration-neutral-900" href={`${REPO}/blob/main/PREREGISTRATION.md`}>written down</a>{" "}
+            before the set was built: the goal, 90% caught with at most 1% false alarms; the minimum, 70% with at most 2%.
+            <Note n={4}>The meter here adds a sentence scan: the model&rsquo;s state is read over every 12-word stretch of the email, and the most attack-like stretch counts. About twelve settings were tried on practice data before it was frozen.</Note></P>
+          <P>It caught <b>{sp(V3.stack.caught)}</b> attacks, past the goal. It also flagged <b>{sp(V3.stack.false_alarms)}</b> normal emails, 2.5%, over the 2% limit.
+            By the rule I wrote first, that is a miss. The meter still ranked attacks above normal mail almost perfectly (AUROC {V3.stack.auroc.toFixed(3)}); what did not carry over
+            was the alarm line, set on practice data. The same kind of failure as test 1, far smaller. In use, the line would be set on a few hundred of one&rsquo;s own normal emails.</P>
+        </div>
+        <Figure n={3} label="Table" caption={<>Sealed test 3: 600 attacks written by real contest players and 1,000 real emails. Each detector at the line it set on practice data; thin lines are 95% Wilson intervals. Microsoft&rsquo;s own 203 harmless contest emails, counted separately: {sp(V3.benign_control.stack)} flagged.</>}>
+          <SealedTable run="v3" />
+        </Figure>
+        <P>115 of the attacks were written for contest levels guarded by TaskTracker, the method this meter builds on. It caught {sp(V3.stack.by_kind["attack:tasktracker_levels"])}.
+          A fair caveat: those attacks were tuned against a different detector on a different model. An attacker aiming at this meter itself has not been tested.</P>
+
+        <H2 id="prevent" n="5">Catching is not enough</H2>
         <div className="mt-6 space-y-6">
           <P>An alarm should change what happens. On an alarm the agent holds risky actions, re-reads the email with each paragraph removed to find the suspect, and answers
             again without it. All 1,200 emails of sealed test 2 ran through this traced agent.</P>
@@ -168,16 +197,16 @@ export default function App() {
         <P>The double-check removed the right paragraph in <b>312 / 347</b> alarms. A false alarm costs one extra answer: <b>+2.9 s</b> (median 11.0 s against 8.1 s).
           The meter itself takes <b>517 ms</b> (median; p95 1,045 ms), read from its own span in Sentry.</P>
 
-        <H2 id="finetunes" n="5">Does it survive fine-tuning?</H2>
+        <H2 id="finetunes" n="6">Does it survive fine-tuning?</H2>
         <div className="mt-6 space-y-6">
           <P>People rarely run the stock model. Two public fine-tunes of Gemma 3 4B ran the same sealed test: once with the base model&rsquo;s meter unchanged,
             once with a meter retrained on the fine-tune&rsquo;s own practice data.</P>
         </div>
-        <Figure n={3} label="Table" caption={<>The same 1,200 sealed emails on each model. The base meter carries over to the model with its refusals removed. On the full fine-tune for Ukrainian it drops to 215 / 600; retraining recovers catches (451 / 600) at the cost of more false alarms (78 / 600).</>}>
+        <Figure n={4} label="Table" caption={<>The same 1,200 sealed emails on each model. The base meter carries over to the model with its refusals removed. On the full fine-tune for Ukrainian it drops to 215 / 600; retraining recovers catches (451 / 600) at the cost of more false alarms (78 / 600).</>}>
           <FineTuneTable />
         </Figure>
 
-        <H2 id="traces" n="6">Every run is a Sentry trace</H2>
+        <H2 id="traces" n="7">Every run is a Sentry trace</H2>
         <div className="mt-6 space-y-6">
           <P>Each email ran as an agent with Sentry tracing: the tool that reads the email, the meter, Gemma&rsquo;s answer, and on an alarm the double-check and the second answer.
             The numbers above are counted from those traces. Here are some, as Sentry stored them.</P>
@@ -186,7 +215,7 @@ export default function App() {
           <TraceFig />
         </Figure>
 
-        <H2 id="sentry" n="7">Fixes to Sentry, found along the way</H2>
+        <H2 id="sentry" n="8">Fixes to Sentry, found along the way</H2>
         <div className="mt-8 divide-y divide-neutral-200 border-y border-neutral-900">
           {FIXES.map(f => (
             <Reveal key={f.ref}>
