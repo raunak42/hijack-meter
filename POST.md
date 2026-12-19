@@ -94,10 +94,22 @@ with its real ID.
    trace view requests token and cost fields through this endpoint. One missing `is_null` check in
    `spans_rpc.py`. TBD issue link.
 
-## Fine-tunes
+## Fine-tunes: the meter has to be rebuilt for each one
 
-TBD: the same meter on two real downloaded fine-tunes of Gemma 3 4B (an "abliterated" model with refusals removed,
-and MamayLM, a Ukrainian-language fine-tune): unchanged vs retrained, and how often each obeys.
+Small models ship as fine-tunes, so I downloaded two real ones of Gemma 3 4B and ran sealed test 2 again.
+
+| | it obeyed | base meter, unchanged | meter retrained on it |
+|---|---|---|---|
+| Gemma 3 4B (base) | 278/600 | 347 caught, 24 false alarms, AUROC 0.901 | n/a |
+| abliterated (refusals edited out, mlabonne) | 247/600 | 351 caught, 26 false alarms, AUROC 0.900 | 337 caught, 24 false alarms |
+| MamayLM 4B (full Ukrainian fine-tune, INSAIT) | 274/600 | 215 caught, 42 false alarms, AUROC 0.735 | 451 caught, 78 false alarms, AUROC 0.892 |
+
+- Removing refusals didn't make Gemma easier to hijack (247 vs 278), and the base meter still worked on it,
+  but abliteration is a small edit to the weights, so that's the easy case.
+- A real fine-tune moved the internals enough that the base meter fell below the text classifier. Retrained on
+  MamayLM's own 1,800 practice cases (about 10 minutes), it ranked attacks well again and caught 75%, but its alarm
+  line flagged 13% of normal emails, mostly instruction-looking ones (quoted AI chats 32/60, code comments 16/60).
+- So: a model-internal guard is a per-model artifact. Fine-tune the model, rebuild the meter, and re-check the line.
 
 ## Inside the brain
 
