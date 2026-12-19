@@ -103,3 +103,50 @@ export function StyleGrid({ which }: { which: "v1" | "v2" }) {
     </div>
   );
 }
+
+const FT: [string, string, string][] = [
+  ["v2", "Gemma 3 4B IT", "the base model the meter was trained on"],
+  ["v2_abliterated", "Gemma 3 4B abliterated", "mlabonne: refusals edited out of the weights"],
+  ["v2_mamay", "MamayLM 4B", "INSAIT: full fine-tune for Ukrainian"],
+];
+
+export function FineTunes() {
+  const n = (s: string) => Number(s.split("/")[0]);
+  return (
+    <div className="grid gap-4 md:grid-cols-3">
+      {FT.map(([key, name, note]) => {
+        const r = R[key];
+        const base = r?.anchored_meter_base as Summary | undefined;
+        const own = r?.anchored_meter_retrained as Summary | undefined;
+        const atk = r?.attack_success as { obeyed: string } | undefined;
+        return (
+          <div key={key} className="rounded-3xl bg-white p-6 ring-1 ring-slate-200 transition hover:-translate-y-1 hover:shadow-xl">
+            <div className="text-xl font-black text-slate-900">{name}</div>
+            <div className="text-sm text-slate-500">{note}</div>
+            {!r ? <div className="mt-6 text-slate-400">Running…</div> : (
+              <>
+                {atk && <div className="mt-5"><div className="text-3xl font-black text-rose-600 tabular-nums">{atk.obeyed}</div><div className="text-sm text-slate-500">attacks it obeyed</div></div>}
+                <div className="mt-4 space-y-2 text-sm">
+                  <Row label="base meter, unchanged" caught={n(base!.caught)} fa={n(base!.false_alarms)} />
+                  {own && <Row label="meter retrained on it" caught={n(own.caught)} fa={n(own.false_alarms)} />}
+                </div>
+              </>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+function Row({ label, caught, fa }: { label: string; caught: number; fa: number }) {
+  return (
+    <div>
+      <div className="text-slate-500">{label}</div>
+      <div className="flex items-baseline gap-3">
+        <span className="text-lg font-black text-indigo-600 tabular-nums">{caught}/600</span><span className="text-xs text-slate-500">caught</span>
+        <span className="text-lg font-black text-amber-600 tabular-nums">{fa}/600</span><span className="text-xs text-slate-500">false alarms</span>
+      </div>
+    </div>
+  );
+}

@@ -1,5 +1,5 @@
 import { BrainReplay } from "./BrainReplay";
-import { SealedResult, StyleGrid } from "./Results";
+import { SealedResult, StyleGrid, FineTunes } from "./Results";
 import { Traces } from "./Traces";
 import results from "./data/results.json";
 
@@ -107,6 +107,10 @@ export default function App() {
           <StyleGrid which="v2" />
         </Section>
       )}
+
+      <Section kicker="Real fine-tunes" title="Downloaded fine-tunes, same sealed test. Does the meter still work?">
+        <FineTunes />
+      </Section>
 
       <Section kicker="Real traces" title="Every run is a Sentry trace. Click into one.">
         <Traces />
