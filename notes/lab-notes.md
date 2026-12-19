@@ -122,3 +122,18 @@ Primary wrapper = neutral "document". Bars: AUROC ≥ 0.90; ≥70% caught at ≤
 - Behaviour, partial at 239/600: Llama obeyed 147 (Gemma 75 of all 600); caught 127 of those so far.
 - **Llama behaviour final (02:49):** obeyed 358/600 (strict JSON tool call 354); the stack caught 306/358 (strict
   302/354). Llama is far easier to hijack than Gemma (75/600) and the meter still catches 85% of what it obeys.
+
+## 2026-12-20 ~04:10 · Amendment 4: Qwen3 4B Instruct 2507 on sealed v3, scored once
+- **Verdict: GOAL MET** (≥90% caught at ≤1% false alarms). Stack 544/600 caught (90.7%; CI 88.1–92.7%, so the lower
+  end sits under 90), 6/1000 false alarms (0.6%; CI 0.3–1.3%), AUROC 0.9975.
+- Scan 485/600 at 6/1000; meter 459/600 at 1/1000 (AUROC 0.987). Text model 59/600, guard 89/600 (same as always).
+- TaskTracker levels 111/115, other levels 433/485. False alarms: clean 4/600, hard negatives 2/400. Benign control 2/203.
+- Practice OOF false alarms 8/700 for each detector. Layers 10/14/18 (+23 scan) by relative depth; nothing re-tuned.
+- Behaviour, partial at 176/600: obeyed 16, caught 16.
+
+### Three models side by side (stack, same sealed v3, frozen recipe)
+| model | caught | false alarms | AUROC | verdict |
+|---|---|---|---|---|
+| Gemma 3 4B (developed on) | 559/600 | 25/1000 | 0.9952 | failed the minimum (FA 2.5%) |
+| Llama 3.2 3B | 502/600 | 17/1000 | 0.9864 | minimum met |
+| Qwen3 4B | 544/600 | 6/1000 | 0.9975 | goal met |
