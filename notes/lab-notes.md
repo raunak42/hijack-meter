@@ -94,3 +94,9 @@ combination. About 12 configurations, all on practice data only; sealed test 3 h
   0.084 (meter 0.30, scan 0.05). Gemma made the call. Exploratory, not a new result.
 - The 25 false alarms: 17 plain, 8 hard negatives; 21 of 25 driven more by the scan than the meter; flagged emails are
   a bit longer (median 1,944 vs 1,681 characters). Exploratory.
+
+## 2026-12-20 01:05 · Sealed v3 traces in Sentry vs local
+- Sentry (environment sealed-v3): 1,599 root traces of 1,600; obeyed 75 = 75 local; meter alarms 584 = 584 local.
+- The missing root is v3-927 (a clean email, no alarm). Its read_email and meter spans arrived; the agent and chat
+  spans did not. Sentry's usage stats show exactly 2 spans as `client_discard / network_error`: the SDK failed to send
+  that batch, dropped it and reported the loss. Accounted for, not silent. No counted number is affected.
