@@ -148,3 +148,7 @@ start), so not a separate finding; added to the monitor issue draft as context.
 ### 2026-12-20 03:27 · Accepted (billed) spans vs stored spans, per UTC day (read-only)
 Dec 18: accepted 2,044 = stored 2,044. Dec 19: accepted 14,630 = count_sample() 14,630 (count() 1,025,022 is the
 already-reported sample-rate inflation from our own bughunt probe; dashboards exclude that environment). No finding.
+
+### 2026-12-20 04:05 · Follow-up evidence for the private sample-rate report (details private)
+Checked real-world impact of the already-reported issue. Result and a follow-up email draft are in
+sentry-fix/private/ (git-ignored), for Raunak to send on the same thread. No details here until Sentry fixes it.
