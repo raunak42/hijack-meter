@@ -133,3 +133,6 @@ transactions.yaml: `required_time_column: finish_ts`), and Sentry moved every tr
 merged 2026-12-09). So migrated latency alerts lost sight of exactly the slow requests they were made for.
 Plan: confirm with the real SDK; write a public issue (not security) for Raunak to file; possible fix directions:
 evaluate span monitors on end timestamp, or re-evaluate windows that receive late data.
+- **Real SDK confirms (01:49):** sentry-python 3.1 streamed spans, 2-min job → fired (NODE-B); 6-min job → never.
+  Both stored with timestamp = start. All 8 throwaway monitors deleted. Docs (sentry-docs) say nothing about it.
+  Draft public issue: sentry-fix/ISSUE-span-monitors-long-spans.md, for Raunak to review and file.
