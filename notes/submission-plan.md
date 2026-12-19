@@ -50,3 +50,9 @@ Limits to state: needs open models you run (not GPT/Claude APIs); only email (an
   (scrubbing; server_sample_rate, sent 2026-12-19). No public details of private reports until fixed.
 - Optional for Raunak: one-page cheat sheet (10 likely questions + answers).
 - After Dec 27: decide on an arXiv preprint. Delete the read/write Sentry token.
+
+## 2026-12-20 00:55 · Llama + Qwen added (Raunak: "after gemma you can do those two models one after the other")
+- Amendment 4 committed (f69fc69) before any run: Llama 3.2 3B (layers 7/11/14, scan +18) and Qwen3 4B 2507
+  (10/14/18, scan +23); sealed v3 only; behaviour on the 600 attacks; Sentry envs sealed-v3-<model>.
+- Queue `runs/queue_models.sh` (log runs/queue_models.log) waits for the Gemma queues; ~5–6 h per model.
+- Check after the run: Gemma's final v3 report still 559/600, 25/1000 (the code changes must not move it).
