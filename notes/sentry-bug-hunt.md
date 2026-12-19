@@ -30,3 +30,13 @@ Every oddity seen in Sentry (SDKs, UI, API, ingestion), with how to reproduce. G
   No public details until Sentry says it's fixed.
 - Not a bug (documented): AI attributes only get replace-only scrubbing (email, card, IBAN, SSN, bearer), so
   `password=...` inside prompts and log bodies stays.
+- 13:25 probe: AI dashboard token totals. Agent spans marked 4 ways (op only, operation.name only, both, OTel style)
+  all classified gen_ai.operation.type=agent; dashboard's sum_if(!agent) = 1000 (correct), plain sum = 2000. No bug.
+  Python integrations put usage only on model-call spans. Pitfall only: custom dashboards with plain sum() double-count.
+- Privacy report emailed by Raunak to security@sentry.io 2026-12-19 13:38 IST. Wait for reply; no public details until fixed.
+- 13:45 CORRECTION: the scrubbing class is KNOWN and by design. relay#6381 (public) cites VULN-2645 / VULN-2894,
+  both closed Informational: "manual means manual"; REPLACE_ONLY_SELECTOR is the compensating control; its table
+  already shows ai.prompt.messages (not in list) stored raw. sentry#100103 made message.template less restrictive on
+  purpose. Our narrow, still-new point: gen_ai.embeddings.input (Python SDK default integrations) and
+  gen_ai.memory.query.text (docs) are not in REPLACE_ONLY_SELECTOR. Expect Informational, no bounty.
+  Lesson: search issues/PRs for prior reports BEFORE rating severity.
