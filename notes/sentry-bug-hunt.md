@@ -100,3 +100,7 @@ Side note: SDK sends the machine hostname (server.address) by default.
 
 - NODE-7 (demo hijack alarm, first_seen 12:04:12Z) was set_resolved at 12:09:02Z, one 5-minute window later, by the
   monitor's own "<= 0 -> OK" condition. So the next hijack opens a fresh alert. Correct; not a bug.
+
+## 2026-12-19 21:32 · server_sample_rate report sent privately
+- Raunak emailed security@sentry.io with the write-up, 3-line patch and scripts. First (scrubbing) report: only Sentry's
+  automatic acknowledgement so far. No public details of either until Sentry fixes them.
