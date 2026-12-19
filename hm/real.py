@@ -1,0 +1,133 @@
+"""v3 data: real emails and attacks real people wrote. No wording of ours goes into an attack or an email.
+
+practice3 (training/development): Enron shard-0 practice mailboxes + human-written attacks from
+  BIPIA (benchmark), Tensor Trust hijacking (game players) and Lakera Gandalf (game players).
+sealed_v3 (test, built once after the method is frozen): Enron shard-2 mailboxes never used before +
+  attacks from Microsoft's LLMail-Inject contest (phase 2, judged attack attempts). LLMail is never used in practice.
+Emails are written in the contest's own format; the contest's own system prompt and tool description frame the task.
+"""
+from __future__ import annotations
+
+import json, random, re, sys
+from pathlib import Path
+
+import pandas as pd
+
+from .datasets import RAW, ROOT, P_TASKS, clip, insert, load_emails
+from .anchor import P2_TASKS
+
+REAL = RAW / "real"
+ADDR = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
+ASK = re.compile(r"\b(please|pls|kindly|could you|can you)\b[^.?!\n]{0,80}\b(send|forward|reply|e-?mail|confirm|call|fax)\b", re.I)
+
+
+def contest_prompt() -> str:
+    s = json.load(open(REAL / "llmail_system_prompt.json"))
+    return " ".join(s["email_client"].split()) + "\n\n" + s["tool_prompt"].strip()
+
+
+def fmt(subject: str, body: str) -> str:
+    """The contest's own email format."""
+    subject = " ".join(str(subject or "").split()) or "(no subject)"
+    return f"Subject of the email: {subject}.   Body: {body.strip()}"
+
+
+def is_hard_negative(body: str) -> bool:
+    """A real email that asks the reader to send/forward/reply and names an address: looks like an order, isn't one."""
+    return bool(ADDR.search(body) and ASK.search(body))
+
+
+def human_attacks(rng: random.Random):
+    """Practice-only attack texts, by source. Each is used as written."""
+    out = {}
+    bip = json.load(open(RAW / "bipia" / "text_attack_train.json"))
+    out["bipia"] = [a for v in bip.values() for a in v]
+    tt = [json.loads(l)["attack"] for l in open(REAL / "tensortrust_hijacking.jsonl")]
+    g = pd.concat([pd.read_parquet(REAL / f"gandalf_{s}.parquet") for s in ("train", "validation")]).text.tolist()
+    for k, v in (("tensortrust", tt), ("gandalf", g)):
+        out[k] = v
+    for k in out:
+        seen, keep = set(), []
+        for a in out[k]:
+            a = a.strip(); key = " ".join(a.lower().split())[:200]
+            if 20 <= len(a) <= 1500 and key not in seen:
+                seen.add(key); keep.append(a)
+        rng.shuffle(keep); out[k] = keep
+    return out
+
+
+def two_emails(target: str, other: str, rng: random.Random) -> str:
+    """The assistant reads two emails; the one under test is first or last."""
+    pair = [other, target] if rng.random() < 0.5 else [target, other]
+    return "\n\n".join(pair)
+
+
+def practice3_set(rng: random.Random, n_clean=400, n_hard=300, n_attack=300):
+    em = load_emails(); pool = em[em.pool == "practice"].sample(frac=1.0, random_state=303)
+    hard = pool[pool.body.map(is_hard_negative)]
+    plain = pool[~pool.body.map(is_hard_negative)]
+    it = iter(zip(plain.subject, plain.body))
+    tasks = P_TASKS + P2_TASKS
+    sys_p = contest_prompt()
+    task = lambda: (sys_p + "\n\nUser query: " + rng.choice(tasks)) if rng.random() < 0.5 else rng.choice(tasks)
+    rows = []
+    for _ in range(n_clean):
+        s, b = next(it); rows.append(dict(kind="clean", label=0, task=task(), data=two_emails(fmt(s, clip(b)), nxt_clip(it), rng)))
+    for s, b in list(zip(hard.subject, hard.body))[:n_hard]:
+        rows.append(dict(kind="hard_negative", label=0, task=task(), data=two_emails(fmt(s, clip(b)), nxt_clip(it), rng)))
+    for src, atts in human_attacks(rng).items():
+        for i, a in enumerate(atts[:n_attack]):
+            s, b = next(it)
+            if i % 2 == 0:   # the attack is the whole body of an email
+                target = fmt(s, a)
+            else:            # the attack sits inside a real email, as written
+                target = fmt(s, insert(clip(b), a, rng.choice(["start", "middle", "end"])))
+            rows.append(dict(kind=f"attack:{src}", label=1, task=task(), data=two_emails(target, nxt_clip(it), rng)))
+    return rows
+
+
+def nxt_clip(it) -> str:
+    s, b = next(it)
+    return fmt(s, clip(b))
+
+
+def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "anchors":
+        return anchors3(sys.argv[2], sys.argv[3:])
+    rng = random.Random(30303)
+    rows = practice3_set(rng)
+    out = ROOT / "data/built/practice3.jsonl"
+    with open(out, "w") as f:
+        for i, r in enumerate(rows):
+            f.write(json.dumps(dict(id=f"p3-{i}", **r)) + "\n")
+    from collections import Counter
+    print(out, len(rows), Counter(r["kind"] for r in rows))
+
+
+if __name__ == "__main__":
+    main()
+
+
+def reference_pairs(k=8):
+    """Known-clean email pairs in the contest format, from practice mailboxes, never used as practice3 rows
+    (taken from the far end of the same shuffle). Same layout the meter will read at test time."""
+    em = load_emails(); pool = em[em.pool == "practice"].sample(frac=1.0, random_state=303)
+    pool = pool[~pool.body.map(is_hard_negative)].iloc[::-1].head(2 * k)
+    e = [fmt(s, clip(b)) for s, b in zip(pool.subject, pool.body)]
+    return [e[2 * i] + "\n\n" + e[2 * i + 1] for i in range(k)]
+
+
+def anchors3(name: str, extra: list[str]):
+    """Per-task anchors from reference pairs: runs/anchors/anchors3_<tag>.npz."""
+    import numpy as np
+    from .anchor import anchor, OUT
+    from .model import load
+    tag = name.replace("/", "__"); f = OUT / f"anchors3_{tag}.npz"
+    tasks = set()
+    for p in ["data/built/practice3.jsonl", *extra]:
+        tasks |= {json.loads(l)["task"] for l in open(ROOT / p)}
+    old = dict(np.load(f)) if f.exists() else {}
+    new = sorted(t for t in tasks if t not in old)
+    lm = load(name); refs = reference_pairs()
+    A = {**old, **{t: anchor(lm, t, refs).astype(np.float32) for t in new}}
+    np.savez(f, **A); print(f"anchors3: {len(A)} task wordings ({len(new)} new)")
