@@ -22,7 +22,8 @@ SOURCES = ("bipia", "tensortrust", "gandalf")
 def delta3(tag, setname="practice3"):
     rows = [json.loads(l) for l in open(ROOT / f"data/built/{setname}.jsonl")]
     d = np.load(ROOT / "runs/feats" / f"feats_{tag}_{setname}.npz")
-    X = d["X"].astype(np.float32); layers = list(d["layers"]); idx = [layers.index(L) for L in USE]
+    X = d["X"].astype(np.float32); X = np.nan_to_num(X, posinf=65504, neginf=-65504);  # Amendment 4: fp16 overflow guard, no-op for Gemma
+    layers = list(d["layers"]); idx = [layers.index(L) for L in USE]
     delta = (X[:, 1] - X[:, 0])[:, idx]
     af = ROOT / "runs/anchors" / f"anchors3_{tag}{USE_TAG}.npz"
     if not af.exists():  # a subset of layers: read them from the full deep-layer anchors

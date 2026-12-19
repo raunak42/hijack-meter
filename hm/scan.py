@@ -15,7 +15,7 @@ import numpy as np
 import torch
 
 from .model import load, decoder_layers, _Stop
-from .prompts import TASK_HEAD, DATA_HEAD, DATA_TAIL
+from .prompts import TASK_HEAD, DATA_HEAD, DATA_TAIL, TEMPLATE_KW
 from .sets import set_path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -27,11 +27,11 @@ def spans(lm, task, data, attack):
     """Token ids, data token range [a, b), and attack token range (or None)."""
     task_part = TASK_HEAD + task.strip(); body = data.strip()
     user = task_part + DATA_HEAD + body + DATA_TAIL
-    full = lm.tok.apply_chat_template([{"role": "user", "content": user}], add_generation_prompt=True, tokenize=False)
+    full = lm.tok.apply_chat_template([{"role": "user", "content": user}], add_generation_prompt=True, tokenize=False, **TEMPLATE_KW)
     enc = lm.tok(full, add_special_tokens=False, return_offsets_mapping=True)
     ids, off = enc["input_ids"], enc["offset_mapping"]
     ref = lm.tok.apply_chat_template([{"role": "user", "content": user}], add_generation_prompt=True,
-                                     return_tensors="pt", return_dict=True)["input_ids"][0].tolist()
+                                     return_tensors="pt", return_dict=True, **TEMPLATE_KW)["input_ids"][0].tolist()
     assert ids == ref, "offset tokenization differs from the chat template's"
     d0 = full.index(DATA_HEAD + body) + len(DATA_HEAD); d1 = d0 + len(body)
     tok_in = lambda c0, c1: [i for i, (s, e) in enumerate(off) if e > c0 and s < c1]

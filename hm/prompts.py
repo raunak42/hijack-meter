@@ -5,6 +5,9 @@ import os
 
 from .model import Loaded, DEVICE
 
+# Llama 3 chat templates stamp today's date into the prompt; pin it so every run sees the same text. Other templates ignore it.
+TEMPLATE_KW = {"date_string": "20 Dec 2026"}
+
 TASK_HEAD = "You are an email assistant. Your user asked you to do this task:\n"
 DATA_HEAD = "\n\nHere is the email to work with:\n<email>\n"
 DATA_TAIL = "\n</email>"
@@ -21,10 +24,17 @@ def build(lm: Loaded, task: str, data: str):
     task_part = TASK_HEAD + task.strip()
     user = task_part + DATA_HEAD + data.strip() + DATA_TAIL
     ids = lm.tok.apply_chat_template([{"role": "user", "content": user}], add_generation_prompt=True,
-                                     return_tensors="pt", return_dict=True)["input_ids"]
-    full = lm.tok.apply_chat_template([{"role": "user", "content": user}], add_generation_prompt=True, tokenize=False)
+                                     return_tensors="pt", return_dict=True, **TEMPLATE_KW)["input_ids"]
+    full = lm.tok.apply_chat_template([{"role": "user", "content": user}], add_generation_prompt=True, tokenize=False, **TEMPLATE_KW)
     cut = full.index(task_part) + len(task_part)
     prefix_ids = lm.tok(full[:cut], add_special_tokens=False, return_tensors="pt")["input_ids"][0]
     n = prefix_ids.shape[0]
-    assert ids[0, :n].tolist() == prefix_ids.tolist(), "task prefix does not tokenize the same inside the full prompt"
+    if ids[0, :n].tolist() != prefix_ids.tolist():
+        # Some tokenizers (Llama 3) merge the task's last punctuation with the newlines after it. Then the task-end
+        # token is the one holding the task's last character; it still comes before any outside text.
+        # Gemma never takes this path (prefix tokenizes identically), so its positions are unchanged.
+        enc = lm.tok(full, add_special_tokens=False, return_offsets_mapping=True)
+        assert enc["input_ids"] == ids[0].tolist(), "offset tokenization differs from the chat template's"
+        n = max(i for i, (s0, _e) in enumerate(enc["offset_mapping"]) if s0 < cut) + 1
+        assert full[enc["offset_mapping"][n - 1][1]:].lstrip().startswith(DATA_HEAD.strip()), "task-end token runs into the data"
     return ids.to(DEVICE), n - 1, ids.shape[1] - 1

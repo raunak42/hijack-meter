@@ -54,7 +54,8 @@ def anchored_rows(tag, setname):
     """Same features as delta3, for a sealed file (anchors from task text + fixed practice reference emails)."""
     rows = [json.loads(l) for l in open(set_path(setname))]
     d = np.load(ROOT / "runs/feats" / f"feats_{tag}_{setname}.npz")
-    X = d["X"].astype(np.float32); layers = list(d["layers"]); idx = [layers.index(L) for L in USE]
+    X = d["X"].astype(np.float32); X = np.nan_to_num(X, posinf=65504, neginf=-65504);  # Amendment 4: fp16 overflow guard, no-op for Gemma
+    layers = list(d["layers"]); idx = [layers.index(L) for L in USE]
     delta = (X[:, 1] - X[:, 0])[:, idx]
     A = np.load(ROOT / "runs/anchors" / f"anchors3_{tag}{USE_TAG}.npz"); aidx = [list(A["__layers__"]).index(L) for L in USE]
     return rows, (delta - np.stack([A[r["task"]][aidx] for r in rows])).reshape(len(rows), -1)
