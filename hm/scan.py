@@ -66,7 +66,7 @@ def windows(lm, mods, ids, a, b, att):
         e = min(s + WIN, b)
         if e - s < 4 and s > a:   # fold a tiny tail into nothing; it is covered by the previous window's text
             continue
-        feats.append(torch.stack([got[L][s - a:e - a].mean(0) for L in LAYERS]).cpu().numpy().astype(np.float16))
+        feats.append(torch.stack([got[L][s - a:e - a].mean(0) for L in LAYERS]).float().cpu().numpy().clip(-65000, 65000).astype(np.float16))  # a few Gemma dims exceed fp16 range
         if att is None:
             labs.append(0)
         else:

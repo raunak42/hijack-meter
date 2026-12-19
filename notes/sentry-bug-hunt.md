@@ -55,3 +55,8 @@ events API now returns `meta.ingestion.status: "stalled"` with ~60-70 s delay, w
 Searched first: relay #6298 (client_sample_rate missing on streamed spans, fixed Aug), sentry #123870 (counts vs sample rates, fixed Sep).
 200 root spans + 200 children, traces_sample_rate=0.5, one trace each. Stored 98 roots + 98 children (count_sample 196);
 count() = 392 (196 + 196), sampling_factor 0.5, client_sample_rate 0.5 on every span, confidence "high". **Correct; no regression.**
+
+### 2026-12-19 17:05 · Log attribute trimming (probe trim1.py, SDK 3.1.0)
+Searched first: relay #6316 (log limit raised to 2 MiB), #5570 (EAP trimming tracks removed keys), #6652 (bounded expansions).
+One log with a 200,003-char attribute, one with 1,500 attributes. Stored: full 200,003 chars ending "END"; all 1,500 attributes
+(k0000..k1499) queryable. **No loss, not a bug.**

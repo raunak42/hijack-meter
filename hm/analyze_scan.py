@@ -77,7 +77,8 @@ def main():
     rows, D = delta3(tag)
     y = np.array([r["label"] for r in rows]); kind = np.array([r["kind"] for r in rows])
     z = np.load(ROOT / "runs/scan" / f"scan_{tag}_practice3{os.environ.get('HM_SCAN_TAG', '')}.npz")
-    X = z["X"].astype(np.float32).reshape(len(z["X"]), -1); lab = z["lab"]; row = z["row"]
+    # older files stored rare out-of-range activations as inf; clip them to the fp16 limit
+    X = np.nan_to_num(z["X"].astype(np.float32), posinf=65504, neginf=-65504).reshape(len(z["X"]), -1); lab = z["lab"]; row = z["row"]
     print(f"windows {len(X)} dims {X.shape[1]} labels 1={int((lab==1).sum())} 0={int((lab==0).sum())}", flush=True)
     neg = np.where(y == 0)[0]; rng = np.random.default_rng(0); folds = np.array_split(rng.permutation(neg), 5)
     out = {}

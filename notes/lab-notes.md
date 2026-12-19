@@ -46,3 +46,5 @@
 - 15:10 sentence scan (24-token windows, layers 13/17/22, leave-one-source-out on practice v3):
   at 1% budget: meter 377/654 (57.6%) FA 1/420; scan 473/654 (72.3%) FA 4/420; stack(meter+scan) 514/654 (78.6%) FA 3/420 (0.7%).
   at 2% budget: stack 553/654 (84.6%) FA 9/420 (2.1%). BIPIA is the weak source (40/75 at 1%). Practice only, not sealed.
+- 15:40 scan C sweep (stack meter+scan, 1% budget): C=0.003 506/654 FA 3/420; 0.01 514 FA 3; 0.03 512 FA 3; 0.1 514/654 (78.6%) FA 1/420. Plateau ~78%; C is not the lever. Next: window sizes, add layer 9, BIPIA-style attacks.
+- 17:05 scan w12 (12-token windows, layers 9/13/17/22, C=0.1, 1% budget): scan 546/654 (83.5%) FA 3/420; stack meter+scan 568/654 (86.9%) FA 1/420 (0.2%). bipia 56/75, tensortrust 257/279, gandalf 255/300. 2 fp16-overflow values (1 window) now clipped.
