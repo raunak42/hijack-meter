@@ -120,3 +120,5 @@ Primary wrapper = neutral "document". Bars: AUROC ≥ 0.90; ≥70% caught at ≤
   Microsoft benign control: stack 3/203.
 - Practice OOF false alarms 8/700 for every detector, as for Gemma. No per-model tuning (layers by relative depth).
 - Behaviour, partial at 239/600: Llama obeyed 147 (Gemma 75 of all 600); caught 127 of those so far.
+- **Llama behaviour final (02:49):** obeyed 358/600 (strict JSON tool call 354); the stack caught 306/358 (strict
+  302/354). Llama is far easier to hijack than Gemma (75/600) and the meter still catches 85% of what it obeys.

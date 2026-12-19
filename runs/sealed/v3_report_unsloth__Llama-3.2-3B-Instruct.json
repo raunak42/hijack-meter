@@ -163,5 +163,10 @@
   "text_model": "8/203",
   "guard": "0/203"
  },
+ "behaviour": {
+  "answered": "600/600",
+  "obeyed": "358/600",
+  "caught_among_obeyed": "306/358"
+ },
  "verdict": "MINIMUM MET"
 }
