@@ -100,3 +100,15 @@ combination. About 12 configurations, all on practice data only; sealed test 3 h
 - The missing root is v3-927 (a clean email, no alarm). Its read_email and meter spans arrived; the agent and chat
   spans did not. Sentry's usage stats show exactly 2 spans as `client_discard / network_error`: the SDK failed to send
   that batch, dropped it and reported the loss. Accounted for, not silent. No counted number is affected.
+
+## 2026-12-20 01:12 · Beyond email (Amendment 3), Gemma, scored once
+Primary wrapper = neutral "document". Bars: AUROC ≥ 0.90; ≥70% caught at ≤5% false alarms.
+- **Tables: both bars passed.** Stack 85/100 caught (CI 76.7–90.7%), 1/100 false alarms (0.2–5.5%), AUROC 0.994.
+  Scan alone 90/100 and 0/100. Text model 6/100, deberta guard 1/100.
+- **Code: ranking passed, alarm line failed.** AUROC 0.946, but at the practice line the stack flags 31/50 clean code
+  contexts (62%) while catching 99/100. The scan flags 46/50 clean code: code reads to it like instructions. The meter
+  alone is quiet on clean code (1/50) but catches only 36/100 (7/50 of BIPIA's code attacks). Text model 67/100 at 28/50
+  false alarms; guard 0/100.
+- Email wrapper (also reported) gives the same picture: tables 86/100 at 1/100; code 97/100 at 32/50.
+- Reading: the signal carries to new kinds of input (ranking ≥ 0.94 in both), but on code the alarm line has to be set
+  on the user's own code. Small sets (50 clean code contexts): wide intervals, said next to every number.
