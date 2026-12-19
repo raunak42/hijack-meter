@@ -31,6 +31,12 @@ of only flagging; and every run is traced in Sentry.
 
 ## The result, stated exactly
 
+> **About the test data.** The emails are real (the public Enron corpus). The attacks, the tricky normal emails
+> and the user requests in sealed tests 1 and 2 were written by me, from templates made with AI help. Halfway
+> through I changed course: sealed test 3 uses only attacks real people wrote in Microsoft's public
+> [LLMail-Inject](https://huggingface.co/datasets/microsoft/llmail-inject-challenge) contest, which the meter never
+> trains on, plus real emails. Its results are added below, whatever they show.
+
 Sealed test 2: 1,200 Enron emails from 34 mailboxes never used before, 10 attack styles the meter never trained on,
 10 task wordings it never saw. Fingerprinted (SHA-256) and published *before* the meter was finished.
 

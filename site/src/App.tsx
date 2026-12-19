@@ -61,6 +61,13 @@ export default function App() {
             </div>
           ))}
         </div>
+        <p className="mt-4 max-w-4xl rounded-2xl bg-amber-50 p-4 text-sm text-amber-950 ring-1 ring-amber-200">
+          <b>About the test data.</b> The emails are real (the public Enron corpus). The attacks, tricky normal emails and user requests in
+          sealed tests 1 and 2 were written by me, from templates made with AI help. Halfway through I changed course: sealed test 3 uses only
+          attacks real people wrote in Microsoft&rsquo;s public{' '}
+          <a className="font-bold underline" href="https://huggingface.co/datasets/microsoft/llmail-inject-challenge">LLMail-Inject</a> contest,
+          which the meter never trains on, plus real emails. Its results go here, whatever they show.
+        </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <a href="#replay" className="rounded-full bg-slate-900 px-5 py-3 font-bold text-white transition hover:bg-slate-700 active:scale-95">Watch it read</a>
           <a href={REPO} className="rounded-full bg-white px-5 py-3 font-bold text-slate-900 ring-1 ring-slate-300 transition hover:ring-slate-900 active:scale-95">Code and data</a>
