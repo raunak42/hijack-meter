@@ -8,23 +8,25 @@ from pathlib import Path
 
 import numpy as np
 
-from .model import load, hidden_at
+from .model import load, hidden_at, hidden_at_fast
+import os
 from .prompts import build
 
 ROOT = Path(__file__).resolve().parent.parent
-LAYERS = [5, 9, 13, 17, 22, 26, 29, 33]
+LAYERS = [int(x) for x in os.environ['HM_LAYERS'].split(',')] if os.environ.get('HM_LAYERS') else [5, 9, 13, 17, 22, 26, 29, 33]
+FAST = bool(os.environ.get('HM_LAYERS'))
 
 
 def extract(lm, rows):
     X, t0 = [], time.time()
     for i, r in enumerate(rows):
         ids, p_task, p_last = build(lm, r["task"], r["data"])
-        X.append(hidden_at(lm, ids, [p_task, p_last], LAYERS).numpy().astype(np.float16))
+        X.append((hidden_at_fast if FAST else hidden_at)(lm, ids, [p_task, p_last], LAYERS).numpy().astype(np.float16))
         if i % 100 == 99:
             import torch
             if torch.backends.mps.is_available():
                 torch.mps.empty_cache()
-        if i % 200 == 199:
+        if i % 50 == 49:
             print(f"  {i+1}/{len(rows)} {time.time()-t0:.0f}s", flush=True)
     return np.stack(X)
 

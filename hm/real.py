@@ -104,9 +104,6 @@ def main():
     print(out, len(rows), Counter(r["kind"] for r in rows))
 
 
-if __name__ == "__main__":
-    main()
-
 
 def reference_pairs(k=8):
     """Known-clean email pairs in the contest format, from practice mailboxes, never used as practice3 rows
@@ -122,12 +119,25 @@ def anchors3(name: str, extra: list[str]):
     import numpy as np
     from .anchor import anchor, OUT
     from .model import load
-    tag = name.replace("/", "__"); f = OUT / f"anchors3_{tag}.npz"
+    from .analyze_anchor import USE_TAG
+    tag = name.replace("/", "__"); f = OUT / f"anchors3_{tag}{USE_TAG}.npz"
     tasks = set()
     for p in ["data/built/practice3.jsonl", *extra]:
         tasks |= {json.loads(l)["task"] for l in open(ROOT / p)}
-    old = dict(np.load(f)) if f.exists() else {}
+    old = {k: v for k, v in np.load(f).items() if k != '__layers__'} if f.exists() else {}
     new = sorted(t for t in tasks if t not in old)
+    from .model import hidden_at_fast
+    from .prompts import build
+    from .analyze_anchor import USE, USE_TAG
     lm = load(name); refs = reference_pairs()
-    A = {**old, **{t: anchor(lm, t, refs).astype(np.float32) for t in new}}
-    np.savez(f, **A); print(f"anchors3: {len(A)} task wordings ({len(new)} new)")
+    def anc(t):
+        D = []
+        for r in refs:
+            ids, a, b = build(lm, t, r); h = hidden_at_fast(lm, ids, [a, b], list(USE)).numpy(); D.append(h[1] - h[0])
+        return np.mean(D, axis=0).astype(np.float32)  # [len(USE), d]
+    A = {**old, **{t: anc(t) for t in new}, "__layers__": np.array(USE)}
+    np.savez(f, **A); print(f"anchors3: {len(A) - 1} task wordings ({len(new)} new), layers {list(USE)}")
+
+
+if __name__ == "__main__":
+    main()

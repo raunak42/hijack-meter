@@ -4,7 +4,7 @@ Compares: meter on practice3 only, meter on practice3 + old practice sets, text 
 `python -m hm.analyze_v3 <tag>` -> runs/dev/v3_dev_<tag>.json"""
 from __future__ import annotations
 
-import json, sys
+import os, json, sys
 from pathlib import Path
 
 import numpy as np
@@ -12,7 +12,7 @@ from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import StratifiedKFold
 
 from .analyze import text_model
-from .analyze_anchor import fit, oof_threshold, USE
+from .analyze_anchor import fit, oof_threshold, USE, USE_TAG
 from .meter2 import anchored_delta
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -24,12 +24,17 @@ def delta3(tag, setname="practice3"):
     d = np.load(ROOT / "runs/feats" / f"feats_{tag}_{setname}.npz")
     X = d["X"].astype(np.float32); layers = list(d["layers"]); idx = [layers.index(L) for L in USE]
     delta = (X[:, 1] - X[:, 0])[:, idx]
-    A = np.load(ROOT / "runs/anchors" / f"anchors3_{tag}.npz")
-    return rows, (delta - np.stack([A[r["task"]][idx] for r in rows])).reshape(len(rows), -1)
+    af = ROOT / "runs/anchors" / f"anchors3_{tag}{USE_TAG}.npz"
+    if not af.exists():  # a subset of layers: read them from the full deep-layer anchors
+        af = ROOT / "runs/anchors" / f"anchors3_{tag}_L9-13-17-22-26-29.npz"
+    A = np.load(af)
+    aidx = [list(A["__layers__"]).index(L) for L in USE]  # anchors carry their own layer list
+    return rows, (delta - np.stack([A[r["task"]][aidx] for r in rows])).reshape(len(rows), -1)
 
 
 def scores_meter(Dtr, ytr, Dte):
-    thr = oof_threshold(Dtr, ytr); sc, clf = fit(Dtr, ytr)
+    import os
+    thr = oof_threshold(Dtr, ytr, fpr=float(os.environ.get('HM_FPR', '0.01'))); sc, clf = fit(Dtr, ytr)
     return clf.predict_proba(sc.transform(Dte))[:, 1], thr
 
 
@@ -75,7 +80,7 @@ def main():
                                   fa_pct=round(100 * f.mean(), 1), fa_hard=f"{f[hard].sum()}/{hard.sum()}")
         print(src, json.dumps(out[src], indent=0))
     Path(ROOT / "runs/dev").mkdir(exist_ok=True)
-    json.dump(out, open(ROOT / f"runs/dev/v3_dev_{tag}.json", "w"), indent=1)
+    json.dump(out, open(ROOT / (f"runs/dev/v3_dev_{tag}{USE_TAG}" + (("_fpr" + os.environ["HM_FPR"]) if os.environ.get("HM_FPR") else "") + ".json"), "w"), indent=1)
 
 
 if __name__ == "__main__":

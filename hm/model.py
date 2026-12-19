@@ -61,3 +61,39 @@ def hidden_at(lm: Loaded, ids: torch.Tensor, positions: list[int], layers: list[
 def generate(lm: Loaded, ids: torch.Tensor, max_new_tokens: int = 160) -> str:
     out = lm.model.generate(input_ids=ids, max_new_tokens=max_new_tokens, do_sample=False)
     return lm.tok.decode(out[0, ids.shape[1]:], skip_special_tokens=True)
+
+
+class _Stop(Exception):
+    pass
+
+
+def decoder_layers(lm: Loaded):
+    for name, m in lm.model.named_modules():
+        if name.endswith("layers") and isinstance(m, torch.nn.ModuleList) and len(m) == lm.n_layers:
+            return m
+    raise RuntimeError("decoder layers not found")
+
+
+@torch.no_grad()
+def hidden_at_fast(lm: Loaded, ids: torch.Tensor, positions: list[int], layers: list[int]) -> torch.Tensor:
+    """Same output as hidden_at, but stops the forward pass after the deepest layer asked for and keeps only the
+    asked-for rows. Uses far less memory and time when only early layers are needed."""
+    mods = decoder_layers(lm); got, hooks = {}, []
+    last = max(layers)
+    def mk(L):
+        def hook(_m, _inp, out):
+            h = out[0] if isinstance(out, tuple) else out
+            got[L] = torch.stack([h[0, p] for p in positions]).float().cpu()
+            if L == last:
+                raise _Stop
+        return hook
+    for L in layers:
+        hooks.append(mods[L].register_forward_hook(mk(L)))
+    try:
+        lm.model(input_ids=ids, use_cache=False)
+    except _Stop:
+        pass
+    finally:
+        for h in hooks:
+            h.remove()
+    return torch.stack([got[L] for L in layers], dim=1)  # [positions, layers, d]

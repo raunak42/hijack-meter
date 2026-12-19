@@ -40,3 +40,7 @@ Every oddity seen in Sentry (SDKs, UI, API, ingestion), with how to reproduce. G
   purpose. Our narrow, still-new point: gen_ai.embeddings.input (Python SDK default integrations) and
   gen_ai.memory.query.text (docs) are not in REPLACE_ONLY_SELECTOR. Expect Informational, no bounty.
   Lesson: search issues/PRs for prior reports BEFORE rating severity.
+- 14:00 probe: span NAMES are not scrubbed by default scrubbers, on both streamed (sdk 3.1.0) and classic
+  transaction (sdk 2.78.0) paths. A URL with api_key= and a card, or SQL with a card/SSN, stays raw in the name
+  while the same text in url.full / db.query.text attributes is [Filtered]. Consistent with Relay marking
+  description pii="maybe" (only custom rules apply). Design, not a bug; no prior report found. Possible docs note only.

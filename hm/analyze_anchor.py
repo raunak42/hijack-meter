@@ -14,7 +14,9 @@ from sklearn.model_selection import StratifiedKFold
 from sklearn.preprocessing import StandardScaler
 
 ROOT = Path(__file__).resolve().parent.parent
-USE = (9, 13, 17)
+import os as _os
+USE = tuple(int(x) for x in _os.environ['HM_USE'].split(',')) if _os.environ.get('HM_USE') else (9, 13, 17)
+USE_TAG = ('_L' + '-'.join(map(str, USE))) if _os.environ.get('HM_USE') else ''
 
 
 def load_all(tag):
