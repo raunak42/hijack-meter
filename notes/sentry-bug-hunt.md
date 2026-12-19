@@ -104,3 +104,9 @@ Side note: SDK sends the machine hostname (server.address) by default.
 ## 2026-12-19 21:32 · server_sample_rate report sent privately
 - Raunak emailed security@sentry.io with the write-up, 3-line patch and scripts. First (scrubbing) report: only Sentry's
   automatic acknowledgement so far. No public details of either until Sentry fixes them.
+
+### 2026-12-19 23:35 · Same number attribute sent as integer and as double (probe mixnum.py, own org)
+Question: SDKs send `517` as integer and `517.3` as double. Do `tags[x,number]` aggregates add both kinds, or silently
+drop one (wrong totals)? 6 spans: lat = 100, 200 (int), 300.0, 400.5 (double); tok = 10 (int), 20.5 (double).
+Result: correct. sum 1000.5, avg 250.125, p50 250, max 400.5, sum(tok) 30.5; filter `>150` matched int and double.
+Missing values come back as None on the events endpoint (unlike the trace endpoint, #135638). Not a finding.
