@@ -158,3 +158,7 @@ sentry-fix/private/ (git-ignored), for Raunak to send on the same thread. No det
 outputs, user info, HTTP bodies and stack variables (sentry_sdk/data_collection.py; per the published spec). An old
 `send_default_pii=False` raises `TypeError: Unknown option`, so an upgrade cannot silently keep a dead privacy setting.
 Deliberate and loud. Not a finding.
+
+### 2026-12-20 05:10 · Streamed spans at process exit without flush() (exit1.py, Python SDK 3.1)
+Four short scripts, two spans each: explicit flush → 2; plain exit → 2; sys.exit(0) → 2; os._exit(0) → 0 (skips atexit
+by design). The SDK's exit hook drains the span buffer on a normal exit. Not a finding.
