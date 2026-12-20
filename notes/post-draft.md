@@ -79,8 +79,9 @@ the one it missed shows why: a warm personal note ending in a one-line request, 
 `hijack.scan_part`). Of Gemma's 25 false alarms, 18 were set off by the sentence scan alone; the main meter was over its
 own line for only 4 of them. The scan is the part to fix next.
 
-**5. Three models, same test, same traces.** Each model has its own Sentry environment; the counts match the local
-results for all three:
+**5. Three models, same test, same traces.** Each model has its own Sentry environment. Gemma ran all 1,600 emails
+through Sentry; Llama and Qwen ran the 600 attacks there, and their caught, obeyed and caught-and-obeyed counts in Sentry
+match my local results exactly (their normal-email numbers are from local scoring):
 
 | model | caught | normal flagged | obeyed | obeyed & caught | verdict (set in advance) |
 |---|---|---|---|---|---|
