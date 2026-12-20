@@ -123,7 +123,8 @@ best bug of the project (see Bonus).
   Vercel AI SDK v5 and Anthropic prompt caching, the SDK sent input tokens without the cache and Sentry subtracted the
   cache again: one call showed -$0.0032 instead of +$0.0045.
 - **getsentry/sentry#135638** (issue, triaged): the trace API returns 0, false or "" for attributes a span never had.
-- TODO if filed: span metric monitors miss spans longer than the window + ~3 min.
+- **getsentry/sentry#135651** (issue): span metric monitors never count a span that runs more than ~3 minutes past
+  their window, so an alert on long agent runs or slow jobs stays silent. Measured with 5- and 10-minute windows.
 - Two private security reports, tested only in my own organisation with fake data; details after fixes.
 
 ## What I'd not claim
