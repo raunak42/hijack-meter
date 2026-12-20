@@ -201,3 +201,9 @@ once, each to its own 5-min monitor) shows where the real cut-off is and whether
 - **sweep3 (09:54), 10-min window:** 0, 10, 12, 13 min fired; 14, 16, 20 never. Cut-off ≈ window + 3 min in both
   windows, so it scales with the window. Draft rewritten around the two sweeps. SDK check rerun with 2 vs 12 min
   (sdk12.sh) because the old 6-min SDK result sits on the fuzzy edge.
+
+### TODO (Raunak asked, 2026-12-20 10:20): cost charged for a self-hosted model
+Trace b50d3757 (sealed-v2): gen_ai.chat with gen_ai.provider.name=local.transformers, model gemma-3-4b-it, shows
+gen_ai.cost.* ($0.000019 in, $0.000011 out, $0.00003 total); AI Agents "Estimated Cost" sums it (~$0.025 on 14d).
+Hypothesis: cost looked up by model name only, ignoring a local/self-hosted provider. Check: is it SDK or server side;
+which price table; is a local provider ever exempt; search issues (cost, provider, self-hosted, ollama, vllm).
