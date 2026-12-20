@@ -9,8 +9,9 @@ When a span lasts longer than the monitor's time window (plus a grace period of 
 windows it belongs to were all evaluated before the span arrived, and they are never evaluated again. The span is
 stored and shows up in Explore, but no monitor ever counts it.
 
-The same happens to any span that arrives later than one window after it started: child spans of a long transaction
-in SDKs that send the whole transaction at the end, and data a mobile SDK cached while offline.
+The same should happen to any span that arrives more than a window after it started (not tested beyond the cases
+below): child spans of a long transaction in SDKs that send the whole transaction at the end, and data a mobile SDK
+cached while offline.
 
 ## Why it matters
 
@@ -50,7 +51,24 @@ All spans were sent at the same moment, each at its own end time (as an SDK send
 The cut-off moves with the window: about 3 minutes past it in both cases. All spans are stored, with `timestamp`
 equal to their start time. A span that ended 10 minutes before it was sent never fired a 5-minute monitor either.
 
-SDK_RESULT_PENDING
+Same with the Python SDK (3.1.0, streamed spans): a 2-minute and a 12-minute span, started together, each with its own
+5-minute monitor. The 2-minute span fired its monitor; the 12-minute span never did.
+
+```python
+import os, threading, time, sentry_sdk
+sentry_sdk.init(dsn=os.environ["SENTRY_DSN"], traces_sample_rate=1.0)
+
+def job(name, secs):
+    sentry_sdk.new_trace()
+    with sentry_sdk.start_span(name=name, attributes={"sentry.op": "function", "probe": name}):
+        time.sleep(secs)
+
+threads = [threading.Thread(target=job, args=a) for a in (("short", 120), ("long", 720))]
+[t.start() for t in threads]; [t.join() for t in threads]
+sentry_sdk.flush()
+```
+
+Monitors: `count(span.duration) > 0` over 5 minutes, one on `probe:short`, one on `probe:long`.
 
 The same start-time filing shows in queries: a 2-hour span that ended a minute ago returns 0 for "last 15 minutes"
 and "last 1 hour", and 1 for "last 3 hours". For a search view that is a common convention; for monitors it means the
