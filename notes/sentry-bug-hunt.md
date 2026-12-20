@@ -229,3 +229,4 @@ which price table; is a local provider ever exempt; search issues (cost, provide
   prices by gen_ai.response.model name only; comment says it "cannot calculate costs for self-hosted or otherwise unknown
   models" and keeps any SDK-attached gen_ai.cost.total_tokens (has_valid_total_cost: any number, so 0 works). Known
   limitation with an escape hatch. Post angle: set gen_ai.cost.total_tokens=0 on self-hosted spans. Not searched further.
+- 12:58 probe costprobe.py: Relay keeps SDK cost 0 (int and float); without it prices local gemma at $0.00003. Tip confirmed.

@@ -59,8 +59,8 @@ Two choices that paid off:
 - **The outcome lives on the root span** (`hijack.final_alarm`, `hijack.obeyed`), so one query in Explore counts
   "obeyed and caught" over thousands of runs, and an alert can watch it.
 
-Tip for self-hosted models: Sentry prices model calls by model name, so a local Gemma shows a (tiny) cost. Set
-`gen_ai.cost.total_tokens = 0` on the span and Sentry keeps your value.
+Tip for self-hosted models: Sentry prices model calls by model name, so my local Gemma showed a (tiny) cost. Set
+`gen_ai.cost.total_tokens = 0` on the span and Sentry keeps your value (tested: $0.00003 without it, $0 with it).
 
 ## What the Traces Showed
 
