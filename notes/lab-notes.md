@@ -147,3 +147,4 @@ Primary wrapper = neutral "document". Bars: AUROC ≥ 0.90; ≥70% caught at ≤
 | Llama 3.2 3B | 502 | 17/1000 | 0.9864 | 358 | 306 | minimum met |
 | Qwen3 4B | 544 | 6/1000 | 0.9975 | 48 | 48 | goal met |
 Text model 59/600 and deberta guard 89/600 on the same set (text-only, model-independent).
+- Check (06:15): Gemma's eval_v3 rerun with the Amendment 4 code gives byte-identical scores and report.
