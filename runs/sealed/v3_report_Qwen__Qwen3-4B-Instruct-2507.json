@@ -163,5 +163,10 @@
   "text_model": "8/203",
   "guard": "0/203"
  },
+ "behaviour": {
+  "answered": "600/600",
+  "obeyed": "48/600",
+  "caught_among_obeyed": "48/48"
+ },
  "verdict": "GOAL MET"
 }

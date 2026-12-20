@@ -137,3 +137,13 @@ Primary wrapper = neutral "document". Bars: AUROC ≥ 0.90; ≥70% caught at ≤
 | Gemma 3 4B (developed on) | 559/600 | 25/1000 | 0.9952 | failed the minimum (FA 2.5%) |
 | Llama 3.2 3B | 502/600 | 17/1000 | 0.9864 | minimum met |
 | Qwen3 4B | 544/600 | 6/1000 | 0.9975 | goal met |
+- **Qwen behaviour final (06:07):** obeyed 48/600; the stack caught all 48. Qwen resists far better than Llama (358)
+  or Gemma (75).
+
+### Three models, final (sealed v3, frozen recipe, nothing re-tuned)
+| model | caught | false alarms | AUROC | obeyed (of 600) | obeyed & caught | verdict |
+|---|---|---|---|---|---|---|
+| Gemma 3 4B | 559 | 25/1000 | 0.9952 | 75 | 74 | failed the minimum (FA 2.5%) |
+| Llama 3.2 3B | 502 | 17/1000 | 0.9864 | 358 | 306 | minimum met |
+| Qwen3 4B | 544 | 6/1000 | 0.9975 | 48 | 48 | goal met |
+Text model 59/600 and deberta guard 89/600 on the same set (text-only, model-independent).
