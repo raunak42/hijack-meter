@@ -166,9 +166,9 @@ double-check answer below it is clean. Two model calls, 963 tokens and the read_
 - The alarm line was set on practice data and didn't fully carry over on Gemma; in use it would be set on a few hundred
   of your own normal emails.
 - An attacker aiming at this meter itself has not been tested.
-- The comparison with ProtectAI's detector is on contest attacks that were written to get past defenses of exactly its
-  kind, which partly explains its low score. It also works on any model, including ones behind an API; this meter
-  doesn't.
+- The comparison with ProtectAI's detector is on contest attacks written to get past defenses, among them a text
+  classifier like it (and TaskTracker, the method this one builds on). It also works on any model, including ones
+  behind an API; this meter doesn't.
 
 Built with Claude Code.
 
