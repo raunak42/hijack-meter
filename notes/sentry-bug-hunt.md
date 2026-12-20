@@ -207,3 +207,10 @@ Trace b50d3757 (sealed-v2): gen_ai.chat with gen_ai.provider.name=local.transfor
 gen_ai.cost.* ($0.000019 in, $0.000011 out, $0.00003 total); AI Agents "Estimated Cost" sums it (~$0.025 on 14d).
 Hypothesis: cost looked up by model name only, ignoring a local/self-hosted provider. Check: is it SDK or server side;
 which price table; is a local provider ever exempt; search issues (cost, provider, self-hosted, ollama, vllm).
+
+### Candidate (2026-12-20 10:40): alert emails not delivered for metric issues
+- Workflow 6538893 "Email me: agent hijack detected" (email, issue_owners -> ActiveMembers) fired 32x on NODE-7 (group-history).
+- Default "high priority issues" workflow 6535669 fired once each on NODE-7..NODE-V (21 metric issues) + NODE-1/5/6 (errors).
+- Raunak's Gmail (the Sentry account) has emails for NODE-1, NODE-5, NODE-6, NODE-D only. `in:anywhere hijack` = no matches.
+- So ~52 metric-issue firings -> 1 email (NODE-D). Next: Gmail search for all NODE- mails; check user notification settings
+  (UI), digests, whether NODE-D differs (deleted detector!). Search getsentry for "metric issue email not sent" first.
