@@ -1,10 +1,10 @@
-# Deleting a metric monitor while its issue is open leaves the issue unresolved forever
+# Deleting or disabling a metric monitor while its issue is open leaves the issue unresolved forever
 
 **Repo:** getsentry/sentry · **Area:** Alerts / metric monitors (workflow engine)
 
 ## What happens
 
-When a metric monitor is deleted while it has an open issue, the issue stays unresolved. Nothing can resolve it any
+When a metric monitor is deleted or disabled while it has an open issue, the issue stays unresolved. Nothing can resolve it any
 more: the monitor that would have auto-resolved it is gone. It sits in the issue stream as an ongoing alert for a
 monitor that no longer exists.
 
@@ -21,6 +21,16 @@ One span sent to each.
 | Kept | nothing | resolved by the monitor, about 4 minutes after firing |
 | Deleted | deleted it (`DELETE /organizations/{org}/detectors/{id}/`) as soon as its issue opened | **still unresolved** |
 
+Disabling does the same. A second pair of monitors, one disabled (`PUT .../detectors/{id}/` with `"enabled": false`,
+confirmed by the response) as soon as its issue opened:
+
+| Monitor | What I did | Issue 15 minutes later |
+|---|---|---|
+| Kept | nothing | resolved |
+| Disabled | disabled it as soon as its issue opened | **still unresolved** |
+
+The disabled monitor's own API response still lists the open issue as its `latestGroup`.
+
 A second deleted monitor's issue was still unresolved after 2 hours. Monitors deleted after their issue had already
 resolved left nothing behind, so it only happens when the issue is open at the time of deletion.
 
@@ -32,8 +42,8 @@ resolved left nothing behind, so it only happens when the issue is open at the t
 
 ## Expected
 
-Resolve (or close) a metric monitor's open issue when the monitor is deleted, as #135189 now does for cron and
-uptime monitors. Disabling a metric monitor may need the same, as it did for crons.
+Resolve (or close) a metric monitor's open issue when the monitor is deleted or disabled, as #135189 now does for
+cron and uptime monitors.
 
 ## Environment
 

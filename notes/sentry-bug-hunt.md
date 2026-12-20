@@ -173,3 +173,5 @@ monitor deleted on firing, one kept as control) running; result below.
   unresolved 15 min after deletion (NODE-C still open after 2 h). Control monitor deleted afterwards. Searched first:
   only #135189 (the cron/uptime fix). Draft public issue: sentry-fix/ISSUE-deleted-metric-monitor-orphan.md.
   NODE-C and NODE-D left open on purpose as evidence until Raunak files.
+- **Disabling too (07:04, disable1.py):** kept → NODE-F resolved; disabled while open (enabled:false confirmed) →
+  NODE-G still unresolved 15 min later. Draft updated to cover delete and disable. Both test monitors deleted.
