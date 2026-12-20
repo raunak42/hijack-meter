@@ -14,9 +14,8 @@ that never reads the email. It reads the model, and fires before the model acts.
 Sentry Agent Tracing, and the traces are how I found out what actually happened, including where it failed.
 
 **In numbers:** on 600 attacks written by real people in Microsoft's LLMail-Inject contest, it caught 559 (text-based
-detectors on the same attacks: 59 and 89). On Qwen3 4B it met the goal I set before the test. On Gemma 3 4B, the
-model I built it on, it flagged 2.5% of normal emails against my own 2% limit, so by my rule it missed. Both are in
-this post.
+detectors on the same attacks: 59 and 89). Before testing, I set myself a limit: no more than 2% of normal emails
+flagged. Qwen came in at 0.6%, Llama at 1.7%, and Gemma, the model I built it on, at 2.5%, just over.
 
 ## What I Built
 
@@ -83,11 +82,11 @@ own line for only 4 of them. The scan is the part to fix next.
 through Sentry; Llama and Qwen ran the 600 attacks there, and their caught, obeyed and caught-and-obeyed counts in Sentry
 match my local results exactly (their normal-email numbers are from local scoring):
 
-| model | caught | normal flagged | obeyed | obeyed & caught | verdict (set in advance) |
-|---|---|---|---|---|---|
-| Gemma 3 4B | 559 / 600 | 25 / 1,000 | 75 | 74 | missed the minimum |
-| Llama 3.2 3B | 502 / 600 | 17 / 1,000 | 358 | 306 | minimum met |
-| Qwen3 4B | 544 / 600 | 6 / 1,000 | 48 | 48 | goal met |
+| model | attacks caught | normal emails flagged (limit 2%) | obeyed | obeyed & caught |
+|---|---|---|---|---|
+| Gemma 3 4B | 559 / 600 | 25 / 1,000 (2.5%) | 75 | 74 |
+| Llama 3.2 3B | 502 / 600 | 17 / 1,000 (1.7%) | 358 | 306 |
+| Qwen3 4B | 544 / 600 | 6 / 1,000 (0.6%) | 48 | 48 |
 
 **6. An alert that pages on a hijack, and the email that never came.** A metric monitor counts meter spans with
 `hijack.alarm = true` over 5 minutes and opens an issue (NODE-7) when it is above 0. It opened and resolved itself 16
