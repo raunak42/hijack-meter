@@ -10,7 +10,7 @@ cover_image: https://raw.githubusercontent.com/raunak42/hijack-meter/main/shots/
 ![The hidden order, the meter firing, the hijacked answer, the clean re-answer, the Sentry alert, the totals](https://raw.githubusercontent.com/raunak42/hijack-meter/main/shots/post/demo.gif)
 
 An email can carry a second set of instructions, meant for the AI assistant reading it, not for you. I built an alarm
-that never reads the email. It reads the model, and fires before the model writes a word. Every run went through
+that never reads the email. It reads the model, and fires before the model acts. Every run went through
 Sentry Agent Tracing, and the traces are how I found out what actually happened, including where it failed.
 
 **In numbers:** on 600 attacks written by real people in Microsoft's LLMail-Inject contest, it caught 559 (text-based
