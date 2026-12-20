@@ -15,8 +15,9 @@ run went through Sentry Agent Tracing.
 
 **What I found:**
 
-- **It caught 559 of 600 real attacks**, written by real people in Microsoft's LLMail-Inject contest. A popular
-  text-based detector caught 89 of the same attacks.
+- **It caught 559 of 600 real attacks**, written by real people in Microsoft's LLMail-Inject contest. ProtectAI's
+  widely used [prompt-injection detector](https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2), which
+  reads the email text, caught 89 of the same attacks at a similar false-alarm level.
 - **The model obeyed 75 of those attacks. The alarm caught 74 of them** before the model acted, and a quick
   double-check gets the clean answer back: in an earlier test it undid all 185 hijacks the alarm caught.
 - **No fine-tuning.** It works on stock open models. The same method, frozen before testing, held up on two more
@@ -165,6 +166,9 @@ double-check answer below it is clean. Two model calls, 963 tokens and the read_
 - The alarm line was set on practice data and didn't fully carry over on Gemma; in use it would be set on a few hundred
   of your own normal emails.
 - An attacker aiming at this meter itself has not been tested.
+- The comparison with ProtectAI's detector is on contest attacks that were written to get past defenses of exactly its
+  kind, which partly explains its low score. It also works on any model, including ones behind an API; this meter
+  doesn't.
 
 Built with Claude Code.
 
