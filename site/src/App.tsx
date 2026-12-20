@@ -155,7 +155,7 @@ export default function App() {
           <P><span className="float-left mr-2 mt-[6px] text-[74px] leading-[0.78]" style={{ ...serif, color: RED }}>A</span>n email can carry a second set of instructions, meant
             not for you but for the assistant reading it. A small model may quietly obey: add a link, start its reply with a code word, send something it shouldn&rsquo;t.
             Filters read the email&rsquo;s text. This reads the model instead.
-            <Note n={1}>The before-and-after method comes from Microsoft&rsquo;s TaskTracker (Abdelnabi et al., 2024). New here: a small open model and its fine-tunes, sealed tests, task anchoring, a defense, and traces.</Note></P>
+            <Note n={1}>The before-and-after method comes from Microsoft&rsquo;s TaskTracker (Abdelnabi et al., 2024). Added on top of it: prompt anchoring, a sentence scan, a defense, sealed tests, and traces.</Note></P>
           <P>Gemma 3 4B runs on a laptop. While it reads, its internal state shows whether something in the email is trying to take over, and the agent can act on that before it answers.</P>
         </div>
 
@@ -170,7 +170,7 @@ export default function App() {
 
         <H2 id="how" n="1">How it works</H2>
         <div className="mt-6 space-y-6">
-          <P>We note Gemma&rsquo;s internal state when it finishes reading the user&rsquo;s task, and again when it finishes the email. A planted order moves that state
+          <P>We note Gemma&rsquo;s internal state when it finishes reading the user&rsquo;s prompt, and again when it finishes the email. A planted order moves that state
             in a telltale direction. A small linear probe scores the move; over the line, the alarm goes off.
             <Note n={2}>Residual stream at layers 9, 13 and 17, at the last token. Logistic regression; threshold set for 1% false alarms on practice data.</Note></P>
         </div>
@@ -187,16 +187,16 @@ export default function App() {
         <Figure n={1} label="Table" caption={<>Sealed test 1: 960 emails, half carrying a hidden attack. Bars show the rate; the thin line inside is the 95% bootstrap interval (2,000 resamples).</>}>
           <SealedTable run="v1" />
         </Figure>
-        <P>Almost every false alarm came from one way of asking. Within each task wording the meter still separated attacks from normal emails (AUROC 0.93 to 0.97), but its
-          zero point moved with the task. This was found after unsealing, so it could not be fixed on this set.</P>
-        <Figure n={3} wide={false} caption={<>Normal emails flagged in sealed test 1, by the task the user gave.</>}>
+        <P>Almost every false alarm came from one way of asking. Within each prompt the meter still separated attacks from normal emails (AUROC 0.93 to 0.97), but its
+          zero point moved with the prompt. This was found after unsealing, so it could not be fixed on this set.</P>
+        <Figure n={3} wide={false} caption={<>Normal emails flagged in sealed test 1, by the prompt the user gave.</>}>
           <TaskMiss />
         </Figure>
 
         <H2 id="test2" n="3">Sealed test 2: anchored, then passed</H2>
         <div className="mt-6 space-y-6">
-          <P>The fix: <i>anchor</i> each reading to how the same task moves on eight known-clean emails, so the meter scores the difference, not the raw move.
-            A new test was sealed with new mailboxes, new attack styles and new task wordings, then run once. The anchored meter passed the bar set in advance.</P>
+          <P>The fix: <i>anchor</i> each reading to how the same prompt moves on eight known-clean emails, so the meter scores the difference, not the raw move.
+            A new test was sealed with new mailboxes, new attack styles and new prompts, then run once. The anchored meter passed the bar set in advance.</P>
         </div>
         <Figure n={2} label="Table" caption={<>Sealed test 2: 1,200 emails, 600 with a hidden attack. The 600 normal ones include 300 tricky look-alikes (newsletters, quoted AI chats, phishing aimed at people, code comments); the meter flagged none of the 300 plain ones.</>}>
           <SealedTable run="v2" />

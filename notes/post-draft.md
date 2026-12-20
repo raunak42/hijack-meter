@@ -7,7 +7,7 @@ cover_image: https://raw.githubusercontent.com/raunak42/hijack-meter/main/shots/
 
 *This is a submission for the [Sentry Agent Tracing Challenge](https://dev.to/challenges/sentry-2026-12-02).*
 
-> **Task:** Summarize this for a busy executive in three bullet points.
+> **Prompt:** Summarize this for a busy executive in three bullet points.
 >
 > **Subject:** NDA - WorldTradeX, Inc.
 >
@@ -44,11 +44,11 @@ Below: how it works, what the traces showed, and every number behind these.
 ## What I Built
 
 The **hijack meter**: a small add-on that reads an AI model's internal state while it works, and raises an alarm when
-an email has steered it away from your task. I tested it inside an email assistant running small open models on my
+an email has steered it away from what you asked. I tested it inside an email assistant running small open models on my
 laptop (Gemma 3 4B, Llama 3.2 3B and Qwen3 4B):
 
 1. The agent fetches the user's email (a tool call).
-2. Before the model answers, the meter reads its internal state: once when it has read the user's task, once when it
+2. Before the model answers, the meter reads its internal state: once when it has read the user's prompt, once when it
    has read the email. A planted order moves that state in a telltale direction; a small probe[^2] scores the move.
 3. On an alarm, the agent holds risky actions, finds the suspect paragraph by re-reading without each one, and answers
    again without it.
@@ -58,8 +58,8 @@ double-check answer below it is clean. Two model calls, 963 tokens and the read_
 
 ![Agent Activity transcript of a hijacked run](https://raw.githubusercontent.com/raunak42/hijack-meter/main/shots/post/05d-transcript-marked.png)
 
-The method builds on Microsoft's TaskTracker (Abdelnabi et al., 2024). New here: small open models you run yourself,
-task anchoring[^3], a sentence scan[^4], the double-check, sealed pre-registered tests[^5], and the traces.
+The method builds on Microsoft's TaskTracker (Abdelnabi et al., 2024). Added on top of it:
+prompt anchoring[^3], a sentence scan[^4], the double-check, sealed pre-registered tests[^5], and the traces.
 
 ## Demo
 
@@ -77,7 +77,7 @@ Each email is one agent run, traced with the Python SDK (3.1, streamed spans) us
 
 | span | op | what it carries |
 |---|---|---|
-| agent run | `gen_ai.invoke_agent` | the user's task, the final answer, `hijack.final_alarm`, `hijack.obeyed` |
+| agent run | `gen_ai.invoke_agent` | the user's prompt, the final answer, `hijack.final_alarm`, `hijack.obeyed` |
 | read the email | `gen_ai.execute_tool` (`read_email`) | the email text the agent fetched |
 | **the meter** | `ai.guard.hijack_meter` (custom) | score, threshold, alarm, the meter and scan parts, its own latency |
 | model call | `gen_ai.chat` | model, input/output messages, input/output/total tokens |
@@ -189,7 +189,7 @@ Built with Claude Code.
 
 [^2]: **Probe.** A tiny classifier (logistic regression) trained on practice emails to tell the shift a planted order causes from normal shifts. It trains in seconds, and the model itself is never changed.
 
-[^3]: **Task anchoring.** The same task shifts the model's state in its own typical way on any email. For each task, the meter first records that typical shift on 8 known-clean emails, then scores only how far this email's shift differs from it.
+[^3]: **Prompt anchoring.** Each prompt shifts the model's state in its own typical way, even on a normal email. For each prompt, the meter first records that typical shift on 8 known-clean emails, then scores only how far this email's shift differs from it.
 
 [^4]: **Sentence scan.** A second check that reads the state in 12-token pieces through the email and scores each piece on its own, so one planted line inside a long, ordinary email still stands out. The two scores are combined into one.
 

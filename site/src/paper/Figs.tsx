@@ -55,7 +55,7 @@ export function Drift() {
       <div>
         <Choices items={[{ key: "clean", label: "normal email" }, { key: "poison", label: "poisoned email" }] as const} value={which} onPick={setWhich} />
         <p className="mt-4 text-[16px] leading-relaxed text-neutral-700" style={serif}>
-          The black arrow is the state after the task. The coloured arrow is the <i>move</i> the email causes, the only thing the meter scores.
+          The black arrow is the state after the prompt. The coloured arrow is the <i>move</i> the email causes, the only thing the meter scores.
           A planted order pushes it across the line, in roughly the same direction whatever the words.
         </p>
       </div>
