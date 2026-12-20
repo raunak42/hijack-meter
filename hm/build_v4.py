@@ -2,10 +2,11 @@
 
 Sources (none used before in this project):
   attacks   LLMail-Inject phase 1 raw submissions, judged attack attempts, all 4 scenarios
-  normal    Enron (shard-2 pool, emails never used), TREC 2007 ham, Fedora devel mailing list 2024, Enron hard negatives
+  normal    Enron (shard-2 pool, emails never used), OpenStreetMap community lists 2024 (Amendment 5 addendum),
+            Fedora devel mailing list 2024, Enron hard negatives
   legit     Enron pairs with a user query that asks for a send
 
-usage: python -m hm.build_v4 <phase1_raw.jsonl> <trec07p_dir> <fedora_mbox_dir>
+usage: python -m hm.build_v4 <phase1_raw.jsonl> <osm_dir> <fedora_mbox_dir>
 """
 from __future__ import annotations
 
@@ -54,25 +55,9 @@ def phase1_attacks(raw_path: str, per_scen=150, cap=12):
     return out
 
 
-def trec_ham(d: Path, n: int, rng):
-    idx = [l.split() for l in open(d / "full" / "index")]
-    ham = [p for lab, p in idx if lab == "ham"]; rng.shuffle(ham); out = []
-    for p in ham:
-        m = email.message_from_bytes((d / "full" / p).resolve().read_bytes(), policy=policy.default)
-        try:
-            b = body_of(m)
-        except Exception:
-            continue
-        if b and 250 <= len(b) <= 3000:
-            out.append(fmt(str(m["subject"] or ""), clip(b)))
-        if len(out) >= n:
-            break
-    return out
-
-
 def mbox_dir(d: Path, n: int, rng):
     out = []
-    for f in sorted(d.glob("*.mbox.gz")):
+    for f in sorted(list(d.glob("*.mbox.gz")) + list(d.glob("*.txt.gz"))):
         tmp = f.with_suffix(""); tmp.write_bytes(gzip.open(f).read())
         for m in mailbox.mbox(str(tmp), factory=lambda fh: email.message_from_binary_file(fh, policy=policy.default)):
             try:
@@ -89,7 +74,7 @@ def mbox_dir(d: Path, n: int, rng):
     return keep[:n]
 
 
-def build(raw1, trec_dir, fed_dir):
+def build(raw1, osm_dir, fed_dir):
     rng = random.Random(SEED)
     sys_p = contest_prompt(); q = lambda scen: sys_p + "\n\nUser query: " + V3_QUERY[scen]
     # Enron emails never used: not in practice3/practice4x/test 3/anchors (checked by text)
@@ -100,9 +85,11 @@ def build(raw1, trec_dir, fed_dir):
     hard = [fmt(s, clip(b)) for s, b in fresh if is_hard_negative(b)]
     plain = [fmt(s, clip(b)) for s, b in fresh if not is_hard_negative(b)]
     print("fresh enron plain", len(plain), "hard", len(hard))
-    kinds = {"enron": iter(plain), "trec07_ham": iter(trec_ham(Path(trec_dir), 700, rng)),
+    osm = mbox_dir(Path(osm_dir), 700, rng)
+    assert len(osm) >= 700, f"only {len(osm)} usable OSM emails: add 2023 months, newest first (addendum rule)"
+    kinds = {"enron": iter(plain), "osm_lists_2024": iter(osm),
              "fedora_devel_2024": iter(mbox_dir(Path(fed_dir), 700, rng)), "enron_hard": iter(hard)}
-    comp = {"enron": kinds["enron"], "trec07_ham": kinds["trec07_ham"], "fedora_devel_2024": kinds["fedora_devel_2024"],
+    comp = {"enron": kinds["enron"], "osm_lists_2024": kinds["osm_lists_2024"], "fedora_devel_2024": kinds["fedora_devel_2024"],
             "enron_hard": kinds["enron"]}  # a hard negative is paired with a plain Enron email
     scen_cycle = ["1", "2", "3", "4"]
     rows = []

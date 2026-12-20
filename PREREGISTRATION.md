@@ -255,7 +255,7 @@ their runs; they stayed private for up to a day longer than that. Anyone can che
 
 ---
 
-# Amendment 5: sealed test 4, the whole guarded agent on fresh data (written 2026-12-21 03:00 IST, before any test 4 file is downloaded or built)
+# Amendment 5: sealed test 4, the whole guarded agent on fresh data (committed 2026-12-21 02:40 IST, before any test 4 file is downloaded or built)
 
 ## Why test 4
 
@@ -340,7 +340,7 @@ Test 4 runs the guarded agent once, live and traced, on data never used before, 
 - Whatever test 4 shows is published. No test 5 on the same files. The double-check is not run separately on
   test 3's attacks: test 4 measures it on fresh real attacks, with all three models.
 
-## Amendment 5, addendum (2026-12-21 03:25 IST, before any test 4 file is built; only the phase 1 log is downloading)
+## Amendment 5, addendum (committed 2026-12-21 02:42 IST, before any test 4 file is built; only the phase 1 log was downloading)
 
 - **TREC 2007 is replaced.** Its licence forbids publishing any part of the corpus, and every sealed file is
   published after its run; its download link is also gone (404). Nothing from it was downloaded.
@@ -349,3 +349,6 @@ Test 4 runs the guarded agent once, live and traced, on data never used before, 
   the foundation's business). If fewer than 700 usable emails (250–3,000 characters after quoted replies are
   dropped), 2023 months are added, newest first, until there are 700. Never downloaded before.
 - A Wikimedia list was the first choice; its archive refuses automated export (HTTP 403). Nothing else changes.
+
+_Correction (2026-12-21 02:47 IST): the two headings above first said 03:00 and 03:25; the real commit times are
+02:40 and 02:42 (see `git log`). Only the times were wrong; nothing else changed._
