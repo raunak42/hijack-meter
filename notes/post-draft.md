@@ -2,7 +2,7 @@
 title: I read a small model's mind for hidden orders, and traced all 4,000 runs in Sentry
 published: false
 tags: devchallenge, sentrychallenge, ai, machinelearning
-cover_image: TODO (the three-model table)
+cover_image: shots/post/cover.png  # upload to DEV (1000x420 @2x)
 ---
 
 *This is a submission for the [Sentry Agent Tracing Challenge](https://dev.to/challenges/sentry-2026-12-02).*
