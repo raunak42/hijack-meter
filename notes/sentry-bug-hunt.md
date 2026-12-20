@@ -191,3 +191,5 @@ So the cut-off is not "longer than the window"; 7 min > 5 min still counted. Dra
 is unsafe. Do NOT file ISSUE-span-monitors-long-spans.md until the sweep (sweep1.py: 0/4/6/7/8/9/12 min, all sent at
 once, each to its own 5-min monitor) shows where the real cut-off is and whether it is stable.
 - 2026-12-20 09:14 IST: Raunak sent the alerts follow-up on the server_sample_rate thread (to security@sentry.io), with a note that perry-hv is registered under his other email.
+- 09:14 sweep1 void: all 7 spans rejected `invalid_dsc` (7 spans with different trace ids in one envelope; my error).
+  Sentry recorded the outcome correctly in stats_v2. Rerun as sweep2.py, one envelope per span.
