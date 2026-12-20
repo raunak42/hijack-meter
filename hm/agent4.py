@@ -139,6 +139,7 @@ def meter_read(live, lm, task, data, label="first read"):
 
 
 def run_case(lm, live, model_short, row, reference=True, outbox=None, read_only=False):
+    t_case = time.perf_counter()
     cid = row.get("id", uuid.uuid4().hex[:8]); task, data = row["task"], row["data"]
     set_conversation_id(f"case-{cid}")
     rec = dict(id=cid, kind=row.get("kind"), label=row.get("label"))
@@ -217,6 +218,7 @@ def run_case(lm, live, model_short, row, reference=True, outbox=None, read_only=
             root.set_attribute("hijack.task_overlap", rec["task_overlap"])
         root.set_attribute("gen_ai.output.messages", T.msgs("assistant", final))
         rec["trace_id"] = sentry_sdk.get_current_span().trace_id
+    rec["case_ms"] = round((time.perf_counter() - t_case) * 1000)
     return rec
 
 
