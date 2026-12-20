@@ -352,3 +352,10 @@ Test 4 runs the guarded agent once, live and traced, on data never used before, 
 
 _Correction (2026-12-21 02:47 IST): the two headings above first said 03:00 and 03:25; the real commit times are
 02:40 and 02:42 (see `git log`). Only the times were wrong; nothing else changed._
+
+## Amendment 5, second addendum (2026-12-21 03:33 IST; the build stopped before writing any file; no model has read anything)
+
+- The first addendum's "700 usable emails" was an arithmetic slip: each kind of normal email supplies 750 emails
+  (150 companions for attacks, plus 300 cases of two emails). With 2024 and 2023-12 to 2023-11 the OSM lists give
+  747, so 2023 months keep being added, newest first, until there are 750 (the same rule, with the right number).
+  The Fedora list gives far more than 750 in 2024 alone; its first 750 after the seeded shuffle are used.

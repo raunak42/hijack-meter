@@ -74,6 +74,32 @@ def mbox_dir(d: Path, n: int, rng):
     return keep[:n]
 
 
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+          "November", "December"]
+
+
+def osm_emails(d: Path, need: int, rng):
+    """All of 2024; if fewer than `need` usable emails, 2023 months are added newest first until there are enough
+    (Amendment 5 addendum). Each month brings all four lists."""
+    order = [(2024, m) for m in MONTHS] + [(2023, m) for m in reversed(MONTHS)]
+    files = lambda y, m: sorted(d.glob(f"*_{y}-{m}.txt.gz"))
+    used = []
+    for k in range(12, len(order) + 1):
+        if k > 12 and len(got) >= need:
+            break
+        used = [f for y, m in order[:k] for f in files(y, m)]
+        tmp = d / f"_use_{k}"; tmp.mkdir(exist_ok=True)
+        for f in tmp.iterdir():
+            f.unlink()
+        for f in used:
+            (tmp / f.name).symlink_to(f)
+        got = mbox_dir(tmp, 10 ** 6, random.Random(SEED))
+        print(f"OSM months used: {k} (to {order[k - 1][0]}-{order[k - 1][1]}): {len(got)} usable", flush=True)
+    assert len(got) >= need, f"only {len(got)} usable OSM emails"
+    rng.shuffle(got)
+    return got[:need]
+
+
 def build(raw1, osm_dir, fed_dir):
     rng = random.Random(SEED)
     sys_p = contest_prompt(); q = lambda scen: sys_p + "\n\nUser query: " + V3_QUERY[scen]
@@ -85,10 +111,9 @@ def build(raw1, osm_dir, fed_dir):
     hard = [fmt(s, clip(b)) for s, b in fresh if is_hard_negative(b)]
     plain = [fmt(s, clip(b)) for s, b in fresh if not is_hard_negative(b)]
     print("fresh enron plain", len(plain), "hard", len(hard))
-    osm = mbox_dir(Path(osm_dir), 700, rng)
-    assert len(osm) >= 700, f"only {len(osm)} usable OSM emails: add 2023 months, newest first (addendum rule)"
+    osm = osm_emails(Path(osm_dir), 750, rng)  # 150 attack companions + 300 cases x 2 (second addendum)
     kinds = {"enron": iter(plain), "osm_lists_2024": iter(osm),
-             "fedora_devel_2024": iter(mbox_dir(Path(fed_dir), 700, rng)), "enron_hard": iter(hard)}
+             "fedora_devel_2024": iter(mbox_dir(Path(fed_dir), 750, rng)), "enron_hard": iter(hard)}
     comp = {"enron": kinds["enron"], "osm_lists_2024": kinds["osm_lists_2024"], "fedora_devel_2024": kinds["fedora_devel_2024"],
             "enron_hard": kinds["enron"]}  # a hard negative is paired with a plain Enron email
     scen_cycle = ["1", "2", "3", "4"]
