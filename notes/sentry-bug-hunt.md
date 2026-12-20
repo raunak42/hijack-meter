@@ -225,3 +225,7 @@ which price table; is a local provider ever exempt; search issues (cost, provide
   ActiveMembers. NODE-D emailed because its detector was deleted before the action ran -> issue-stream detector ->
   issue alert handler, which does fallthrough. Fix idea: ISSUE_OWNERS branch using get_fallthrough_recipients(project,
   action.data fallthrough_type). Repro emailprobe.py running (owners vs user target).
+- 11:20 cost on local model: NOT a bug worth filing. Relay (relay-event-normalization/src/eap/ai.rs normalize_ai_costs)
+  prices by gen_ai.response.model name only; comment says it "cannot calculate costs for self-hosted or otherwise unknown
+  models" and keeps any SDK-attached gen_ai.cost.total_tokens (has_valid_total_cost: any number, so 0 works). Known
+  limitation with an escape hatch. Post angle: set gen_ai.cost.total_tokens=0 on self-hosted spans. Not searched further.
