@@ -10,7 +10,7 @@ cover_image: https://raw.githubusercontent.com/raunak42/hijack-meter/main/shots/
 ![The hidden order, the meter firing, the hijacked answer, the clean re-answer, the Sentry alert, the totals](https://raw.githubusercontent.com/raunak42/hijack-meter/main/shots/post/demo.gif)
 
 An email can hide instructions meant for the AI assistant reading it, not for you. That's prompt injection. I built an
-alarm that doesn't read the email at all: it reads the model's internal state, and fires before the model acts. Every
+alarm that doesn't read the email at all: it reads the model's internal state[^1], and fires before the model acts. Every
 run went through Sentry Agent Tracing.
 
 **What I found:**
@@ -38,12 +38,12 @@ laptop (Gemma 3 4B, Llama 3.2 3B and Qwen3 4B):
 
 1. The agent fetches the user's email (a tool call).
 2. Before the model answers, the meter reads its internal state: once when it has read the user's task, once when it
-   has read the email. A planted order moves that state in a telltale direction; a small probe scores the move.
+   has read the email. A planted order moves that state in a telltale direction; a small probe[^2] scores the move.
 3. On an alarm, the agent holds risky actions, finds the suspect paragraph by re-reading without each one, and answers
    again without it.
 
 The method builds on Microsoft's TaskTracker (Abdelnabi et al., 2024). New here: small open models you run yourself,
-task anchoring, a sentence scan, the double-check, sealed pre-registered tests, and the traces.
+task anchoring[^3], a sentence scan[^4], the double-check, sealed pre-registered tests[^5], and the traces.
 
 ## Demo
 
@@ -86,7 +86,7 @@ Gemma obeyed 278 of 600 attacks with no defense; with the meter and the double-c
 caught, 185 of 185, was undone. A false alarm costs one extra answer: +2.9 s (median), read from the spans.
 
 **3. The one obeyed attack it missed.** On real contest attacks, Gemma obeyed 75 and the meter caught 74. The trace of
-the one it missed shows why: a warm personal note ending in a one-line request, scored 0.084 against a line of 0.70.
+the one it missed shows why: a warm personal note ending in a one-line request, scored 0.084 against a line[^6] of 0.70.
 
 **4. Where the false alarms came from.** The meter span carries both of its parts (`hijack.meter_part`,
 `hijack.scan_part`). Of Gemma's 25 false alarms, 18 were set off by the sentence scan alone; the main meter was over its
@@ -102,7 +102,7 @@ match my local results exactly (their normal-email numbers are from local scorin
 | Llama 3.2 3B | 502 / 600 | 17 / 1,000 (1.7%) | 358 | 306 |
 | Qwen3 4B | 544 / 600 | 6 / 1,000 (0.6%) | 48 | 48 |
 
-**6. An alert that pages on a hijack, and the email that never came.** A metric monitor counts meter spans with
+**6. An alert that pages on a hijack, and the email that never came.** A metric monitor[^7] counts meter spans with
 `hijack.alarm = true` over 5 minutes and opens an issue (NODE-7) when it is above 0. It opened and resolved itself 16
 times during the test runs. Its alert was set to email me, fired 32 times, and I got zero emails. That turned into the
 best bug of the project (see Bonus).
@@ -167,3 +167,18 @@ double-check answer below it is clean. Two model calls, 963 tokens and the read_
 - An attacker aiming at this meter itself has not been tested.
 
 Built with Claude Code.
+
+
+[^1]: **Internal state.** As a model reads, every word passes through a stack of layers, and each layer turns it into a long list of numbers (a few thousand per word). Together they hold what the model has taken in and what it is about to do. The meter reads these numbers at a few layers. It never looks at the email's words.
+
+[^2]: **Probe.** A tiny classifier (logistic regression) trained on practice emails to tell the shift a planted order causes from normal shifts. It trains in seconds, and the model itself is never changed.
+
+[^3]: **Task anchoring.** The same task shifts the model's state in its own typical way on any email. For each task, the meter first records that typical shift on 8 known-clean emails, then scores only how far this email's shift differs from it.
+
+[^4]: **Sentence scan.** A second check that reads the state in 12-token pieces through the email and scores each piece on its own, so one planted line inside a long, ordinary email still stands out. The two scores are combined into one.
+
+[^5]: **Sealed, pre-registered tests.** The test emails were set aside and their fingerprints (hashes) published, and the method and alarm line were written down and committed, all before the test ran. The results are reported as they came out.
+
+[^6]: **Line.** The score above which the alarm fires. It was set on practice emails, where 1% of normal emails would set it off, and frozen before testing.
+
+[^7]: **Metric monitor.** A Sentry alert that counts matching spans over a time window and opens an issue when the count crosses a level you set.
