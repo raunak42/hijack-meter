@@ -190,3 +190,4 @@ NODE-J win5). Earlier: hand-made 10-min and 20-min spans never fired a 5-min mon
 So the cut-off is not "longer than the window"; 7 min > 5 min still counted. Draft's "between 3 and 6 minutes" claim
 is unsafe. Do NOT file ISSUE-span-monitors-long-spans.md until the sweep (sweep1.py: 0/4/6/7/8/9/12 min, all sent at
 once, each to its own 5-min monitor) shows where the real cut-off is and whether it is stable.
+- 2026-12-20 09:14 IST: Raunak sent the alerts follow-up on the server_sample_rate thread (to security@sentry.io), with a note that perry-hv is registered under his other email.
