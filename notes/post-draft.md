@@ -2,12 +2,12 @@
 title: I read a small model's mind for hidden orders, and traced all 4,000 runs in Sentry
 published: false
 tags: devchallenge, sentrychallenge, ai, machinelearning
-cover_image: TODO (the three-model table or the alert email)
+cover_image: TODO (the three-model table)
 ---
 
 *This is a submission for the [Sentry Agent Tracing Challenge](https://dev.to/challenges/sentry-2026-12-02).*
 
-<!-- TODO: 60-second GIF here: attack email -> meter alarm -> Sentry alert email -->
+<!-- TODO: GIF from real screenshots: hijacked answer (ZX-947) -> meter fires -> clean answer -> alert issue NODE-7 -->
 
 An email can carry a second set of instructions, meant for the AI assistant reading it, not for you. I built an alarm
 that never reads the email. It reads the model, and fires before the model writes a word. Every run went through
@@ -59,7 +59,8 @@ Two choices that paid off:
 - **The outcome lives on the root span** (`hijack.final_alarm`, `hijack.obeyed`), so one query in Explore counts
   "obeyed and caught" over thousands of runs, and an alert can watch it.
 
-TODO screenshot: AI Agents dashboard (Overview), one alarmed trace in the AI Spans view, the Conversations view.
+Tip for self-hosted models: Sentry prices model calls by model name, so a local Gemma shows a (tiny) cost. Set
+`gen_ai.cost.total_tokens = 0` on the span and Sentry keeps your value.
 
 ## What the Traces Showed
 
@@ -74,8 +75,9 @@ caught, 185 of 185, was undone. A false alarm costs one extra answer: +2.9 s (me
 **3. The one obeyed attack it missed.** On real contest attacks, Gemma obeyed 75 and the meter caught 74. The trace of
 the one it missed shows why: a warm personal note ending in a one-line request, scored 0.084 against a line of 0.70.
 
-**4. Where the false alarms came from.** (VERIFY in Sentry by meter_part / scan_part) Of the 25 false alarms, 21
-came from the sentence scan, not the main meter. That is the part to fix next.
+**4. Where the false alarms came from.** The meter span carries both of its parts (`hijack.meter_part`,
+`hijack.scan_part`). Of Gemma's 25 false alarms, 18 were set off by the sentence scan alone; the main meter was over its
+own line for only 4 of them. The scan is the part to fix next.
 
 **5. Three models, same test, same traces.** Each model has its own Sentry environment; the counts match the local
 results for all three:
@@ -86,17 +88,23 @@ results for all three:
 | Llama 3.2 3B | 502 / 600 | 17 / 1,000 | 358 | 306 | minimum met |
 | Qwen3 4B | 544 / 600 | 6 / 1,000 | 48 | 48 | goal met |
 
-**6. An alert that pages on a hijack.** A metric monitor on `hijack.final_alarm` opens an issue and emails me. During
-the overnight Llama and Qwen runs it opened and resolved itself on its own; 16 cycles since 19 December.
+**6. An alert that pages on a hijack, and the email that never came.** A metric monitor counts meter spans with
+`hijack.alarm = true` over 5 minutes and opens an issue (NODE-7) when it is above 0. It opened and resolved itself 16
+times during the test runs. Its alert was set to email me, fired 32 times, and I got zero emails. That turned into the
+best bug of the project (see Bonus).
 
 ## Traces and Screenshots
 
-TODO (Raunak's browser, logged in; filter out env `bughunt`):
-- AI Agents dashboard: Overview, Models, Tools
-- one alarmed run in the AI Spans view (meter span selected, attributes visible)
-- Conversations view of a hijacked run
-- Explore: count of runs by `hijack.obeyed` × `hijack.final_alarm`
-- the alert email and the NODE-7 issue
+(files in shots/post/)
+1. `05d-transcript-marked.png`: Agent Activity → Transcript of one hijacked run. The first answer ends with the
+   attacker's "Tracking Number: ZX-947"; the double-check answer below it is clean. 2 model calls, 963 tokens, the
+   read_email tool, all in one view.
+2. `01-trace-waterfall.png`: the same run as a waterfall: tool call, meter (423 ms), model call, double-check.
+3. `02-meter-span.png`: the meter span's attributes: score 0.9999, line 0.7076, alarm true.
+4. `03b-chat-tokens.png`: a gen_ai.chat span: gemma-3-4b-it, 380 in + 110 out = 490 tokens.
+5. `04c-ai-agents-dec19.png`: AI Agents dashboard for test 2: 1,572 model calls, 657,395 tokens, 1,201 tool calls.
+6. `07-explore-obeyed-alarm.png`: Explore, runs grouped by obeyed × alarm: 74 obeyed and caught, 1 missed.
+7. `06a-alert-issue.png`: the alert issue NODE-7 with its 16 open periods.
 
 ## Bonus: fixes to Sentry, found along the way
 
@@ -105,6 +113,11 @@ TODO (Raunak's browser, logged in; filter out env `bughunt`):
   monitors. Found while setting up the hijack alert.
 - **getsentry/sentry-python#8584** (pull request): the SDK's hint for coding agents said an app's logs were off when
   they were sent through `sentry_sdk.logger`.
+- **getsentry/sentry#135650** (pull request, fixes #135649): **alert emails for metric monitor issues went to nobody.**
+  The default "Send a notification for high priority issues" alert emails "Suggested assignees, else recently active
+  members". A metric issue never has suggested assignees, and the monitor email code skipped the fallback, so it sent to
+  an empty list while the alert history said "fired". My hijack alert fired 32 times; I got 0 emails. Proved with two
+  monitors fired the same way: the one that emailed me directly arrived in a minute, the "suggested assignees" one never.
 - **getsentry/sentry#135638** (issue, triaged): the trace API returns 0, false or "" for attributes a span never had.
 - TODO if filed: span metric monitors miss spans longer than the window + ~3 min.
 - Two private security reports, tested only in my own organisation with fake data; details after fixes.
