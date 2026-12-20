@@ -183,3 +183,10 @@ monitor deleted on firing, one kept as control) running; result below.
 No. The email workflow is linked only to "Agent hijack detected" (11327668); all probe monitors are deleted. That real
 monitor (all environments) reopened NODE-7 during the Llama run (20:37–21:27 UTC) and the Qwen run (22:30–00:45 UTC)
 from genuine meter alarms: 16 open/resolve cycles since Dec 19, each one an email. Correct behaviour; screenshot material.
+
+### 2026-12-20 08:47 · Window-size check on the long-span finding (winscale.py) — CONTRADICTS the draft
+One 7-min span, sent at its end, to a 10-min-window and a 5-min-window monitor: **both fired** (NODE-H win10,
+NODE-J win5). Earlier: hand-made 10-min and 20-min spans never fired a 5-min monitor; SDK 6-min span never fired.
+So the cut-off is not "longer than the window"; 7 min > 5 min still counted. Draft's "between 3 and 6 minutes" claim
+is unsafe. Do NOT file ISSUE-span-monitors-long-spans.md until the sweep (sweep1.py: 0/4/6/7/8/9/12 min, all sent at
+once, each to its own 5-min monitor) shows where the real cut-off is and whether it is stable.
