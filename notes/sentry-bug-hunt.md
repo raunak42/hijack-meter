@@ -197,3 +197,4 @@ once, each to its own 5-min monitor) shows where the real cut-off is and whether
 - **sweep2 (09:31), 5-min window, spans sent at their end:** 0, 4, 6, 7 min fired; 8, 9, 12 min never fired.
   Cut-off is about window + 2–3 min (not the window itself); the earlier SDK 6-min miss sits near the fuzzy edge.
   Bug stands for spans clearly longer than window + ~3 min. sweep3 running: 10-min window, 0/10/12/13/14/16/20 min.
+- 2026-12-20 09:40: Raunak opened PR getsentry/sentry#135648 (fixes #135647). Tests not run locally; CI decides.
