@@ -218,3 +218,10 @@ which price table; is a local provider ever exempt; search issues (cost, provide
   No digest mails either. So 21 metric issues + 32 hijack-workflow fires -> only NODE-D emailed. Evidence screenshot in
   sentry-fix/private/gmail-node-search.png. Next: read workflow_engine email action + notification path for metric_issue
   (why did NODE-D go through?), check "recently active members" rules, then search getsentry.
+- 10:53 code path (getsentry master 2026-12-19): processors/detector.py:117 invocation detector = event (metric) detector,
+  else issue-stream detector -> utils.execute_via_group_type_registry routes by detector.type -> MetricAlertRegistryHandler
+  -> EmailMetricAlertHandler.send_alert -> get_targets(): only USER/TEAM; ISSUE_OWNERS (target_identifier None) -> set()
+  -> email_users(targets=[]) sends nothing, no log. Default org workflow (defaults/workflows.py:147) uses ISSUE_OWNERS +
+  ActiveMembers. NODE-D emailed because its detector was deleted before the action ran -> issue-stream detector ->
+  issue alert handler, which does fallthrough. Fix idea: ISSUE_OWNERS branch using get_fallthrough_recipients(project,
+  action.data fallthrough_type). Repro emailprobe.py running (owners vs user target).
