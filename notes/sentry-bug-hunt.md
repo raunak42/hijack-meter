@@ -198,3 +198,6 @@ once, each to its own 5-min monitor) shows where the real cut-off is and whether
   Cut-off is about window + 2–3 min (not the window itself); the earlier SDK 6-min miss sits near the fuzzy edge.
   Bug stands for spans clearly longer than window + ~3 min. sweep3 running: 10-min window, 0/10/12/13/14/16/20 min.
 - 2026-12-20 09:40: Raunak opened PR getsentry/sentry#135648 (fixes #135647). Tests not run locally; CI decides.
+- **sweep3 (09:54), 10-min window:** 0, 10, 12, 13 min fired; 14, 16, 20 never. Cut-off ≈ window + 3 min in both
+  windows, so it scales with the window. Draft rewritten around the two sweeps. SDK check rerun with 2 vs 12 min
+  (sdk12.sh) because the old 6-min SDK result sits on the fuzzy edge.
