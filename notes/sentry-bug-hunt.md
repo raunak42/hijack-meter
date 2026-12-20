@@ -162,3 +162,10 @@ Deliberate and loud. Not a finding.
 ### 2026-12-20 05:10 · Streamed spans at process exit without flush() (exit1.py, Python SDK 3.1)
 Four short scripts, two spans each: explicit flush → 2; plain exit → 2; sys.exit(0) → 2; os._exit(0) → 0 (skips atexit
 by design). The SDK's exit hook drains the span buffer on a normal exit. Not a finding.
+
+### 2026-12-20 05:45 · Deleting a metric monitor while its issue is open leaves the issue open forever? (repro running)
+Seen first on a probe issue: its monitor was deleted ~1 min after it fired and the issue was still open 1.5 h later,
+while three issues whose monitors were deleted after they had auto-resolved were fine (resolved 4–7 min after firing).
+Sentry fixed exactly this for cron and uptime monitors on 2026-12-16 (#135189: "deleting a cron or uptime monitor left
+its open issue unresolved"). Metric monitors look not covered. Clean repro (orphan1.py, plain span, count > 0, one
+monitor deleted on firing, one kept as control) running; result below.
