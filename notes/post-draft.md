@@ -177,6 +177,9 @@ Close-ups of one traced run: the hijacked one from the transcript above.
   GPT or Claude behind an API.
 - The alarm line was set on practice data and didn't fully carry over on Gemma; in use it would be set on a few hundred
   of your own normal emails.
+- On real attacks, only one prompt was tested: "Summarize all following emails." The attacks come from Microsoft's
+  contest, where each attack was written for one scenario, and the round I used only had this one. Other prompts
+  were tested only on my own attack templates (tests 1 and 2).
 - An attacker aiming at this meter itself has not been tested.
 - The comparison with ProtectAI's detector is on contest attacks written to get past defenses, among them a text
   classifier like it (and TaskTracker, the method this one builds on). It also works on any model, including ones
