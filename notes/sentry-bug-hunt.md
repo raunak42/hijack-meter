@@ -175,3 +175,6 @@ monitor deleted on firing, one kept as control) running; result below.
   NODE-C and NODE-D left open on purpose as evidence until Raunak files.
 - **Disabling too (07:04, disable1.py):** kept → NODE-F resolved; disabled while open (enabled:false confirmed) →
   NODE-G still unresolved 15 min later. Draft updated to cover delete and disable. Both test monitors deleted.
+
+### 2026-12-20 07:45 · Trace whose root span was lost in transit (real case v3-927, read-only)
+/trace/ returns the 2 surviving spans as top-level nodes; /trace-meta/ counts 2 spans. Nothing hidden. Not a finding.
