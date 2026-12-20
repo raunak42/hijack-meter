@@ -119,6 +119,9 @@ best bug of the project (see Bonus).
   members". A metric issue never has suggested assignees, and the monitor email code skipped the fallback, so it sent to
   an empty list while the alert history said "fired". My hijack alert fired 32 times; I got 0 emails. Proved with two
   monitors fired the same way: the one that emailed me directly arrived in a minute, the "suggested assignees" one never.
+- **getsentry/sentry-javascript#27673** (pull request, fixes #27672): **model calls got a negative cost.** With the
+  Vercel AI SDK v5 and Anthropic prompt caching, the SDK sent input tokens without the cache and Sentry subtracted the
+  cache again: one call showed -$0.0032 instead of +$0.0045.
 - **getsentry/sentry#135638** (issue, triaged): the trace API returns 0, false or "" for attributes a span never had.
 - TODO if filed: span metric monitors miss spans longer than the window + ~3 min.
 - Two private security reports, tested only in my own organisation with fake data; details after fixes.
