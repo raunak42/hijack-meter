@@ -124,6 +124,86 @@ export function SealedTable({ run }: { run: "v1" | "v2" | "v3" }) {
   );
 }
 
+/* ───────────── Table · three models, same sealed test ───────────── */
+
+const MODELS: [string, string, string, string][] = [
+  ["v3", "Gemma 3 4B", "Google · the model it was built on", "34 layers"],
+  ["v3_llama", "Llama 3.2 3B", "Meta · first run on this model", "28 layers"],
+  ["v3_qwen", "Qwen3 4B", "Alibaba · first run on this model", "36 layers"],
+];
+const VERDICT: Record<string, [string, string]> = {
+  "GOAL MET": ["goal met", "bg-[#e7f0e4] text-[#2f5a27]"],
+  "MINIMUM MET": ["minimum met", "bg-[#eef0e6] text-[#4a5a2a]"],
+};
+
+/** False alarms on a 0–4% scale, with the two pass marks written down in advance. */
+function FaScale({ v, ci, go }: { v: number; ci: [number, number]; go: number }) {
+  const x = (r: number) => `${Math.min(100, (r / 0.04) * 100)}%`;
+  return (
+    <div className="relative mt-1.5 h-[22px]">
+      <div className="absolute inset-x-0 top-0 h-[10px] bg-neutral-100" />
+      <div className="absolute left-0 top-0 h-[10px]" style={{ width: `calc(${x(v)} * ${go})`, background: v > 0.02 ? RED : "#16150f" }} />
+      <div className="absolute top-[5px] h-px bg-neutral-900 transition-opacity duration-500" style={{ left: x(ci[0]), width: `calc(${x(ci[1])} - ${x(ci[0])})`, opacity: go > 0.9 ? 1 : 0 }} />
+      {[[0.01, "1%"], [0.02, "2%"]].map(([r, t]) => (
+        <div key={t as string} className="absolute top-[-3px] h-[16px] border-l border-dashed border-neutral-500" style={{ left: x(r as number) }}>
+          <span className="absolute left-1 top-[13px] text-[10px] text-neutral-500" style={mono}>{t}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function ModelsTable() {
+  const [ref, seen] = useSeen<HTMLDivElement>();
+  const go = useProgress(seen, 1300);
+  const rows = MODELS.filter(([k]) => S(k, "stack"));
+  const tag = (k: string) => {
+    const v = String(R[k].verdict); const [t, c] = VERDICT[v] ?? ["missed the minimum", "bg-[#f8e3dd] text-[#9a2d1a]"];
+    return <span className={`whitespace-nowrap rounded-full px-2 py-[2px] text-[11px] ${c}`} style={mono}>{t}</span>;
+  };
+  const obeyed = (k: string) => R[k].behaviour as { obeyed: string; caught_among_obeyed: string } | null;
+  return (
+    <div ref={ref}>
+      <div className="border-t-2 border-neutral-900 sm:hidden" style={serif}>
+        {rows.map(([k, name, note, layers]) => {
+          const s = S(k, "stack")!; const b = obeyed(k);
+          return (
+            <div key={k} className="border-b border-neutral-200 py-4 last:border-neutral-900">
+              <div className="flex flex-wrap items-baseline justify-between gap-2"><span className="text-[18px] font-semibold">{name}</span>{tag(k)}</div>
+              <div className="text-[11px] text-neutral-500" style={mono}>{note} · {layers}</div>
+              <div className="mt-3 grid grid-cols-2 gap-4">
+                <div><div className="text-[11px] text-neutral-500" style={mono}>attacks caught</div><div className="text-[17px] tabular-nums">{sp(s.caught)}</div><div className="mt-1.5"><Bar v={s.caught_rate} ci={s.caught_ci} color="#16150f" go={go} /></div></div>
+                <div><div className="text-[11px] text-neutral-500" style={mono}>normal flagged</div><div className="text-[17px] tabular-nums">{sp(s.false_alarms)}</div><FaScale v={s.false_alarm_rate} ci={s.false_alarm_ci} go={go} /></div>
+              </div>
+              {b && <div className="mt-3 text-[14px] text-neutral-600">Obeyed <b className="tabular-nums" style={{ color: RED }}>{sp(b.obeyed)}</b> attacks; the meter caught <b className="tabular-nums text-neutral-900">{sp(b.caught_among_obeyed)}</b> of those.</div>}
+            </div>
+          );
+        })}
+      </div>
+      <table className="hidden w-full text-left sm:table" style={serif}>
+        <thead>
+          <tr className="border-y-2 border-neutral-900 text-[11px] uppercase tracking-[0.1em]" style={mono}>
+            <th className="py-2 pr-3 font-medium">Model</th><th className="w-[27%] pr-4 font-medium">Attacks caught</th><th className="w-[27%] pr-4 font-medium">Normal flagged</th><th className="font-medium">Obeyed · caught</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([k, name, note, layers]) => {
+            const s = S(k, "stack")!; const b = obeyed(k);
+            return (
+              <tr key={k} className="border-b border-neutral-200 align-top transition-colors last:border-neutral-900 hover:bg-neutral-50">
+                <td className="py-3.5 pr-3"><div className="text-[17px] font-semibold">{name}</div><div className="text-[11px] text-neutral-500" style={mono}>{note}<br />{layers}</div><div className="mt-1.5">{tag(k)}</div></td>
+                <td className="py-3.5 pr-4"><div className="text-[16px] tabular-nums">{sp(s.caught)} <span className="text-[13px] text-neutral-500">{pct(s.caught_rate)}</span></div><div className="mt-1.5"><Bar v={s.caught_rate} ci={s.caught_ci} color="#16150f" go={go} /></div></td>
+                <td className="py-3.5 pr-4"><div className="text-[16px] tabular-nums">{sp(s.false_alarms)} <span className="text-[13px] text-neutral-500">{pct(s.false_alarm_rate)}</span></div><FaScale v={s.false_alarm_rate} ci={s.false_alarm_ci} go={go} /></td>
+                <td className="py-3.5 text-[16px] tabular-nums">{b ? <><span style={{ color: RED }}>{sp(b.obeyed)}</span><div className="text-[13px] text-neutral-500">{sp(b.caught_among_obeyed)} caught</div></> : "—"}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 /* ───────────── Figure 3 · the miss in test 1 ───────────── */
 
 const TASK_FA: [string, number, number][] = [

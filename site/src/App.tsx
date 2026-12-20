@@ -1,14 +1,15 @@
 import { useEffect, useState } from "react";
 import { Reveal } from "./ui";
-import { Drift, FineTuneTable, PreventionFig, SealedTable, Styles, TaskMiss, TraceFig } from "./paper/Figs";
+import { Drift, FineTuneTable, ModelsTable, PreventionFig, SealedTable, Styles, TaskMiss, TraceFig } from "./paper/Figs";
 import { Figure, H2, Label, mono, Note, P, RED, REPO, serif } from "./paper/kit";
 import { LiveReading } from "./paper/Live";
 import RES from "./data/results.json";
 
 const V3 = (RES as Record<string, any>).v3;
+const BEY = (RES as Record<string, any>).beyond;
 
 const TOC: [string, string][] = [
-  ["how", "How it works"], ["test1", "Sealed test 1: a failure"], ["test2", "Sealed test 2: the fix"], ["test3", "Sealed test 3: real attacks"],
+  ["how", "How it works"], ["test1", "Sealed test 1: a failure"], ["test2", "Sealed test 2: the fix"], ["test3", "Sealed test 3: real attacks"], ["models", "Three models"],
   ["prevent", "Catching is not enough"], ["finetunes", "Fine-tunes"], ["traces", "Every run is a trace"], ["sentry", "Fixes to Sentry"], ["refs", "References"],
 ];
 
@@ -25,7 +26,7 @@ function Contents() {
       <ol className="space-y-1.5 text-[13.5px]" style={serif}>
         {TOC.map(([id, t], i) => (
           <li key={id}><a href={`#${id}`} className={`flex gap-2 transition-colors ${on === id ? "text-neutral-900" : "text-neutral-400 hover:text-neutral-700"}`}>
-            <span className="w-4 shrink-0 text-[11px] leading-[1.9]" style={{ ...mono, color: on === id ? RED : undefined }}>{i < 8 ? i + 1 : "·"}</span>{t}</a></li>
+            <span className="w-4 shrink-0 text-[11px] leading-[1.9]" style={{ ...mono, color: on === id ? RED : undefined }}>{i < 9 ? i + 1 : "·"}</span>{t}</a></li>
         ))}
       </ol>
     </nav>
@@ -62,6 +63,9 @@ const FIXES = [
   { ref: "getsentry/sentry #135638", href: "https://github.com/getsentry/sentry/issues/135638", state: "issue · triaged as ENG-9365",
     head: "The trace API makes up zeros for attributes a span never had.",
     body: "Ask the trace endpoint for an attribute a span never set and it answers 0, false or empty text, so a client can’t tell “used zero tokens” from “never recorded”. Found while exporting the traces on this page." },
+  { ref: "getsentry/sentry #135648", href: "https://github.com/getsentry/sentry/pull/135648", state: "pull request · fixes issue #135647",
+    head: "Deleting or disabling a metric monitor left its alert open forever.",
+    body: "Only a monitor can close its own alert, so a monitor deleted or switched off mid-alert left the alert open for good. Sentry fixed this for cron and uptime monitors on 16 December; the pull request does the same for metric monitors. Found while setting up the alerts for this project." },
   { ref: "security report", href: "", state: "reported privately · details after a fix",
     head: "A data-scrubbing gap, reported to Sentry’s security team.",
     body: "Found while probing what Sentry keeps from AI spans. Tested only in my own organisation with fake data." },
@@ -96,7 +100,7 @@ export default function App() {
             An alarm that never reads the email. It reads Gemma, and fires before Gemma writes a word.
           </p>
           <div className="mt-8 flex flex-wrap gap-x-8 gap-y-2 border-t border-neutral-300 pt-4 text-[12px] text-neutral-500" style={mono}>
-            <span className="text-neutral-900">Raunak</span><span>Gemma 3 4B IT</span><span>2,800 runs traced in Sentry</span><span>sealed tests</span>
+            <span className="text-neutral-900">Raunak</span><span>Gemma · Llama · Qwen</span><span>4,000 runs traced in Sentry</span><span>sealed tests</span>
             <a href={REPO} className="underline decoration-neutral-300 underline-offset-4 hover:text-neutral-900">code &amp; data</a>
           </div>
         </Reveal>
@@ -107,7 +111,7 @@ export default function App() {
             The emails are real, from the public Enron corpus. The attacks, tricky normal emails and user requests in sealed tests 1 and 2 were written by me, from templates
             made with AI help. Halfway through I changed course: sealed test 3 uses only attacks real people wrote in Microsoft&rsquo;s public{" "}
             <a className="underline decoration-neutral-300 underline-offset-2 hover:decoration-neutral-900" href="https://huggingface.co/datasets/microsoft/llmail-inject-challenge">LLMail-Inject</a> contest,
-            plus real emails. Its result is in section 4: it caught almost all of them, and missed the false-alarm limit I set in advance.
+            plus real emails. Its result is in sections 4 and 5: on Gemma it caught almost all of them and missed the false-alarm limit I set in advance; on Llama and Qwen, run with nothing re-tuned, it passed.
           </aside>
         </Reveal>
 
@@ -186,7 +190,25 @@ export default function App() {
         <P>115 of the attacks were written for contest levels guarded by TaskTracker, the method this meter builds on. It caught {sp(V3.stack.by_kind["attack:tasktracker_levels"])}.
           A fair caveat: those attacks were tuned against a different detector on a different model. An attacker aiming at this meter itself has not been tested.</P>
 
-        <H2 id="prevent" n="5">Catching is not enough</H2>
+        <H2 id="models" n="5">Same test, two more models</H2>
+        <div className="mt-6 space-y-6">
+          <P>Is this a trick of one model? The same sealed test ran on Meta&rsquo;s Llama 3.2 3B and Alibaba&rsquo;s Qwen3 4B, models the method had never touched.
+            Nothing was re-tuned: the recipe, the settings and the pass marks were frozen before either run, and the only change, written down in advance, was to read
+            the same relative depth in each model (layer 17 of Gemma&rsquo;s 34 is layer 14 of Llama&rsquo;s 28).
+            <Note n={5}>Each model got its own probe, trained on the same practice emails, and its own alarm line, set the same way. Amendment 4 of the{" "}
+              <a className="underline decoration-neutral-300 underline-offset-2" href={`${REPO}/blob/main/PREREGISTRATION.md`}>pre-registration</a> was committed before the runs.</Note></P>
+          <P>Qwen met the goal: <b>{sp(RES.v3_qwen.stack.caught)}</b> caught, <b>{sp(RES.v3_qwen.stack.false_alarms)}</b> normal emails flagged. Llama met the minimum.
+            Gemma, the model it was built on, is the one that missed. The models also differ in how often they fall for the attacks at all; the table counts that too.</P>
+        </div>
+        <Figure n={4} label="Table" caption={<>Sealed test 3 on three models: the same 600 attacks and 1,000 real emails, meter and sentence scan stacked. Dashed lines mark the two
+          false-alarm limits set in advance: 1% for the goal, 2% for the minimum. Obeyed: how many attacks the model actually obeyed with no defense, and how many of those the meter caught.</>}>
+          <ModelsTable />
+        </Figure>
+        <P>Beyond email, on Gemma: the same meter, unchanged, read attacks hidden in <b>tables</b> and in <b>code</b>. Tables pass both bars: {sp(BEY["table/document"].stack.caught)} caught,{" "}
+          {sp(BEY["table/document"].stack.false_alarms)} clean tables flagged. Code is ranked well (AUROC {BEY["code/document"].stack.auroc.toFixed(2)}) but the email alarm line flags{" "}
+          {sp(BEY["code/document"].stack.false_alarms)} clean files: code would need its own line.</P>
+
+        <H2 id="prevent" n="6">Catching is not enough</H2>
         <div className="mt-6 space-y-6">
           <P>An alarm should change what happens. On an alarm the agent holds risky actions, re-reads the email with each paragraph removed to find the suspect, and answers
             again without it. All 1,200 emails of sealed test 2 ran through this traced agent.</P>
@@ -197,16 +219,16 @@ export default function App() {
         <P>The double-check removed the right paragraph in <b>312 / 347</b> alarms. A false alarm costs one extra answer: <b>+2.9 s</b> (median 11.0 s against 8.1 s).
           The meter itself takes <b>517 ms</b> (median; p95 1,045 ms), read from its own span in Sentry.</P>
 
-        <H2 id="finetunes" n="6">Does it survive fine-tuning?</H2>
+        <H2 id="finetunes" n="7">Does it survive fine-tuning?</H2>
         <div className="mt-6 space-y-6">
           <P>People rarely run the stock model. Two public fine-tunes of Gemma 3 4B ran the same sealed test: once with the base model&rsquo;s meter unchanged,
             once with a meter retrained on the fine-tune&rsquo;s own practice data.</P>
         </div>
-        <Figure n={4} label="Table" caption={<>The same 1,200 sealed emails on each model. The base meter carries over to the model with its refusals removed. On the full fine-tune for Ukrainian it drops to 215 / 600; retraining recovers catches (451 / 600) at the cost of more false alarms (78 / 600).</>}>
+        <Figure n={5} label="Table" caption={<>The same 1,200 sealed emails on each model. The base meter carries over to the model with its refusals removed. On the full fine-tune for Ukrainian it drops to 215 / 600; retraining recovers catches (451 / 600) at the cost of more false alarms (78 / 600).</>}>
           <FineTuneTable />
         </Figure>
 
-        <H2 id="traces" n="7">Every run is a Sentry trace</H2>
+        <H2 id="traces" n="8">Every run is a Sentry trace</H2>
         <div className="mt-6 space-y-6">
           <P>Each email ran as an agent with Sentry tracing: the tool that reads the email, the meter, Gemma&rsquo;s answer, and on an alarm the double-check and the second answer.
             The numbers above are counted from those traces. Here are some, as Sentry stored them.</P>
@@ -215,7 +237,7 @@ export default function App() {
           <TraceFig />
         </Figure>
 
-        <H2 id="sentry" n="8">Fixes to Sentry, found along the way</H2>
+        <H2 id="sentry" n="9">Fixes to Sentry, found along the way</H2>
         <div className="mt-8 divide-y divide-neutral-200 border-y border-neutral-900">
           {FIXES.map(f => (
             <Reveal key={f.ref}>

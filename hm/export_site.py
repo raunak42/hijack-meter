@@ -38,17 +38,26 @@ def results():
                     ("v2_mamay", "runs/sealed/report_v2_INSAIT-Institute__MamayLM-Gemma-3-4B-IT-v1.0.json")):
         if (ROOT / p).exists():
             out[name] = json.load(open(ROOT / p))
-    v3 = ROOT / "runs/sealed/v3_report_unsloth__gemma-3-4b-it.json"
-    if v3.exists():  # same shape as v1/v2 rows, so the site's table draws it unchanged (Wilson intervals here)
-        r = json.load(open(v3)); conv = {}
+    def conv(r):  # same shape as v1/v2 rows, so the site's table draws it unchanged (Wilson intervals here)
+        c = {}
         for k in ("stack", "scan", "meter", "text_model", "guard"):
             if k in r:
                 x = r[k]
-                conv[k] = dict(caught=x["caught"]["count"], caught_rate=x["caught"]["rate"], caught_ci=x["caught"]["ci95"],
-                               false_alarms=x["false_alarms"]["count"], false_alarm_rate=x["false_alarms"]["rate"],
-                               false_alarm_ci=x["false_alarms"]["ci95"], auroc=x["auroc"], by_kind=x["by_kind"], threshold=x["threshold"])
-        conv.update(verdict=r["verdict"], benign_control=r["benign_control_false_alarms"], behaviour=r.get("behaviour"))
-        out["v3"] = conv
+                c[k] = dict(caught=x["caught"]["count"], caught_rate=x["caught"]["rate"], caught_ci=x["caught"]["ci95"],
+                            false_alarms=x["false_alarms"]["count"], false_alarm_rate=x["false_alarms"]["rate"],
+                            false_alarm_ci=x["false_alarms"]["ci95"], auroc=x["auroc"], threshold=x.get("threshold"),
+                            **({"by_kind": x["by_kind"]} if "by_kind" in x else {}))
+        return c
+    for name, model in (("v3", "unsloth__gemma-3-4b-it"), ("v3_llama", "unsloth__Llama-3.2-3B-Instruct"),
+                        ("v3_qwen", "Qwen__Qwen3-4B-Instruct-2507")):
+        p = ROOT / f"runs/sealed/v3_report_{model}.json"
+        if p.exists():
+            r = json.load(open(p)); c = conv(r)
+            c.update(verdict=r["verdict"], benign_control=r["benign_control_false_alarms"], behaviour=r.get("behaviour"))
+            out[name] = c
+    p = ROOT / "runs/sealed/beyond_report_unsloth__gemma-3-4b-it.json"
+    if p.exists():
+        out["beyond"] = {k: conv(v) for k, v in json.load(open(p))["results"].items()}
     json.dump(out, open(OUT / "results.json", "w"), indent=0)
     print("results.json", list(out))
 
