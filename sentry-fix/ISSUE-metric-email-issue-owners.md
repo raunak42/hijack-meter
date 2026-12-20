@@ -1,14 +1,21 @@
-# Email alerts to "Suggested assignees" send nothing when the issue comes from a metric monitor
+# Metric monitor issues: email alerts skip the "Recently active members" fallback, so nobody is emailed
 
 **Repo:** getsentry/sentry · **Area:** Alerts (workflow engine) / email notifications
 
 ## What happens
 
-An alert whose action is **Email → Suggested assignees (fall back to recently active members)** never sends an email for
-issues created by a metric monitor. The alert's history records it as fired, and no error is logged.
+The email action **"Suggested assignees, and if there are none, Recently active members"** sends no email at all when
+the issue was opened by a metric monitor.
 
-This is the action used by the alert Sentry creates for every organization, **"Send a notification for high priority
-issues"** (`workflow_engine/defaults/workflows.py`). So by default, nobody is emailed when a metric monitor opens an issue.
+A metric issue has no stack trace or ownership match, so it never has suggested assignees. That is exactly the case the
+fallback is for, and the fallback is skipped: nobody is emailed. The alert's history records it as fired, and no error
+is logged.
+
+The same action on an error issue does fall back and emails recently active members, as expected.
+
+This matters most because it is the action in the alert Sentry creates for every organization, **"Send a notification
+for high priority issues"** (`workflow_engine/defaults/workflows.py`). So out of the box, nobody is emailed when a
+metric monitor opens an issue.
 
 ## Why
 
@@ -32,7 +39,7 @@ action and no filters. One span sent to each.
 | alert's email target | alert fired (group history) | email received |
 |---|---|---|
 | Member (me) | yes | **yes** ("[Critical] probe email user …", within a minute) |
-| Suggested assignees → recently active members (I'm the only member) | yes | **no**, nothing in inbox, spam or bin |
+| Suggested assignees, falling back to recently active members (I'm the only member, and active) | yes | **no**, nothing in inbox, spam or bin |
 
 On the same project over the previous day: the default "high priority issues" alert fired on 21 metric issues and the
 "Suggested assignees" alert on one monitor fired 32 times. One email arrived in total, for the issue whose monitor had
