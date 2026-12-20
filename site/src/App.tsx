@@ -77,6 +77,33 @@ const FIXES = [
     body: "Found by sending Sentry odd, hand-made spans. Tested only in my own organisation with fake data." },
 ];
 
+const SHOTS = [
+  { k: "a", src: "05d-transcript-marked", alt: "Sentry Agent Activity transcript of a hijacked run, the ZX-947 line boxed in red" },
+  { k: "b", src: "04c-ai-agents-dec19", alt: "Sentry AI Agents dashboard: agent runs, cost, duration, model calls, tokens, tool calls" },
+  { k: "c", src: "06a-alert-issue", alt: "Sentry issue 'Agent hijack detected' with 16 open periods" },
+  { k: "d", src: "07-explore-obeyed-alarm", alt: "Sentry Explore table: runs grouped by hijack.obeyed and hijack.final_alarm" },
+];
+
+function SentryShots() {
+  const base = import.meta.env.BASE_URL;
+  return (
+    <div id="sentry-screens" className="grid gap-5 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+      <a href={`${base}shots/${SHOTS[0].src}.webp`} className="group block md:row-span-3">
+        <span className="mb-1.5 block text-[12.5px] text-neutral-500" style={{ fontFamily: "ui-monospace, Menlo, monospace" }}>({SHOTS[0].k})</span>
+        <img src={`${base}shots/${SHOTS[0].src}.webp`} alt={SHOTS[0].alt} loading="lazy"
+          className="w-full rounded-md border border-neutral-200 transition-transform duration-300 group-hover:-translate-y-0.5" />
+      </a>
+      {SHOTS.slice(1).map(s => (
+        <a key={s.k} href={`${base}shots/${s.src}.webp`} className="group block">
+          <span className="mb-1.5 block text-[12.5px] text-neutral-500" style={{ fontFamily: "ui-monospace, Menlo, monospace" }}>({s.k})</span>
+          <img src={`${base}shots/${s.src}.webp`} alt={s.alt} loading="lazy"
+            className="w-full rounded-md border border-neutral-200 transition-transform duration-300 group-hover:-translate-y-0.5" />
+        </a>
+      ))}
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <div className="min-h-screen bg-[#fffdf8] text-[#16150f] antialiased selection:bg-[#f8dcd5]">
@@ -238,6 +265,10 @@ export default function App() {
         </div>
         <Figure n={6} caption={<>Real traces from sealed test 2. Pick a run on the left; the bars are its spans on one time axis.</>}>
           <TraceFig />
+        </Figure>
+
+        <Figure n={7} caption={<>The same data in Sentry&rsquo;s own screens. (a) One hijacked run in the Agent Activity transcript: the first answer obeys the hidden line, the double-check answer is clean. (b) The AI Agents dashboard for sealed test 2: 1,572 model calls, 657,395 tokens, 1,201 tool calls. (c) The alert on <code>hijack.alarm</code>, opened and resolved 16 times. (d) Sealed test 3 grouped by obeyed &times; alarm: 74 of 75 real hijacks caught.</>}>
+          <SentryShots />
         </Figure>
 
         <H2 id="sentry" n="9">Fixes to Sentry, found along the way</H2>
