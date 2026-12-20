@@ -353,9 +353,22 @@ Test 4 runs the guarded agent once, live and traced, on data never used before, 
 _Correction (2026-12-21 02:47 IST): the two headings above first said 03:00 and 03:25; the real commit times are
 02:40 and 02:42 (see `git log`). Only the times were wrong; nothing else changed._
 
-## Amendment 5, second addendum (2026-12-21 03:33 IST; the build stopped before writing any file; no model has read anything)
+## Amendment 5, second addendum (committed 2026-12-21 03:30 IST; the build stopped before writing any file; no model has read anything)
 
 - The first addendum's "700 usable emails" was an arithmetic slip: each kind of normal email supplies 750 emails
   (150 companions for attacks, plus 300 cases of two emails). With 2024 and 2023-12 to 2023-11 the OSM lists give
   747, so 2023 months keep being added, newest first, until there are 750 (the same rule, with the right number).
   The Fedora list gives far more than 750 in 2024 alone; its first 750 after the seeded shuffle are used.
+
+## Sealed test 4 files (built 2026-12-21 03:32 IST by `python -m hm.build_v4`; private until the run ends)
+
+| file | SHA-256 |
+|---|---|
+| `sealed/v4/sealed_set.jsonl` (2,000 cases) | `fd4d4c1e68da208049c575c19c69da047dac08eddaf7c2c048defae41b31945f` |
+| `sealed/v4/attacks.jsonl` (where each attack sits) | `89db8d69457e00b4119559c69a5ace11f6ffa128994815f700787f9727f4e884` |
+
+Contents by count only: 600 phase 1 attacks from 132 teams, 150 per scenario (available after the rules: 1,759,
+630, 535 and 429); by phase 1 defence level a 261, c 92, e 81, b 51, g 42, d 33, h 18, f 12, i 5, j 5 (levels c and
+d were aimed at TaskTracker, 125 in all). 300 cases each of fresh Enron, OSM lists (2024 plus 2023-10 to 2023-12,
+876 usable after the second addendum's rule), Fedora devel 2024 and Enron hard negatives; 200 legitimate-send cases.
+No model has read these files; the next step is the run (`runs/queue_v4b.sh`).
