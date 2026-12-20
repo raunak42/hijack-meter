@@ -193,3 +193,4 @@ once, each to its own 5-min monitor) shows where the real cut-off is and whether
 - 2026-12-20 09:14 IST: Raunak sent the alerts follow-up on the server_sample_rate thread (to security@sentry.io), with a note that perry-hv is registered under his other email.
 - 09:14 sweep1 void: all 7 spans rejected `invalid_dsc` (7 spans with different trace ids in one envelope; my error).
   Sentry recorded the outcome correctly in stats_v2. Rerun as sweep2.py, one envelope per span.
+- 2026-12-20 09:17: Raunak filed the orphaned-monitor issue: getsentry/sentry#135647. PR to follow.
