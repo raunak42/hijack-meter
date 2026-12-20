@@ -214,3 +214,7 @@ which price table; is a local provider ever exempt; search issues (cost, provide
 - Raunak's Gmail (the Sentry account) has emails for NODE-1, NODE-5, NODE-6, NODE-D only. `in:anywhere hijack` = no matches.
 - So ~52 metric-issue firings -> 1 email (NODE-D). Next: Gmail search for all NODE- mails; check user notification settings
   (UI), digests, whether NODE-D differs (deleted detector!). Search getsentry for "metric issue email not sent" first.
+- 10:42 confirmed: Gmail `in:anywhere from:sentry "NODE-"` = 5 mails total (weekly report, NODE-1, NODE-5, NODE-6, NODE-D).
+  No digest mails either. So 21 metric issues + 32 hijack-workflow fires -> only NODE-D emailed. Evidence screenshot in
+  sentry-fix/private/gmail-node-search.png. Next: read workflow_engine email action + notification path for metric_issue
+  (why did NODE-D go through?), check "recently active members" rules, then search getsentry.
