@@ -57,6 +57,9 @@ function KeyResults() {
 }
 
 const FIXES = [
+  { ref: "getsentry/sentry #135650", href: "https://github.com/getsentry/sentry/pull/135650", state: "pull request · fixes issue #135649",
+    head: "My hijack alert fired 32 times. Sentry emailed me zero times.",
+    body: "Sentry’s default alert emails an issue’s suggested assignees, or recently active members if there are none. Issues opened by a metric monitor never have suggested assignees, and the monitor’s email code skipped the fallback, so it emailed nobody while the alert history said it fired. Proved with two monitors fired the same way: the one that emailed me directly arrived in a minute, the other never did. The fix emails the fallback." },
   { ref: "getsentry/sentry-python #8584", href: "https://github.com/getsentry/sentry-python/pull/8584", state: "pull request · open, awaiting review",
     head: "The SDK told coding agents the app’s logs were off. They weren’t.",
     body: "Sentry’s Python SDK gives AI coding agents a hint about the app’s setup. It said the app sent none of its logs to Sentry, even when it did through sentry_sdk.logger, so an agent would go fixing a problem that doesn’t exist. The fix counts those logs too." },
