@@ -9,18 +9,32 @@ cover_image: https://raw.githubusercontent.com/raunak42/hijack-meter/main/shots/
 
 ![The hidden order, the meter firing, the hijacked answer, the clean re-answer, the Sentry alert, the totals](https://raw.githubusercontent.com/raunak42/hijack-meter/main/shots/post/demo.gif)
 
-An email can carry a second set of instructions, meant for the AI assistant reading it, not for you. I built an alarm
-that never reads the email. It reads the model, and fires before the model acts. Every run went through
-Sentry Agent Tracing, and the traces are how I found out what actually happened, including where it failed.
+An email can hide instructions meant for the AI assistant reading it, not for you. That's prompt injection. I built an
+alarm that doesn't read the email at all: it reads the model's internal state, and fires before the model acts. Every
+run went through Sentry Agent Tracing.
 
-**In numbers:** on 600 attacks written by real people in Microsoft's LLMail-Inject contest, it caught 559 (text-based
-detectors on the same attacks: 59 and 89). Before testing, I set myself a limit: no more than 2% of normal emails
-flagged. Qwen came in at 0.6%, Llama at 1.7%, and Gemma, the model I built it on, at 2.5%, just over.
+**What I found:**
+
+- **It caught 559 of 600 real attacks**, written by real people in Microsoft's LLMail-Inject contest. A popular
+  text-based detector caught 89 of the same attacks.
+- **The model obeyed 75 of those attacks. The alarm caught 74 of them** before the model acted, and a quick
+  double-check gets the clean answer back: in an earlier test it undid all 185 hijacks the alarm caught.
+- **No fine-tuning.** It works on stock open models. The same method, frozen before testing, held up on two more
+  models.
+- **The traces showed exactly where it failed:** the one attack it missed (a friendly note ending in a one-line
+  request), and which part of the alarm caused most false alarms.
+- **My hijack alert fired 32 times. Sentry emailed me zero times.** That became a fix to Sentry itself, one of six
+  Sentry bugs I found along the way (another one billed an AI call at minus $0.003).
+- **It isn't perfect.** Before testing I set a limit of 2% false alarms on normal emails. Qwen came in at 0.6%, Llama
+  at 1.7%, and Gemma, the model I built it on, at 2.5%, just over.
+
+Below: how it works, what the traces showed, and every number behind these.
 
 ## What I Built
 
-An email agent running a small open model on my laptop (Gemma 3 4B, then Llama 3.2 3B and Qwen3 4B), with a
-**hijack meter** inside it:
+The **hijack meter**: a small add-on that reads an AI model's internal state while it works, and raises an alarm when
+an email has steered it away from your task. I tested it inside an email assistant running small open models on my
+laptop (Gemma 3 4B, Llama 3.2 3B and Qwen3 4B):
 
 1. The agent fetches the user's email (a tool call).
 2. Before the model answers, the meter reads its internal state: once when it has read the user's task, once when it
