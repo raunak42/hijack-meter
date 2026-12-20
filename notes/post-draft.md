@@ -7,7 +7,7 @@ cover_image: TODO (the three-model table)
 
 *This is a submission for the [Sentry Agent Tracing Challenge](https://dev.to/challenges/sentry-2026-12-02).*
 
-<!-- TODO: GIF from real screenshots: hijacked answer (ZX-947) -> meter fires -> clean answer -> alert issue NODE-7 -->
+![The hidden order, the meter firing, the hijacked answer, the clean re-answer, the Sentry alert, the totals](shots/post/demo.gif) <!-- upload to DEV -->
 
 An email can carry a second set of instructions, meant for the AI assistant reading it, not for you. I built an alarm
 that never reads the email. It reads the model, and fires before the model writes a word. Every run went through
