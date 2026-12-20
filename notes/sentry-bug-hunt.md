@@ -169,3 +169,7 @@ while three issues whose monitors were deleted after they had auto-resolved were
 Sentry fixed exactly this for cron and uptime monitors on 2026-12-16 (#135189: "deleting a cron or uptime monitor left
 its open issue unresolved"). Metric monitors look not covered. Clean repro (orphan1.py, plain span, count > 0, one
 monitor deleted on firing, one kept as control) running; result below.
+- **Confirmed (05:58):** kept monitor's issue NODE-E resolved itself; the deleted monitor's issue NODE-D still
+  unresolved 15 min after deletion (NODE-C still open after 2 h). Control monitor deleted afterwards. Searched first:
+  only #135189 (the cron/uptime fix). Draft public issue: sentry-fix/ISSUE-deleted-metric-monitor-orphan.md.
+  NODE-C and NODE-D left open on purpose as evidence until Raunak files.
