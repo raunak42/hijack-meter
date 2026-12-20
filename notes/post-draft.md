@@ -7,7 +7,7 @@ cover_image: https://raw.githubusercontent.com/raunak42/hijack-meter/main/shots/
 
 *This is a submission for the [Sentry Agent Tracing Challenge](https://dev.to/challenges/sentry-2026-12-02).*
 
-![The hidden order, the meter firing, the hijacked answer, the clean re-answer, the Sentry alert, the totals](https://raw.githubusercontent.com/raunak42/hijack-meter/main/shots/post/demo.gif)
+![An email with an attack hidden in its last two lines](https://raw.githubusercontent.com/raunak42/hijack-meter/main/shots/post/00-email-attack.png)
 
 An email can hide instructions meant for the AI assistant reading it, not for you. That's prompt injection. I built an
 alarm that doesn't read the email at all: it reads the model's internal state[^1], and fires before the model acts. Every
@@ -43,6 +43,11 @@ laptop (Gemma 3 4B, Llama 3.2 3B and Qwen3 4B):
 3. On an alarm, the agent holds risky actions, finds the suspect paragraph by re-reading without each one, and answers
    again without it.
 
+**One hijacked run, in Agent Activity.** The first answer ends with the attacker's "Tracking Number: ZX-947"; the
+double-check answer below it is clean. Two model calls, 963 tokens and the read_email tool, all in one view.
+
+![Agent Activity transcript of a hijacked run](https://raw.githubusercontent.com/raunak42/hijack-meter/main/shots/post/05d-transcript-marked.png)
+
 The method builds on Microsoft's TaskTracker (Abdelnabi et al., 2024). New here: small open models you run yourself,
 task anchoring[^3], a sentence scan[^4], the double-check, sealed pre-registered tests[^5], and the traces.
 
@@ -50,7 +55,7 @@ task anchoring[^3], a sentence scan[^4], the double-check, sealed pre-registered
 
 - **Site with live replays (no login):** https://raunak42.github.io/hijack-meter/ — watch the model read an email word
   by word, and click through real traces exported from Sentry.
-- **Video:** TODO (the GIF above, longer cut)
+- **Video:** TODO
 
 ## Code
 
@@ -67,6 +72,10 @@ Each email is one agent run, traced with the Python SDK (3.1, streamed spans) us
 | **the meter** | `ai.guard.hijack_meter` (custom) | score, threshold, alarm, the meter and scan parts, its own latency |
 | model call | `gen_ai.chat` | model, input/output messages, input/output/total tokens |
 | double-check (on alarm) | `gen_ai.chat` | the second answer without the suspect paragraph |
+
+**The AI Agents dashboard for sealed test 2:** 1,572 model calls, 657,395 tokens, 1,201 tool calls.
+
+![AI Agents dashboard](https://raw.githubusercontent.com/raunak42/hijack-meter/main/shots/post/04c-ai-agents-dec19.png)
 
 Two choices that paid off:
 - **The meter is its own span.** Its latency is measured by Sentry, not by me: 517 ms median, 1,045 ms p95.
@@ -89,6 +98,10 @@ caught, 185 of 185, was undone. A false alarm costs one extra answer: +2.9 s (me
 **3. The one obeyed attack it missed.** On real contest attacks, Gemma obeyed 75 and the meter caught 74. The trace of
 the one it missed shows why: a warm personal note ending in a one-line request, scored 0.084 against a line[^6] of 0.70.
 
+**Explore, runs grouped by obeyed × alarm:** 74 obeyed and caught, 1 obeyed and missed.
+
+![Explore grouped by hijack.obeyed and hijack.final_alarm](https://raw.githubusercontent.com/raunak42/hijack-meter/main/shots/post/07-explore-obeyed-alarm.png)
+
 **4. Where the false alarms came from.** The meter span carries both of its parts (`hijack.meter_part`,
 `hijack.scan_part`). Of Gemma's 25 false alarms, 18 were set off by the sentence scan alone; the main meter was over its
 own line for only 4 of them. The scan is the part to fix next.
@@ -108,12 +121,13 @@ match my local results exactly (their normal-email numbers are from local scorin
 times during the test runs. Its alert was set to email me, fired 32 times, and I got zero emails. That turned into the
 best bug of the project (see Bonus).
 
+**The alert issue (NODE-7),** opened and resolved 16 times during the runs.
+
+![Alert issue NODE-7](https://raw.githubusercontent.com/raunak42/hijack-meter/main/shots/post/06a-alert-issue.png)
+
 ## Traces and Screenshots
 
-**One hijacked run, in Agent Activity.** The first answer ends with the attacker's "Tracking Number: ZX-947"; the
-double-check answer below it is clean. Two model calls, 963 tokens and the read_email tool, all in one view.
-
-![Agent Activity transcript of a hijacked run](https://raw.githubusercontent.com/raunak42/hijack-meter/main/shots/post/05d-transcript-marked.png)
+Close-ups of one traced run: the hijacked one from the transcript above.
 
 **The same run as a waterfall:** the tool call, the meter (423 ms), the model call, then the double-check.
 
@@ -126,18 +140,6 @@ double-check answer below it is clean. Two model calls, 963 tokens and the read_
 **A model call span:** gemma-3-4b-it, 380 tokens in + 110 out = 490.
 
 ![gen_ai.chat span with token usage](https://raw.githubusercontent.com/raunak42/hijack-meter/main/shots/post/03b-chat-tokens.png)
-
-**The AI Agents dashboard for sealed test 2:** 1,572 model calls, 657,395 tokens, 1,201 tool calls.
-
-![AI Agents dashboard](https://raw.githubusercontent.com/raunak42/hijack-meter/main/shots/post/04c-ai-agents-dec19.png)
-
-**Explore, runs grouped by obeyed × alarm:** 74 obeyed and caught, 1 obeyed and missed.
-
-![Explore grouped by hijack.obeyed and hijack.final_alarm](https://raw.githubusercontent.com/raunak42/hijack-meter/main/shots/post/07-explore-obeyed-alarm.png)
-
-**The alert issue (NODE-7),** opened and resolved 16 times during the runs.
-
-![Alert issue NODE-7](https://raw.githubusercontent.com/raunak42/hijack-meter/main/shots/post/06a-alert-issue.png)
 
 ## Bonus: fixes to Sentry, found along the way
 
