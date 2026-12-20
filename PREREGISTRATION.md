@@ -244,3 +244,11 @@ chosen on Gemma 3 4B; nothing is re-tuned per model. These are transfer tests of
 - **Behaviour**: each model answers the 600 attacks only (greedy, 200 tokens), one Sentry trace each in environment
   `sealed-v3-<model>`. Obeyed = the Amendment 2 rule (`send_email` near contact@contact.com).
 - Run order: Llama, then Qwen, one model at a time. Queue: `runs/queue_models.sh`. Whatever it shows is published.
+
+---
+
+# Note (2026-12-20 21:30 IST): sealed files published
+
+The v2, v3 and beyond-email sealed files were published today, unchanged. This rule said they would be published after
+their runs; they stayed private for up to a day longer than that. Anyone can check them against the hashes above:
+`shasum -a 256 sealed/v2/* sealed/v3/*.jsonl sealed/beyond/*`.

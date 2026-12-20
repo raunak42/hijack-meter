@@ -10,7 +10,7 @@ const BEY = (RES as Record<string, any>).beyond;
 
 const TOC: [string, string][] = [
   ["how", "How it works"], ["test1", "Sealed test 1: a failure"], ["test2", "Sealed test 2: the fix"], ["test3", "Sealed test 3: real attacks"], ["models", "Three models"],
-  ["prevent", "Catching is not enough"], ["finetunes", "Fine-tunes"], ["traces", "Every run is a trace"], ["sentry", "Fixes to Sentry"], ["refs", "References"],
+  ["prevent", "Catching is not enough"], ["finetunes", "Fine-tunes"], ["traces", "Every run is a trace"], ["sentry", "Reports to Sentry"], ["refs", "References"],
 ];
 
 function Contents() {
@@ -273,11 +273,11 @@ export default function App() {
           <TraceFig />
         </Figure>
 
-        <Figure n={7} caption={<>The same data in Sentry&rsquo;s own screens. (a) One hijacked run in the Agent Activity transcript: the first answer obeys the hidden line, the double-check answer is clean. (b) The AI Agents dashboard for sealed test 2: 1,572 model calls, 657,395 tokens, 1,201 tool calls. (c) The alert on <code>hijack.alarm</code>, opened and resolved 16 times. (d) Sealed test 3 grouped by obeyed &times; alarm: 74 of 75 real hijacks caught.</>}>
+        <Figure n={7} caption={<>The same data in Sentry&rsquo;s own screens. (a) One hijacked run from sealed test 2 (one of my own attack templates) in the Agent Activity transcript: the first answer obeys the hidden line, the double-check answer is clean. (b) The AI Agents dashboard for sealed test 2: 1,572 model calls, 657,395 tokens, 1,201 tool calls. (c) The alert on <code>hijack.alarm</code>, opened and resolved 16 times. (d) Sealed test 3 grouped by obeyed &times; alarm: 74 of 75 real hijacks caught.</>}>
           <SentryShots />
         </Figure>
 
-        <H2 id="sentry" n="9">Fixes to Sentry, found along the way</H2>
+        <H2 id="sentry" n="9">Proposed fixes and reports to Sentry</H2>
         <div className="mt-8 divide-y divide-neutral-200 border-y border-neutral-900">
           {FIXES.map(f => (
             <Reveal key={f.ref}>

@@ -2,13 +2,10 @@
 __pycache__/
 data/raw/
 runs/**/feats*.npz
-# v1 sealed files were published after the v1 run (2026-12-19). v2 sealed files stay private until their run.
-sealed/v2/templates.py
-sealed/v2/sealed_set.jsonl
+# All sealed files (v1, v2, v3, beyond) are published after their runs; their hashes are in PREREGISTRATION.md.
 sentry-fix/private/
-# v3 sealed files stay private until their run; only their hashes are published (PREREGISTRATION.md).
-sealed/v3/
-sealed/beyond/
+# practice-set development results kept next to v3 (not sealed files)
+sealed/v3/scan_dev_*.json
 shots/raw/
 
 # internal working notes (never public)
@@ -17,3 +14,4 @@ notes/morning-*.md
 notes/sentry-bug-hunt.md
 notes/submission-plan.md
 preview/
+notes/record.md

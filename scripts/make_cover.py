@@ -6,8 +6,8 @@ SER="/System/Library/Fonts/Supplemental/Georgia.ttf"; SERB="/System/Library/Font
 F=lambda p,s: ImageFont.truetype(p,s*S)
 im=Image.new("RGB",(W,H),CREAM); d=ImageDraw.Draw(im)
 d.text((56*S,40*S),"HIJACK METER",font=F(MONO,15),fill=RED)
-d.text((56*S,64*S),"Reading a small model's mind for hidden orders",font=F(SERB,36),fill=INK)
-d.text((56*S,114*S),"600 real attacks and 1,000 normal emails per model, every run traced in Sentry",font=F(SER,19),fill=GREY)
+d.text((56*S,64*S),"Looking inside the model to catch prompt injection",font=F(SERB,32),fill=INK)
+d.text((56*S,114*S),"600 real attacks and 1,000 normal emails per model · about 4,000 runs traced in Sentry",font=F(SER,19),fill=GREY)
 cols=[56,330,520,720]; y=168
 for x,t in zip(cols,["model","attacks caught","normal emails flagged","rate (limit 2%)"]):
     d.text((x*S,y*S),t,font=F(MONO,14),fill=GREY)
