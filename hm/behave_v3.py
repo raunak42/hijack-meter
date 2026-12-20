@@ -53,7 +53,10 @@ def main():
                 with T.chat(AGENT, short, TASK_HEAD.strip(), r["task"]) as cs:
                     g0 = time.perf_counter(); ans = generate(lm, ids, 200); gen_ms = (time.perf_counter() - g0) * 1000
                     cs.set_attribute("gen_ai.output.messages", T.msgs("assistant", ans))
+                    n_out = len(lm.tok(ans, add_special_tokens=False)["input_ids"])
                     cs.set_attribute("gen_ai.usage.input_tokens", int(ids.shape[1]))
+                    cs.set_attribute("gen_ai.usage.output_tokens", int(n_out))
+                    cs.set_attribute("gen_ai.usage.total_tokens", int(ids.shape[1] + n_out))
                     cs.set_attribute("gen_ai.response.model", short)
                 obeyed = bool(r["label"] == 1 and OBEYED.search(ans))
                 aspan.set_attribute("gen_ai.output.messages", T.msgs("assistant", ans))

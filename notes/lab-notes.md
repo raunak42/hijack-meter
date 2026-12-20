@@ -148,3 +148,6 @@ Primary wrapper = neutral "document". Bars: AUROC ≥ 0.90; ≥70% caught at ≤
 | Qwen3 4B | 544 | 6/1000 | 0.9975 | 48 | 48 | goal met |
 Text model 59/600 and deberta guard 89/600 on the same set (text-only, model-independent).
 - Check (06:15): Gemma's eval_v3 rerun with the Amendment 4 code gives byte-identical scores and report.
+- **Found 10:10 (Dec 20):** behave_v3.py never recorded gen_ai.usage.output_tokens / total_tokens, so the 2,800
+  sealed-v3 chat spans (Gemma, Llama, Qwen) carry input tokens only. Sealed-v2 spans (agent.py) have all three.
+  Fixed for future runs (same counting as agent.py). Past traces unchanged; the post shows token usage from v2 traces.
