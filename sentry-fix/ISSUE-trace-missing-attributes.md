@@ -9,7 +9,7 @@ The spans query endpoint gets this right for the same trace: missing attributes 
 ## Repro (one trace, six spans; only `gen_ai.chat` and `ai.guard.hijack_meter` set `hijack.score`)
 
 ```
-GET /api/0/organizations/perry-hv/trace/ffc7b035e1674855938db52135bd3fe2/
+GET /api/0/organizations/{org}/trace/ffc7b035e1674855938db52135bd3fe2/
     ?project=-1&statsPeriod=24h
     &additional_attributes=tags[hijack.score,number]&additional_attributes=tags[hijack.alarm,boolean]
 ```
@@ -27,9 +27,12 @@ the three unset spans return `None`, and `has:tags[hijack.score,number]` matches
 
 ## Where it shows up
 
-`useAITrace` requests `gen_ai.cost.total_tokens`, `gen_ai.usage.*_tokens` and others through this endpoint,
-so an AI span without cost or token data reads as cost 0 / 0 tokens instead of "unknown". Any API client
-reading `additional_attributes` gets the same wrong zeros.
+- **API clients:** anyone reading `additional_attributes` from this endpoint gets `0` / `false` / `""` for
+  attributes the span never had, with no way to tell them from real values.
+- **AI trace view:** `useAITrace` loads `gen_ai.usage.total_tokens`, `gen_ai.cost.total_tokens` and others
+  through this endpoint. `getMetric` in `aiSpanTimeline.tsx` works around the fake zeros with `if (tokens && cost)`,
+  which also hides real zeros, e.g. a call on a free or self-hosted model whose cost really is `0`.
+- **Booleans:** a missing boolean can't be worked around the same way, because `false` is a real value.
 
 ## Cause
 
