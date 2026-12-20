@@ -178,3 +178,8 @@ monitor deleted on firing, one kept as control) running; result below.
 
 ### 2026-12-20 07:45 · Trace whose root span was lost in transit (real case v3-927, read-only)
 /trace/ returns the 2 surviving spans as top-level nodes; /trace-meta/ counts 2 spans. Nothing hidden. Not a finding.
+
+### 2026-12-20 08:18 · Hygiene: did probe monitors trigger the real email alert? (read-only)
+No. The email workflow is linked only to "Agent hijack detected" (11327668); all probe monitors are deleted. That real
+monitor (all environments) reopened NODE-7 during the Llama run (20:37–21:27 UTC) and the Qwen run (22:30–00:45 UTC)
+from genuine meter alarms: 16 open/resolve cycles since Dec 19, each one an email. Correct behaviour; screenshot material.
