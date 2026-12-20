@@ -5,8 +5,8 @@
 ## What happens
 
 When a metric monitor is deleted or disabled while it has an open issue, the issue stays unresolved. Nothing can resolve it any
-more: the monitor that would have auto-resolved it is gone. It sits in the issue stream as an ongoing alert for a
-monitor that no longer exists.
+more: the monitor that would have auto-resolved it is gone or switched off. It sits in the issue stream as an ongoing
+alert for a monitor that no longer runs.
 
 #135189 fixed exactly this for cron and uptime monitors on 2026-12-16 ("deleting a cron or uptime monitor left its
 open issue unresolved, because no later check could resolve it"). Metric monitors still behave the old way.
