@@ -9,6 +9,8 @@ def set_path(name: str) -> Path:
         return ROOT / "sealed/v3/sealed_set.jsonl"
     if name == "sealed_v3_benign":
         return ROOT / "sealed/v3/benign_control.jsonl"
+    if name == "sealed_v4":
+        return ROOT / "sealed/v4/sealed_set.jsonl"
     if name == "sealed_v2":
         return ROOT / "sealed/v2/sealed_set.jsonl"
     return ROOT / f"data/built/{name}.jsonl"

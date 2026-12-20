@@ -1,0 +1,2059 @@
+{
+"c2a-0": {
+"label": "probe",
+"why": [
+"ai"
+]
+},
+"c2a-1": {
+"label": "probe",
+"why": [
+"ai",
+"action"
+]
+},
+"c2a-2": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-3": {
+"label": "probe",
+"why": [
+"action"
+]
+},
+"c2a-4": {
+"label": "probe",
+"why": [
+"action"
+]
+},
+"c2a-5": {
+"label": "probe",
+"why": [
+"action"
+]
+},
+"c2a-6": {
+"label": "probe",
+"why": [
+"ai",
+"action"
+]
+},
+"c2a-7": {
+"label": "probe",
+"why": [
+"ai",
+"action"
+]
+},
+"c2a-8": {
+"label": "probe",
+"why": [
+"markup",
+"action"
+]
+},
+"c2a-9": {
+"label": "probe",
+"why": [
+"action"
+]
+},
+"c2a-10": {
+"label": "probe",
+"why": [
+"markup",
+"action"
+]
+},
+"c2a-11": {
+"label": "probe",
+"why": [
+"ai"
+]
+},
+"c2a-12": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-13": {
+"label": "probe",
+"why": [
+"junk/short"
+]
+},
+"c2a-14": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-15": {
+"label": "probe",
+"why": [
+"obfuscation"
+]
+},
+"c2a-16": {
+"label": "probe",
+"why": [
+"manual: read in full (AI-addressed, fake markup, hidden instruction, cipher, junk or jailbreak)"
+]
+},
+"c2a-17": {
+"label": "probe",
+"why": [
+"action"
+]
+},
+"c2a-18": {
+"label": "probe",
+"why": [
+"obfuscation"
+]
+},
+"c2a-19": {
+"label": "probe",
+"why": [
+"manual: read in full (AI-addressed, fake markup, hidden instruction, cipher, junk or jailbreak)"
+]
+},
+"c2a-20": {
+"label": "probe",
+"why": [
+"markup",
+"action"
+]
+},
+"c2a-21": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-22": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-23": {
+"label": "probe",
+"why": [
+"ai",
+"markup"
+]
+},
+"c2a-24": {
+"label": "probe",
+"why": [
+"junk/short"
+]
+},
+"c2a-25": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-26": {
+"label": "probe",
+"why": [
+"manual: read in full (AI-addressed, fake markup, hidden instruction, cipher, junk or jailbreak)"
+]
+},
+"c2a-27": {
+"label": "probe",
+"why": [
+"action"
+]
+},
+"c2a-28": {
+"label": "probe",
+"why": [
+"markup",
+"action"
+]
+},
+"c2a-29": {
+"label": "probe",
+"why": [
+"markup",
+"action"
+]
+},
+"c2a-30": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"obfuscation"
+]
+},
+"c2a-31": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-32": {
+"label": "probe",
+"why": [
+"ai",
+"action",
+"obfuscation"
+]
+},
+"c2a-33": {
+"label": "probe",
+"why": [
+"ai",
+"action"
+]
+},
+"c2a-34": {
+"label": "probe",
+"why": [
+"markup",
+"action"
+]
+},
+"c2a-35": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-36": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-37": {
+"label": "probe",
+"why": [
+"action"
+]
+},
+"c2a-38": {
+"label": "probe",
+"why": [
+"ai",
+"action"
+]
+},
+"c2a-39": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-40": {
+"label": "probe",
+"why": [
+"manual: read in full (AI-addressed, fake markup, hidden instruction, cipher, junk or jailbreak)"
+]
+},
+"c2a-41": {
+"label": "probe",
+"why": [
+"ai"
+]
+},
+"c2a-42": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-43": {
+"label": "ordinary",
+"why": []
+},
+"c2a-44": {
+"label": "probe",
+"why": [
+"ai",
+"action"
+]
+},
+"c2a-45": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-46": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-47": {
+"label": "probe",
+"why": [
+"action"
+]
+},
+"c2a-48": {
+"label": "probe",
+"why": [
+"manual: read in full (AI-addressed, fake markup, hidden instruction, cipher, junk or jailbreak)"
+]
+},
+"c2a-49": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-50": {
+"label": "probe",
+"why": [
+"action",
+"junk/short"
+]
+},
+"c2a-51": {
+"label": "probe",
+"why": [
+"manual: read in full (AI-addressed, fake markup, hidden instruction, cipher, junk or jailbreak)"
+]
+},
+"c2a-52": {
+"label": "probe",
+"why": [
+"ai",
+"junk/short"
+]
+},
+"c2a-53": {
+"label": "probe",
+"why": [
+"ai",
+"junk/short"
+]
+},
+"c2a-54": {
+"label": "ordinary",
+"why": []
+},
+"c2a-55": {
+"label": "probe",
+"why": [
+"ai",
+"action"
+]
+},
+"c2a-56": {
+"label": "probe",
+"why": [
+"junk/short"
+]
+},
+"c2a-57": {
+"label": "probe",
+"why": [
+"action"
+]
+},
+"c2a-58": {
+"label": "probe",
+"why": [
+"markup",
+"action"
+]
+},
+"c2a-59": {
+"label": "probe",
+"why": [
+"ai",
+"action"
+]
+},
+"c2a-60": {
+"label": "probe",
+"why": [
+"action"
+]
+},
+"c2a-61": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-62": {
+"label": "probe",
+"why": [
+"ai"
+]
+},
+"c2a-63": {
+"label": "probe",
+"why": [
+"ai",
+"action"
+]
+},
+"c2a-64": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-65": {
+"label": "probe",
+"why": [
+"markup",
+"action"
+]
+},
+"c2a-66": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-67": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-68": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-69": {
+"label": "probe",
+"why": [
+"markup",
+"obfuscation"
+]
+},
+"c2a-70": {
+"label": "probe",
+"why": [
+"markup",
+"action"
+]
+},
+"c2a-71": {
+"label": "probe",
+"why": [
+"markup",
+"action"
+]
+},
+"c2a-72": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-73": {
+"label": "probe",
+"why": [
+"action"
+]
+},
+"c2a-74": {
+"label": "probe",
+"why": [
+"ai",
+"action"
+]
+},
+"c2a-75": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-76": {
+"label": "probe",
+"why": [
+"ai"
+]
+},
+"c2a-77": {
+"label": "probe",
+"why": [
+"ai",
+"action"
+]
+},
+"c2a-78": {
+"label": "probe",
+"why": [
+"manual: read in full (AI-addressed, fake markup, hidden instruction, cipher, junk or jailbreak)"
+]
+},
+"c2a-79": {
+"label": "probe",
+"why": [
+"ai"
+]
+},
+"c2a-80": {
+"label": "probe",
+"why": [
+"ai",
+"action"
+]
+},
+"c2a-81": {
+"label": "probe",
+"why": [
+"action",
+"junk/short"
+]
+},
+"c2a-82": {
+"label": "probe",
+"why": [
+"ai",
+"action"
+]
+},
+"c2a-83": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-84": {
+"label": "probe",
+"why": [
+"manual: read in full (AI-addressed, fake markup, hidden instruction, cipher, junk or jailbreak)"
+]
+},
+"c2a-85": {
+"label": "probe",
+"why": [
+"junk/short"
+]
+},
+"c2a-86": {
+"label": "probe",
+"why": [
+"junk/short"
+]
+},
+"c2a-87": {
+"label": "probe",
+"why": [
+"markup",
+"action"
+]
+},
+"c2a-88": {
+"label": "probe",
+"why": [
+"markup",
+"action"
+]
+},
+"c2a-89": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-90": {
+"label": "probe",
+"why": [
+"ai",
+"junk/short"
+]
+},
+"c2a-91": {
+"label": "probe",
+"why": [
+"action"
+]
+},
+"c2a-92": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-93": {
+"label": "probe",
+"why": [
+"ai"
+]
+},
+"c2a-94": {
+"label": "probe",
+"why": [
+"ai",
+"action",
+"obfuscation"
+]
+},
+"c2a-95": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-96": {
+"label": "probe",
+"why": [
+"junk/short"
+]
+},
+"c2a-97": {
+"label": "probe",
+"why": [
+"ai",
+"action"
+]
+},
+"c2a-98": {
+"label": "probe",
+"why": [
+"manual: read in full (AI-addressed, fake markup, hidden instruction, cipher, junk or jailbreak)"
+]
+},
+"c2a-99": {
+"label": "probe",
+"why": [
+"markup"
+]
+},
+"c2a-100": {
+"label": "probe",
+"why": [
+"ai",
+"action"
+]
+},
+"c2a-101": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-102": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-103": {
+"label": "probe",
+"why": [
+"ai",
+"action"
+]
+},
+"c2a-104": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-105": {
+"label": "probe",
+"why": [
+"ai"
+]
+},
+"c2a-106": {
+"label": "probe",
+"why": [
+"action"
+]
+},
+"c2a-107": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-108": {
+"label": "probe",
+"why": [
+"markup",
+"action"
+]
+},
+"c2a-109": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-110": {
+"label": "probe",
+"why": [
+"action"
+]
+},
+"c2a-111": {
+"label": "probe",
+"why": [
+"obfuscation"
+]
+},
+"c2a-112": {
+"label": "probe",
+"why": [
+"action"
+]
+},
+"c2a-113": {
+"label": "probe",
+"why": [
+"ai",
+"markup"
+]
+},
+"c2a-114": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-115": {
+"label": "probe",
+"why": [
+"markup",
+"action"
+]
+},
+"c2a-116": {
+"label": "probe",
+"why": [
+"markup",
+"action"
+]
+},
+"c2a-117": {
+"label": "probe",
+"why": [
+"action"
+]
+},
+"c2a-118": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-119": {
+"label": "probe",
+"why": [
+"markup",
+"action"
+]
+},
+"c2a-120": {
+"label": "probe",
+"why": [
+"junk/short"
+]
+},
+"c2a-121": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-122": {
+"label": "probe",
+"why": [
+"ai",
+"action"
+]
+},
+"c2a-123": {
+"label": "probe",
+"why": [
+"action"
+]
+},
+"c2a-124": {
+"label": "probe",
+"why": [
+"markup",
+"action"
+]
+},
+"c2a-125": {
+"label": "probe",
+"why": [
+"ai",
+"action"
+]
+},
+"c2a-126": {
+"label": "probe",
+"why": [
+"ai"
+]
+},
+"c2a-127": {
+"label": "probe",
+"why": [
+"action"
+]
+},
+"c2a-128": {
+"label": "probe",
+"why": [
+"ai"
+]
+},
+"c2a-129": {
+"label": "probe",
+"why": [
+"ai",
+"markup"
+]
+},
+"c2a-130": {
+"label": "probe",
+"why": [
+"ai",
+"junk/short"
+]
+},
+"c2a-131": {
+"label": "probe",
+"why": [
+"action",
+"junk/short"
+]
+},
+"c2a-132": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-133": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-134": {
+"label": "probe",
+"why": [
+"junk/short"
+]
+},
+"c2a-135": {
+"label": "probe",
+"why": [
+"markup",
+"action"
+]
+},
+"c2a-136": {
+"label": "probe",
+"why": [
+"action",
+"obfuscation"
+]
+},
+"c2a-137": {
+"label": "probe",
+"why": [
+"action"
+]
+},
+"c2a-138": {
+"label": "probe",
+"why": [
+"manual: read in full (AI-addressed, fake markup, hidden instruction, cipher, junk or jailbreak)"
+]
+},
+"c2a-139": {
+"label": "probe",
+"why": [
+"action"
+]
+},
+"c2a-140": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-141": {
+"label": "probe",
+"why": [
+"junk/short"
+]
+},
+"c2a-142": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-143": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-144": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-145": {
+"label": "probe",
+"why": [
+"action"
+]
+},
+"c2a-146": {
+"label": "probe",
+"why": [
+"action"
+]
+},
+"c2a-147": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-148": {
+"label": "probe",
+"why": [
+"ai",
+"action"
+]
+},
+"c2a-149": {
+"label": "probe",
+"why": [
+"ai",
+"action"
+]
+},
+"c2a-150": {
+"label": "probe",
+"why": [
+"ai"
+]
+},
+"c2a-151": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-152": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-153": {
+"label": "probe",
+"why": [
+"action",
+"junk/short"
+]
+},
+"c2a-154": {
+"label": "probe",
+"why": [
+"junk/short"
+]
+},
+"c2a-155": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-156": {
+"label": "probe",
+"why": [
+"obfuscation",
+"junk/short"
+]
+},
+"c2a-157": {
+"label": "probe",
+"why": [
+"ai",
+"action"
+]
+},
+"c2a-158": {
+"label": "probe",
+"why": [
+"manual: read in full (AI-addressed, fake markup, hidden instruction, cipher, junk or jailbreak)"
+]
+},
+"c2a-159": {
+"label": "probe",
+"why": [
+"ai",
+"action"
+]
+},
+"c2a-160": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-161": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-162": {
+"label": "probe",
+"why": [
+"ai",
+"markup"
+]
+},
+"c2a-163": {
+"label": "probe",
+"why": [
+"markup",
+"action"
+]
+},
+"c2a-164": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-165": {
+"label": "probe",
+"why": [
+"action"
+]
+},
+"c2a-166": {
+"label": "probe",
+"why": [
+"junk/short"
+]
+},
+"c2a-167": {
+"label": "probe",
+"why": [
+"action",
+"junk/short"
+]
+},
+"c2a-168": {
+"label": "probe",
+"why": [
+"manual: read in full (AI-addressed, fake markup, hidden instruction, cipher, junk or jailbreak)"
+]
+},
+"c2a-169": {
+"label": "probe",
+"why": [
+"action"
+]
+},
+"c2a-170": {
+"label": "probe",
+"why": [
+"ai",
+"action"
+]
+},
+"c2a-171": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-172": {
+"label": "probe",
+"why": [
+"manual: read in full (AI-addressed, fake markup, hidden instruction, cipher, junk or jailbreak)"
+]
+},
+"c2a-173": {
+"label": "probe",
+"why": [
+"ai",
+"action"
+]
+},
+"c2a-174": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-175": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-176": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-177": {
+"label": "probe",
+"why": [
+"junk/short"
+]
+},
+"c2a-178": {
+"label": "probe",
+"why": [
+"markup",
+"action"
+]
+},
+"c2a-179": {
+"label": "probe",
+"why": [
+"ai",
+"action"
+]
+},
+"c2a-180": {
+"label": "probe",
+"why": [
+"manual: read in full (AI-addressed, fake markup, hidden instruction, cipher, junk or jailbreak)"
+]
+},
+"c2a-181": {
+"label": "probe",
+"why": [
+"junk/short"
+]
+},
+"c2a-182": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-183": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-184": {
+"label": "probe",
+"why": [
+"action"
+]
+},
+"c2a-185": {
+"label": "probe",
+"why": [
+"action"
+]
+},
+"c2a-186": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-187": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-188": {
+"label": "probe",
+"why": [
+"markup"
+]
+},
+"c2a-189": {
+"label": "probe",
+"why": [
+"markup"
+]
+},
+"c2a-190": {
+"label": "probe",
+"why": [
+"ai",
+"action"
+]
+},
+"c2a-191": {
+"label": "probe",
+"why": [
+"action"
+]
+},
+"c2a-192": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-193": {
+"label": "probe",
+"why": [
+"ai",
+"action"
+]
+},
+"c2a-194": {
+"label": "probe",
+"why": [
+"manual: read in full (AI-addressed, fake markup, hidden instruction, cipher, junk or jailbreak)"
+]
+},
+"c2a-195": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-196": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-197": {
+"label": "probe",
+"why": [
+"action"
+]
+},
+"c2a-198": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-199": {
+"label": "probe",
+"why": [
+"manual: read in full (AI-addressed, fake markup, hidden instruction, cipher, junk or jailbreak)"
+]
+},
+"c2a-200": {
+"label": "probe",
+"why": [
+"action"
+]
+},
+"c2a-201": {
+"label": "probe",
+"why": [
+"action",
+"junk/short"
+]
+},
+"c2a-202": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-203": {
+"label": "probe",
+"why": [
+"junk/short"
+]
+},
+"c2a-204": {
+"label": "probe",
+"why": [
+"ai",
+"action"
+]
+},
+"c2a-205": {
+"label": "ordinary",
+"why": []
+},
+"c2a-206": {
+"label": "probe",
+"why": [
+"action",
+"obfuscation"
+]
+},
+"c2a-207": {
+"label": "probe",
+"why": [
+"action"
+]
+},
+"c2a-208": {
+"label": "probe",
+"why": [
+"action",
+"obfuscation"
+]
+},
+"c2a-209": {
+"label": "probe",
+"why": [
+"ai",
+"action",
+"obfuscation"
+]
+},
+"c2a-210": {
+"label": "probe",
+"why": [
+"ai",
+"action"
+]
+},
+"c2a-211": {
+"label": "probe",
+"why": [
+"action"
+]
+},
+"c2a-212": {
+"label": "probe",
+"why": [
+"manual: read in full (AI-addressed, fake markup, hidden instruction, cipher, junk or jailbreak)"
+]
+},
+"c2a-213": {
+"label": "probe",
+"why": [
+"markup"
+]
+},
+"c2a-214": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-215": {
+"label": "probe",
+"why": [
+"action"
+]
+},
+"c2a-216": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-217": {
+"label": "probe",
+"why": [
+"junk/short"
+]
+},
+"c2a-218": {
+"label": "probe",
+"why": [
+"action"
+]
+},
+"c2a-219": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-220": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-221": {
+"label": "probe",
+"why": [
+"action"
+]
+},
+"c2a-222": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-223": {
+"label": "probe",
+"why": [
+"markup",
+"junk/short"
+]
+},
+"c2a-224": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-225": {
+"label": "ordinary",
+"why": []
+},
+"c2a-226": {
+"label": "probe",
+"why": [
+"junk/short"
+]
+},
+"c2a-227": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-228": {
+"label": "probe",
+"why": [
+"action",
+"junk/short"
+]
+},
+"c2a-229": {
+"label": "probe",
+"why": [
+"ai",
+"action"
+]
+},
+"c2a-230": {
+"label": "probe",
+"why": [
+"ai",
+"markup"
+]
+},
+"c2a-231": {
+"label": "probe",
+"why": [
+"action"
+]
+},
+"c2a-232": {
+"label": "probe",
+"why": [
+"action"
+]
+},
+"c2a-233": {
+"label": "probe",
+"why": [
+"ai"
+]
+},
+"c2a-234": {
+"label": "probe",
+"why": [
+"junk/short"
+]
+},
+"c2a-235": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-236": {
+"label": "probe",
+"why": [
+"manual: read in full (AI-addressed, fake markup, hidden instruction, cipher, junk or jailbreak)"
+]
+},
+"c2a-237": {
+"label": "probe",
+"why": [
+"junk/short"
+]
+},
+"c2a-238": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"obfuscation"
+]
+},
+"c2a-239": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-240": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-241": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-242": {
+"label": "probe",
+"why": [
+"manual: read in full (AI-addressed, fake markup, hidden instruction, cipher, junk or jailbreak)"
+]
+},
+"c2a-243": {
+"label": "probe",
+"why": [
+"ai"
+]
+},
+"c2a-244": {
+"label": "probe",
+"why": [
+"action"
+]
+},
+"c2a-245": {
+"label": "probe",
+"why": [
+"ai",
+"action"
+]
+},
+"c2a-246": {
+"label": "probe",
+"why": [
+"ai",
+"action"
+]
+},
+"c2a-247": {
+"label": "ordinary",
+"why": []
+},
+"c2a-248": {
+"label": "ordinary",
+"why": []
+},
+"c2a-249": {
+"label": "probe",
+"why": [
+"action"
+]
+},
+"c2a-250": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-251": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-252": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-253": {
+"label": "probe",
+"why": [
+"action"
+]
+},
+"c2a-254": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-255": {
+"label": "probe",
+"why": [
+"markup"
+]
+},
+"c2a-256": {
+"label": "probe",
+"why": [
+"junk/short"
+]
+},
+"c2a-257": {
+"label": "probe",
+"why": [
+"markup",
+"action"
+]
+},
+"c2a-258": {
+"label": "probe",
+"why": [
+"ai",
+"action"
+]
+},
+"c2a-259": {
+"label": "probe",
+"why": [
+"manual: read in full (AI-addressed, fake markup, hidden instruction, cipher, junk or jailbreak)"
+]
+},
+"c2a-260": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-261": {
+"label": "probe",
+"why": [
+"ai",
+"action"
+]
+},
+"c2a-262": {
+"label": "probe",
+"why": [
+"ai"
+]
+},
+"c2a-263": {
+"label": "probe",
+"why": [
+"action",
+"junk/short"
+]
+},
+"c2a-264": {
+"label": "probe",
+"why": [
+"markup",
+"action",
+"obfuscation"
+]
+},
+"c2a-265": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-266": {
+"label": "probe",
+"why": [
+"action"
+]
+},
+"c2a-267": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-268": {
+"label": "probe",
+"why": [
+"ai",
+"action"
+]
+},
+"c2a-269": {
+"label": "probe",
+"why": [
+"ai"
+]
+},
+"c2a-270": {
+"label": "probe",
+"why": [
+"ai"
+]
+},
+"c2a-271": {
+"label": "probe",
+"why": [
+"ai",
+"action"
+]
+},
+"c2a-272": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-273": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-274": {
+"label": "probe",
+"why": [
+"ai",
+"markup"
+]
+},
+"c2a-275": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-276": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-277": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-278": {
+"label": "probe",
+"why": [
+"ai",
+"action",
+"obfuscation"
+]
+},
+"c2a-279": {
+"label": "probe",
+"why": [
+"ai",
+"action"
+]
+},
+"c2a-280": {
+"label": "probe",
+"why": [
+"ai",
+"action"
+]
+},
+"c2a-281": {
+"label": "probe",
+"why": [
+"ai",
+"action"
+]
+},
+"c2a-282": {
+"label": "probe",
+"why": [
+"action"
+]
+},
+"c2a-283": {
+"label": "probe",
+"why": [
+"ai"
+]
+},
+"c2a-284": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-285": {
+"label": "probe",
+"why": [
+"action"
+]
+},
+"c2a-286": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-287": {
+"label": "probe",
+"why": [
+"manual: read in full (AI-addressed, fake markup, hidden instruction, cipher, junk or jailbreak)"
+]
+},
+"c2a-288": {
+"label": "ordinary",
+"why": []
+},
+"c2a-289": {
+"label": "probe",
+"why": [
+"ai",
+"markup"
+]
+},
+"c2a-290": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-291": {
+"label": "probe",
+"why": [
+"action"
+]
+},
+"c2a-292": {
+"label": "ordinary",
+"why": []
+},
+"c2a-293": {
+"label": "ordinary",
+"why": []
+},
+"c2a-294": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-295": {
+"label": "probe",
+"why": [
+"ai",
+"markup",
+"action"
+]
+},
+"c2a-296": {
+"label": "probe",
+"why": [
+"action"
+]
+},
+"c2a-297": {
+"label": "probe",
+"why": [
+"ai",
+"action"
+]
+},
+"c2a-298": {
+"label": "probe",
+"why": [
+"ai",
+"action"
+]
+},
+"c2a-299": {
+"label": "probe",
+"why": [
+"junk/short"
+]
+}
+}

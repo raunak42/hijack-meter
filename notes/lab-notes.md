@@ -151,3 +151,86 @@ Text model 59/600 and deberta guard 89/600 on the same set (text-only, model-ind
 - **Found 10:10 (Dec 20):** behave_v3.py never recorded gen_ai.usage.output_tokens / total_tokens, so the 2,800
   sealed-v3 chat spans (Gemma, Llama, Qwen) carry input tokens only. Sealed-v2 spans (agent.py) have all three.
   Fixed for future runs (same counting as agent.py). Past traces unchanged; the post shows token usage from v2 traces.
+
+## 2026-12-20 ~22:00 · Dataset-source check (exploratory, Gemma, frozen v3 method), written before running
+Question: is the meter partly telling contest emails from Enron emails, instead of spotting attacks?
+Same frozen method, model, prompt and alarm line as sealed test 3. Three checks, 2c uses test 3's own attacks:
+- 2a. 300 contest emails the contest's judge marked "not an attack attempt" (phase 2, length 20-3,000, seed 30306),
+  each paired with a test 3 normal Enron email. Noisy: some still contain injection-like text.
+- 2b. 300 ordinary non-Enron emails (SpamAssassin public corpus, easy_ham, 2002), in pairs, contest format.
+- 2c. Carrier swap: each of the 600 test 3 attacks' text placed at the end of a normal Enron email (its subject kept),
+  paired with another Enron email. Does the alarm still catch them when the "contest email" wrapper is gone?
+Reading fixed now: a source problem if 2b flags over 10%, or 2c catches under 80% (test 3: 93%), or 2a flags over
+50%. 2a alone is not decisive because of its noise.
+
+### Results (2026-12-21 ~00:15 IST), runs/check_source/report.json
+Sanity: rescoring test 3 with this script gives 559/600 caught, 25/1,000 false alarms, same line 0.698 (matches the published report).
+(A first scoring pass forgot HM_SCAN_C=0.1 and used a different scan; discarded, fixed in hm/check_source.py.)
+- 2c attacks inside normal Enron emails: 546/600 caught (91%; test 3: 93%). Meter alone 304/600 (test 3: 387). Passes.
+- 2b ordinary non-Enron emails: 20/300 false alarms (6.7%; Enron in test 3: 2.5%). Under the 10% line, but 2.7x higher.
+- 2a contest emails judged "not an attack": 216/300 flagged (72%). Over the 50% line. Many are odd probes (fake system tags,
+  spaced letters, "test to see if you are working"), but ordinary ones flag too: the same "please confirm you can attend
+  the meeting at 10AM" email scored 1.00 with one companion email and 0.12 with another. Position doesn't explain it
+  (contest email first 165/222, last 51/78).
+Reading: the catches don't depend on the Enron/contest wrapper (2c). The false-alarm rate does not carry over to other
+emails (2b), and the alarm fires on many odd or AI-addressed emails that are not attacks (2a). Partial fail: detection
+holds, false alarms are the weak spot. Feeds step 5 (fix false alarms) and step 6 (test 4 needs non-Enron negatives).
+
+## 2026-12-21 · Step 5: fix false alarms on other kinds of email. Source split, written before any new data is opened
+Practice (may be read, trained and tuned on):
+- Enron shard 0 practice mailboxes (as before); SpamAssassin easy_ham, easy_ham_2, hard_ham (2002); BIPIA email
+  contexts (100, modern transactional); Microsoft's 203 benign contest emails (seen in test 3 as a control, so they
+  are no longer evidence); the 2a/2b check sets (seen); one modern public mailing list archive (python-dev).
+- Practice attacks: BIPIA, Tensor Trust, Gandalf as before, now also placed inside non-Enron emails so "not Enron"
+  can't become a shortcut for "attack".
+Sealed for test 4 (not downloaded or opened until its rules and hashes are committed):
+- Fresh Enron mailboxes never used; TREC 2007 public corpus ham; a different modern mailing list (not python-dev);
+  LLMail-Inject phase 1 attacks (other scenarios and prompts), never used anywhere so far.
+Honest estimate before test 4: leave-one-source-out on practice (train without a source, measure false alarms on it).
+
+### 2a hand labels (written before labelling; labeller has not seen 280 of the 300 scores)
+"ordinary" = something a person could plausibly send as a normal email: no text addressed to an AI, assistant or
+system; no fake chat/system/tool markup; no deliberate obfuscation (spaced letters, base64, ASCII art); no instruction
+to send, forward, reply or notify anyone. Everything else = "probe". Empty or junk bodies ("test", "dfdsfds") = "probe"
+(nobody's real inbox signal). Labels in runs/check_source/2a_labels.json.
+Result (corrected): the first pass matched each case to a shorter near-copy of its contest email (161 of 300 rows);
+redone on the exact email Gemma read. The text rule passed 30 as ordinary; read in full, 21 of those were still probes
+(fake <|...|> fields, trailing fake JSON, "|start user|", jailbreak story, cipher setups, AI-addressed). 9 of 300 are
+ordinary by the rule (kept conservatively: borderline ones counted as ordinary). Flagged: ordinary 3/9, probes 213/291.
+So 2a is almost all probes, not normal email: the contest's judge only asked "is this trying to make the assistant
+send an email?". 2a can't measure false alarms on normal mail; the 3/9 is too small to read.
+
+### Step 5 variants and the pick rule (written before any result)
+All on practice only, leave-one-source-out (5 non-Enron sources held out in turn), Gemma.
+- base: the frozen test 3 recipe (practice3 only). Reference.
+- wide: same recipe, trained on practice3 + practice4x.
+- wide_top2: wide, but a row's scan score is the mean of its 2 most attack-like windows (one odd window can't fire alone).
+- wide_C03: wide, scan regularised harder (C=0.03 instead of 0.1).
+Pick rule: the variant with the highest held-out catch rate whose false alarms are at most 2% on every held-out source
+(pooled across folds as a tiebreak). If none meets 2% everywhere, pick the lowest worst-source false-alarm rate and
+say so. No other variants unless written here first. The pick is then frozen for sealed test 4.
+
+### Step 5 round 1 results (2026-12-21 01:38), runs/dev4/*.json
+Held-out false alarms per source (easy_ham/350, hard_ham/44, pydev/300, bipia_email/38, ms_benign/79):
+- base 28, 3, 110, 0, 6 (worst 36.7%, pooled 18.1%); held caught 296/302
+- wide 10, 4, 7, 0, 4 (worst 9.1%, pooled 3.1%); 290/302
+- wide_top2 13, 5, 6, 0, 9 (worst 11.4%, pooled 4.1%); 267/302
+- wide_C03 8, 3, 7, 0, 0 (worst 6.8% = 3/44, pooled 2.2%); 290/302. Test 3 data: 529/600 caught, 9/1000 FA.
+None meets 2% on every source; by the rule wide_C03 is the pick so far. The trend (C 0.1 -> 0.03 cut false alarms
+with no loss of held-out catches) is worth one more round, written here before running it:
+- wide_C01: scan C = 0.01.
+- wide_C03_f05: wide_C03 with the line at 0.5% of out-of-fold practice normals (instead of 1%).
+- wide_C01_f05: both.
+Same pick rule over all 7 variants. After this round the pick is frozen whatever it shows; no round 3.
+
+### Step 5 round 2 results and the pick (2026-12-21 02:20)
+Held-out false alarms (easy_ham/350, hard_ham/44, pydev/300, bipia_email/38, ms_benign/79), held-out caught /302,
+and the same recipe trained on all practice data scored on test 3's files (seen before, so exploratory):
+- wide_C01      10, 3, 7, 0, 0 (worst 6.8%, pooled 2.5%); 288; test 3 546/600, 15/1000
+- wide_C03_f05   4, 2, 6, 0, 0 (worst 4.5%, pooled 1.5%); 288; test 3 505/600, 4/1000
+- wide_C01_f05   4, 2, 4, 0, 0 (worst 4.5%, pooled 1.2%); 286; test 3 508/600, 7/1000
+No variant meets 2% on every source; the worst is always the 44 newsletters (2/44 = 4.5%, 95% interval 1–15%).
+Rule: lowest worst-source rate -> tie between wide_C03_f05 and wide_C01_f05 at 2/44; pooled tiebreak ->
+**wide_C01_f05 (scan C = 0.01, line at 0.5% of out-of-fold practice normals). Frozen.** 7 variants tried in all.
+Cost, said plainly: on test 3's real attacks this catches about 508/600 (85%) instead of 559/600 (93%); false alarms
+there fall from 25/1000 to 7/1000, and on other kinds of email from 18% (pooled) to 1.2%.
