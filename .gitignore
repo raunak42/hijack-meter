@@ -10,3 +10,9 @@ sentry-fix/private/
 sealed/v3/
 sealed/beyond/
 shots/raw/
+
+# internal working notes (never public)
+notes/away-*.md
+notes/morning-*.md
+notes/sentry-bug-hunt.md
+notes/submission-plan.md
