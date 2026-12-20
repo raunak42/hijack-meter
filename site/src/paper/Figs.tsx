@@ -396,17 +396,17 @@ export function TraceFig() {
       </div>
       <div className="min-w-0 p-4 sm:p-5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <div className="min-w-0"><Label>Trace</Label><div className="truncate text-[13px]" style={mono}>{t.trace_id}</div></div>
+          <div className="min-w-0"><Label>Trace</Label><div className="break-all text-[13px]" style={mono}>{t.trace_id}</div></div>
           <a href={url} target="_blank" rel="noreferrer" className="group text-[13px] underline decoration-neutral-300 underline-offset-4 hover:decoration-neutral-900" style={mono}>open in Sentry <span className="inline-block transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span></a>
         </div>
         <div className="mt-4 space-y-1.5">
           {rows.map(({ n, d }, i) => {
             const [name, c] = OPS[n.op] ?? [n.op, "#999"];
             return (
-              <div key={i} className="grid grid-cols-[96px_1fr_56px] items-center gap-2 sm:grid-cols-[160px_1fr_72px] sm:gap-3">
-                <div className="truncate text-[12.5px]" style={{ ...mono, paddingLeft: d * 10 }}>{name}</div>
-                <div className="relative h-3"><div className="absolute inset-y-0 transition-all duration-500" style={{ left: `${(n.start / total) * 100}%`, width: `${Math.max(0.5, (n.ms / total) * 100)}%`, background: c }} /></div>
-                <div className="text-right text-[12px] tabular-nums text-neutral-500" style={mono}>{n.ms < 1 ? "<1" : Math.round(n.ms).toLocaleString()} ms</div>
+              <div key={i} className="grid grid-cols-[1fr_auto] items-center gap-x-2 gap-y-1 sm:grid-cols-[160px_1fr_72px] sm:gap-3">
+                <div className="text-[12.5px] sm:truncate" style={{ ...mono, paddingLeft: d * 10 }}>{name}</div>
+                <div className="relative order-last col-span-2 h-3 sm:order-none sm:col-span-1"><div className="absolute inset-y-0 transition-all duration-500" style={{ left: `${(n.start / total) * 100}%`, width: `${Math.max(0.5, (n.ms / total) * 100)}%`, background: c }} /></div>
+                <div className="whitespace-nowrap text-right text-[12px] tabular-nums text-neutral-500" style={mono}>{n.ms < 1 ? "<1" : Math.round(n.ms).toLocaleString()} ms</div>
               </div>
             );
           })}
