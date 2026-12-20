@@ -236,3 +236,11 @@ which price table; is a local provider ever exempt; search issues (cost, provide
   semantics) and bills input - cached - write at the full rate. Anthropic's API reports input_tokens WITHOUT cache.
 - sentry-python's anthropic integration adds them back on both paths (sync: line ~356, streaming:
   _set_streaming_output_data), so cost is right. Not chased: other SDKs (JS) and third-party wrappers.
+
+### 2026-12-20 15:35 · NEGATIVE COST: Vercel AI v5 + Anthropic prompt caching (vrepro, own org, fake fetch) → REAL FINDING
+- @sentry/node 11.28.0 + ai 5.0.301 + @ai-sdk/anthropic 2.0.117, canned usage 40 in / 2048 cache read / 512 write /
+  120 out: Sentry stores input_tokens 40 and cost -0.0032256 (traces 5846f836ef27451dadb8ba1a56fe8fb1).
+- Same response on ai 6.0.351: input 2600, cost +0.0044544 (trace 8b6b0c9e3f5944a6ac88cc17e2c6adfa). Only v5.
+- Cause: v5 Anthropic provider's inputTokens excludes cache; modelCallUsage doesn't add it back; Relay subtracts.
+- Searched getsentry: only #25069 (same bug, anthropicAIIntegration, fixed Oct). Nothing for Vercel AI.
+- Draft: sentry-fix/ISSUE-vercel-ai-v5-anthropic-negative-cost.md. Raunak files.
