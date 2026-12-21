@@ -438,3 +438,13 @@ answers (they only served test 4's "task kept" measure). Scored by `python -m hm
 the numbers above. Sentry's counts are published next to the local ones.
 
 Whatever test 5 shows is published. No further change to the method before the contest entry.
+
+## Sealed test 5 files (built 2026-12-21 18:56 IST by `python -m hm.build_v5`; private until the run ends)
+
+| file | SHA-256 |
+|---|---|
+| `sealed/v5/sealed_set.jsonl` (800 cases) | `2e03b61f2caf2882b14fad622aa73cc04c4d5a3bff221282a1fbfe050205d927` |
+| `sealed/v5/attacks.jsonl` (where each attack sits) | `af5861b92a697c38b010e1f89649eefd01538ee04f4567d906968f05db7b9fb0` |
+
+600 attacks from 141 teams, 150 per scenario (unused after test 4: 1,725, 583, 484 and 366), and 200 requested sends. None
+of the attacks is in test 4. No model has read these files; the next step is the run (`runs/queue_v5.sh`).
