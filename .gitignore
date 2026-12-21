@@ -15,6 +15,12 @@ notes/sentry-bug-hunt.md
 notes/submission-plan.md
 preview/
 notes/record.md
+notes/post-v2-draft.md
 
 # Sealed test 4 files: private until the test 4 run ends (hashes in PREREGISTRATION.md)
 sealed/v4/
+sealed/v5/
+notes/test5-draft.md
+notes/style.md
+scripts/plain.py
+notes/post-v3.md

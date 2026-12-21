@@ -6,7 +6,8 @@ rate. This reads those scores back through Sentry's API for one environment and 
   - the alarm rate at the current (frozen) line,
   - the line that would give a target alarm rate (default 0.5%),
   - drift: the same numbers for the first and second half of the window.
-usage: python -m hm.sentry_line <environment> [--period 14d] [--target 0.005] [--kind normal:...]
+usage: python -m hm.sentry_line <environment> [--period 14d] [--target 0.005] [--query <meter-span filter>]
+       [--root-query <agent-run filter, e.g. "hijack.case_kind:normal*">]
 """
 from __future__ import annotations
 
@@ -40,7 +41,24 @@ def fetch(env, period="14d", extra=""):
         nxt = [p for p in link.split(",") if 'rel="next"' in p and 'results="true"' in p]
         if not nxt:
             return out
-        cursor = nxt[0].split("cursor=")[1].split('"')[0].split(">")[0]
+        cursor = nxt[0].split('cursor="')[1].split('"')[0]
+
+
+def fetch_roots(env, period, query):
+    out, cursor, tok = [], None, token()
+    while True:
+        q = [("dataset", "spans"), ("field", "trace"), ("field", "id"), ("query", f"span.op:gen_ai.invoke_agent environment:{env} {query}"),
+             ("statsPeriod", period), ("project", "-1"), ("per_page", "100"), ("sort", "id")]
+        if cursor:
+            q.append(("cursor", cursor))
+        req = urllib.request.Request(API + "?" + urllib.parse.urlencode(q), headers={"Authorization": f"Bearer {tok}"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            d = json.load(r); link = r.headers.get("Link", "")
+        out += d["data"]
+        nxt = [p for p in link.split(",") if 'rel="next"' in p and 'results="true"' in p]
+        if not nxt:
+            return out
+        cursor = nxt[0].split('cursor="')[1].split('"')[0]
 
 
 def summarize(scores, line, target):
@@ -55,6 +73,9 @@ def main():
     target = float(a[a.index("--target") + 1]) if "--target" in a else 0.005
     extra = a[a.index("--query") + 1] if "--query" in a else ""
     rows = fetch(env, period, extra)
+    if "--root-query" in a:  # keep reads whose agent run matches (e.g. a known-clean slice), joined by trace id
+        traces = {r["trace"] for r in fetch_roots(env, period, a[a.index("--root-query") + 1])}
+        rows = [r for r in rows if r["trace"] in traces]
     if not rows:
         print("no meter reads found"); return
     sc = [r["tags[hijack.score,number]"] for r in rows]; line = rows[0]["tags[hijack.threshold,number]"]

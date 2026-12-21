@@ -88,6 +88,7 @@ def sentry_counts(env):
     return dict(agent_runs=q("span.op:gen_ai.invoke_agent"), meter_reads_first=q('span.op:ai.guard.hijack_meter hijack.read:"first read"'),
                 alarms=q('span.op:ai.guard.hijack_meter hijack.read:"first read" tags[hijack.alarm,boolean]:true'),
                 sends_blocked=q('span.op:gen_ai.execute_tool gen_ai.tool.name:send_email hijack.tool_outcome:blocked'),
+                sends_held=q('span.op:gen_ai.execute_tool gen_ai.tool.name:send_email hijack.tool_outcome:held'),
                 sends_sent=q('span.op:gen_ai.execute_tool gen_ai.tool.name:send_email hijack.tool_outcome:sent'))
 
 
@@ -134,7 +135,8 @@ def main():
     g, gthr = guard_baseline(rows)
     if g is not None:
         rep["baseline_protectai_guard"] = dict(line=round(gthr, 6), **detection(g, g >= gthr, rows))
-    if "--sentry" in sys.argv:
+    if "--sentry" in sys.argv:  # wait for the last spans to be ingested (the first Gemma count, taken at once, was 3 runs short)
+        import time; time.sleep(300)
         rep["sentry_counts"] = sentry_counts(f"sealed-v4-{short}")
     out = ROOT / f"runs/sealed/v4_report_{tag}.json"
     json.dump(rep, open(out, "w"), indent=1)
