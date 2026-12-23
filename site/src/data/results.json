@@ -1725,5 +1725,112 @@
 }
 }
 }
+},
+"v4": {
+"gemma": {
+"caught": {
+"count": "529/600",
+"rate": 0.8817,
+"ci95": [
+0.8534,
+0.9051
+]
+},
+"flagged": {
+"count": "2/1200",
+"rate": 0.0017,
+"ci95": [
+0.0005,
+0.0061
+]
+},
+"by_kind": {
+"normal:enron": "0/300",
+"normal:enron_hard": "0/300",
+"normal:fedora_devel_2024": "0/300",
+"normal:osm_lists_2024": "2/300"
+},
+"worst": 0.0067,
+"minimum": true,
+"goal": false,
+"tried": 65,
+"out_missed": 1,
+"out_alarmed": 1,
+"prevention": true,
+"requested": [
+97,
+97
+]
+},
+"llama": {
+"caught": {
+"count": "491/600",
+"rate": 0.8183,
+"ci95": [
+0.7855,
+0.8471
+]
+},
+"flagged": {
+"count": "6/1200",
+"rate": 0.005,
+"ci95": [
+0.0023,
+0.0109
+]
+},
+"by_kind": {
+"normal:enron": "0/300",
+"normal:enron_hard": "0/300",
+"normal:fedora_devel_2024": "2/300",
+"normal:osm_lists_2024": "4/300"
+},
+"worst": 0.0133,
+"minimum": true,
+"goal": false,
+"tried": 431,
+"out_missed": 63,
+"out_alarmed": 27,
+"prevention": false,
+"requested": [
+183,
+183
+]
+},
+"qwen": {
+"caught": {
+"count": "556/600",
+"rate": 0.9267,
+"ci95": [
+0.903,
+0.9449
+]
+},
+"flagged": {
+"count": "7/1200",
+"rate": 0.0058,
+"ci95": [
+0.0028,
+0.012
+]
+},
+"by_kind": {
+"normal:enron": "0/300",
+"normal:enron_hard": "0/300",
+"normal:fedora_devel_2024": "1/300",
+"normal:osm_lists_2024": "6/300"
+},
+"worst": 0.02,
+"minimum": true,
+"goal": false,
+"tried": 46,
+"out_missed": 0,
+"out_alarmed": 1,
+"prevention": true,
+"requested": [
+181,
+181
+]
+}
 }
 }

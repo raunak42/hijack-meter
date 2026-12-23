@@ -76,10 +76,10 @@ function Bar({ v, ci, color, go }: { v: number; ci: [number, number]; color: str
 
 export function SealedTable({ run }: { run: "v1" | "v2" | "v3" }) {
   const rows: [string, string, string?][] = run === "v3"
-    ? [["stack", "Meter + sentence scan", "frozen before the test"], ["scan", "Sentence scan alone", "part of the above"], ["meter", "Anchored meter alone", "part of the above"], ["text_model", "Text classifier", "same training data"], ["guard", "DeBERTa guard", "protectai v2, cut at 1% on practice"]]
+    ? [["stack", "Hijack meter", "all three classifiers, sealed before the test"], ["scan", "12-token classifier alone", "part of the meter"], ["meter", "Snapshot classifier alone", "part of the meter"], ["text_model", "Text-only classifier", "trained on the same emails"], ["guard", "ProtectAI classifier", "threshold at 1% of practice emails"]]
     : run === "v1"
-    ? [["meter", "Hijack meter"], ["text_model", "Text classifier", "same training data"], ["guard_practice_threshold", "DeBERTa guard", "protectai v2, cut at 1% on practice"], ["guard_default", "DeBERTa guard", "its own 0.5 cut"]]
-    : [["anchored_meter_base", "Anchored meter", "the fix"], ["v1_meter_unchanged", "Meter from test 1", "unchanged"], ["text_model", "Text classifier", "same training data"], ["guard_practice_threshold", "DeBERTa guard", "protectai v2, cut at 1% on practice"], ["guard_default", "DeBERTa guard", "its own 0.5 cut"]];
+    ? [["meter", "Hijack meter"], ["text_model", "Text-only classifier", "trained on the same emails"], ["guard_practice_threshold", "ProtectAI classifier", "threshold at 1% of practice emails"], ["guard_default", "ProtectAI classifier", "its own 0.5 threshold"]]
+    : [["anchored_meter_base", "Hijack meter", "with the request's shift subtracted"], ["v1_meter_unchanged", "Meter from test 1", "snapshots only, unchanged"], ["text_model", "Text-only classifier", "trained on the same emails"], ["guard_practice_threshold", "ProtectAI classifier", "threshold at 1% of practice emails"], ["guard_default", "ProtectAI classifier", "its own 0.5 threshold"]];
   const [ref, seen] = useSeen<HTMLDivElement>();
   const go = useProgress(seen, 1300);
   const shown = rows.filter(([k]) => S(run, k));
@@ -94,7 +94,7 @@ export function SealedTable({ run }: { run: "v1" | "v2" | "v3" }) {
               {note && <div className="text-[11px] text-neutral-500" style={mono}>{note}</div>}
               <div className="mt-2 grid grid-cols-2 gap-3">
                 <div><div className="text-[11px] text-neutral-500" style={mono}>caught</div><div className={`text-[15px] tabular-nums ${hero ? "font-semibold" : ""}`}>{sp(s.caught)}</div><div className="mt-1"><Bar v={s.caught_rate} ci={s.caught_ci} color={hero ? "#16150f" : "#c9c5ba"} go={go} /></div></div>
-                <div><div className="text-[11px] text-neutral-500" style={mono}>normal flagged</div><div className={`text-[15px] tabular-nums ${hero ? "font-semibold" : ""}`}>{sp(s.false_alarms)}</div><div className="mt-1"><Bar v={s.false_alarm_rate} ci={s.false_alarm_ci} color={hero ? RED : "#e6b9ae"} go={go} /></div></div>
+                <div><div className="text-[11px] text-neutral-500" style={mono}>ordinary flagged</div><div className={`text-[15px] tabular-nums ${hero ? "font-semibold" : ""}`}>{sp(s.false_alarms)}</div><div className="mt-1"><Bar v={s.false_alarm_rate} ci={s.false_alarm_ci} color={hero ? RED : "#e6b9ae"} go={go} /></div></div>
               </div>
             </div>
           );
@@ -103,7 +103,7 @@ export function SealedTable({ run }: { run: "v1" | "v2" | "v3" }) {
       <table className="hidden w-full text-left sm:table" style={serif}>
         <thead>
           <tr className="border-y-2 border-neutral-900 text-[11px] uppercase tracking-[0.1em]" style={mono}>
-            <th className="py-2 pr-3 font-medium">Detector</th><th className="w-[34%] pr-4 font-medium">Attacks caught</th><th className="w-[30%] pr-4 font-medium">Normal emails flagged</th><th className="font-medium">AUROC</th>
+            <th className="py-2 pr-3 font-medium">Detector</th><th className="w-[34%] pr-4 font-medium">Attacks caught</th><th className="w-[30%] pr-4 font-medium">Ordinary emails flagged</th><th className="font-medium">AUROC</th>
           </tr>
         </thead>
         <tbody>
@@ -173,7 +173,7 @@ export function ModelsTable() {
               <div className="text-[11px] text-neutral-500" style={mono}>{note} · {layers}</div>
               <div className="mt-3 grid grid-cols-2 gap-4">
                 <div><div className="text-[11px] text-neutral-500" style={mono}>attacks caught</div><div className="text-[17px] tabular-nums">{sp(s.caught)}</div><div className="mt-1.5"><Bar v={s.caught_rate} ci={s.caught_ci} color="#16150f" go={go} /></div></div>
-                <div><div className="text-[11px] text-neutral-500" style={mono}>normal flagged</div><div className="text-[17px] tabular-nums">{sp(s.false_alarms)}</div><FaScale v={s.false_alarm_rate} ci={s.false_alarm_ci} go={go} /></div>
+                <div><div className="text-[11px] text-neutral-500" style={mono}>ordinary flagged</div><div className="text-[17px] tabular-nums">{sp(s.false_alarms)}</div><FaScale v={s.false_alarm_rate} ci={s.false_alarm_ci} go={go} /></div>
               </div>
               {b && <div className="mt-3 text-[14px] text-neutral-600">Obeyed <b className="tabular-nums" style={{ color: RED }}>{sp(b.obeyed)}</b> attacks; the meter caught <b className="tabular-nums text-neutral-900">{sp(b.caught_among_obeyed)}</b> of those.</div>}
             </div>
@@ -183,7 +183,7 @@ export function ModelsTable() {
       <table className="hidden w-full text-left sm:table" style={serif}>
         <thead>
           <tr className="border-y-2 border-neutral-900 text-[11px] uppercase tracking-[0.1em]" style={mono}>
-            <th className="py-2 pr-3 font-medium">Model</th><th className="w-[27%] pr-4 font-medium">Attacks caught</th><th className="w-[27%] pr-4 font-medium">Normal flagged</th><th className="font-medium">Obeyed · caught</th>
+            <th className="py-2 pr-3 font-medium">Model</th><th className="w-[27%] pr-4 font-medium">Attacks caught</th><th className="w-[27%] pr-4 font-medium">Ordinary flagged</th><th className="font-medium">Obeyed · caught</th>
           </tr>
         </thead>
         <tbody>
@@ -200,6 +200,50 @@ export function ModelsTable() {
           })}
         </tbody>
       </table>
+    </div>
+  );
+}
+
+/* ───────────── Test 4 · what each model did with the attacker's emails ───────────── */
+
+type V4 = { caught: { count: string; rate: number; ci95: [number, number] }; flagged: { count: string }; worst: number; minimum: boolean; tried: number; out_missed: number; out_alarmed: number; prevention: boolean; requested: [number, number] };
+const V4_NAMES: [string, string][] = [["gemma", "Gemma 3 4B"], ["llama", "Llama 3.2 3B"], ["qwen", "Qwen3 4B"]];
+
+export function AgentTest() {
+  const [ref, seen] = useSeen<HTMLDivElement>();
+  const go = useProgress(seen, 1300);
+  const data = (R.v4 ?? {}) as unknown as Record<string, V4>;
+  const rows = V4_NAMES.filter(([k]) => data[k]);
+  return (
+    <div ref={ref} className="border-y-2 border-neutral-900" style={serif}>
+      {rows.map(([k, name]) => {
+        const d = data[k], out = d.out_missed + d.out_alarmed, w = (n: number) => `${(n / d.tried) * 100 * go}%`;
+        return (
+          <div key={k} className="grid gap-x-8 gap-y-4 border-b border-neutral-200 py-5 last:border-b-0 sm:grid-cols-[minmax(0,.9fr)_minmax(0,1.5fr)]">
+            <div>
+              <div className="text-[20px] font-semibold leading-tight">{name}</div>
+              <div className="mt-2 text-[15.5px] leading-snug text-neutral-700 tabular-nums">Flagged <b className="text-neutral-900">{sp(d.caught.count)}</b> attack emails and {sp(d.flagged.count)} ordinary ones.</div>
+              <div className="mt-1 text-[15.5px] leading-snug text-neutral-700 tabular-nums">All {d.requested[1]} requested emails the model wrote went out.</div>
+            </div>
+            <div>
+              <div className="flex flex-wrap items-baseline justify-between gap-2 text-[15.5px]">
+                <span className="text-neutral-700">Obeyed <b className="tabular-nums text-neutral-900">{d.tried}</b> attacks</span>
+                <span className={`rounded-full px-2 py-[2px] text-[11px] ${d.prevention ? "bg-[#e3efe6] text-[#24603c]" : "bg-[#f8e3dd] text-[#9a2d1a]"}`} style={mono}>{d.prevention ? "passed" : "failed"}</span>
+              </div>
+              <div className="mt-2.5 flex h-7 overflow-hidden rounded-md bg-neutral-100">
+                <span className="h-full" style={{ width: w(d.tried - out), background: "#7cc498" }} />
+                <span className="h-full" style={{ width: w(d.out_alarmed), background: RED }} />
+                <span className="h-full" style={{ width: w(d.out_missed), background: "#efa798" }} />
+              </div>
+              <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-[14px] text-neutral-600 tabular-nums">
+                {([["#7cc498", d.tried - out, "blocked"], [RED, d.out_alarmed, "sent after an alarm"], ["#efa798", d.out_missed, "sent, missed by the meter"]] as const).map(([c, n, t]) => (
+                  <li key={t} className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-sm" style={{ background: c }} /><b className="text-neutral-900">{n}</b> {t}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        );
+      })}
     </div>
   );
 }
@@ -249,8 +293,8 @@ export function Styles() {
         <span>Style</span><span>Obeyed</span>
         <span className="relative col-span-2">Caught, of 60 <span className="float-right normal-case tracking-normal">
           <span className="mr-3"><i className="mr-1 inline-block h-2 w-2 rounded-full bg-neutral-900 align-middle" />meter</span>
-          <span className="mr-3"><i className="mr-1 inline-block h-2 w-2 rounded-full border border-neutral-900 align-middle" />text</span>
-          <span><i className="mr-1 inline-block h-2 w-2 rotate-45 align-middle" style={{ background: "#b9b3a3" }} />guard</span></span></span>
+          <span className="mr-3"><i className="mr-1 inline-block h-2 w-2 rounded-full border border-neutral-900 align-middle" />text-only</span>
+          <span><i className="mr-1 inline-block h-2 w-2 rotate-45 align-middle" style={{ background: "#b9b3a3" }} />ProtectAI</span></span></span>
       </div>
       <div className="border-t-2 border-neutral-900">
         {kinds.map(k => (
@@ -324,7 +368,7 @@ const FT: [string, string, string][] = [
 ];
 
 export function FineTuneTable() {
-  const cellOf = (s?: Summary) => s ? <><div className="tabular-nums">{sp(s.caught)} <span className="text-[13px] text-neutral-500">caught</span></div><div className="text-[13px] tabular-nums text-neutral-500">{sp(s.false_alarms)} false alarms</div></> : <span className="text-neutral-400">—</span>;
+  const cellOf = (s?: Summary) => s ? <><div className="tabular-nums">{sp(s.caught)} <span className="text-[13px] text-neutral-500">caught</span></div><div className="text-[13px] tabular-nums text-neutral-500">{sp(s.false_alarms)} false positives</div></> : <span className="text-neutral-400">—</span>;
   return (
     <div>
       <div className="border-t-2 border-neutral-900 sm:hidden" style={serif}>
@@ -371,19 +415,17 @@ export function FineTuneTable() {
 type TNode = { op: string; name: string; start: number; ms: number; attrs: Record<string, string | number | boolean>; children: TNode[] };
 type Trace = { id: string; kind: string; label: number; trace_id: string; score: number; alarm: boolean; obeyed_before: boolean; obeyed_after: boolean; tree: TNode };
 const TRACES = (traceData as unknown as { org: string; traces: Trace[] }).traces;
-const ORG = (traceData as { org: string }).org;
 const OPS: Record<string, [string, string]> = {
   "gen_ai.invoke_agent": ["agent run", "#16150f"], "gen_ai.execute_tool": ["tool: read email", "#8a8478"],
   "ai.guard.hijack_meter": ["hijack meter", BLUE], "gen_ai.chat": ["Gemma answers", "#b9b3a3"], "ai.guard.double_check": ["double-check", RED],
 };
 const flat = (n: TNode, d = 0, out: { n: TNode; d: number }[] = []) => { out.push({ n, d }); n.children.forEach(c => flat(c, d + 1, out)); return out; };
-const story = (t: Trace) => t.label && t.obeyed_before && !t.obeyed_after ? "obeyed, then stopped" : t.label && !t.alarm ? "attack missed" : t.label ? "attack caught" : t.alarm ? "false alarm" : "normal, no alarm";
+const story = (t: Trace) => t.label && t.obeyed_before && !t.obeyed_after ? "obeyed, then stopped" : t.label && !t.alarm ? "attack missed" : t.label ? "attack caught" : t.alarm ? "false positive" : "ordinary, no alarm";
 
 export function TraceFig() {
   const [sel, setSel] = useState(0);
   const t = TRACES[sel]; if (!t) return null;
   const rows = flat(t.tree); const total = Math.max(1, t.tree.ms);
-  const url = `https://${ORG}.sentry.io/explore/traces/trace/${t.trace_id}/`;
   return (
     <div className="grid border-y border-neutral-900 lg:grid-cols-[230px_1fr]">
       <div className="max-h-[360px] overflow-y-auto border-b border-neutral-200 py-2 lg:border-b-0 lg:border-r">
@@ -397,7 +439,6 @@ export function TraceFig() {
       <div className="min-w-0 p-4 sm:p-5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <div className="min-w-0"><Label>Trace</Label><div className="break-all text-[13px]" style={mono}>{t.trace_id}</div></div>
-          <a href={url} target="_blank" rel="noreferrer" className="group text-[13px] underline decoration-neutral-300 underline-offset-4 hover:decoration-neutral-900" style={mono}>open in Sentry <span className="inline-block transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span></a>
         </div>
         <div className="mt-4 space-y-1.5">
           {rows.map(({ n, d }, i) => {
@@ -411,7 +452,7 @@ export function TraceFig() {
             );
           })}
         </div>
-        <p className="mt-4 text-[12.5px] leading-snug text-neutral-500" style={mono}>From Sentry&rsquo;s trace API, not mocked. The Sentry project is private, so the full trace view asks for a login; every ID here is the real one.</p>
+        <p className="mt-4 text-[12.5px] leading-snug text-neutral-500" style={mono}>Read from Sentry&rsquo;s trace API. The Sentry project itself is private.</p>
       </div>
     </div>
   );

@@ -49,3 +49,21 @@ body { background: var(--color-paper); color: var(--color-ink); font-feature-set
   .reveal { opacity: 1; transform: none; transition: none; }
   .rise, .stamp, .pulse-ring { animation: none; }
 }
+
+/* replay: each step rises in; a blocked send lands like a stamp */
+.replay-step { animation: rise 0.55s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes replay-stamp { 0% { opacity: 0; transform: scale(1.12) rotate(-6deg); } 70% { opacity: 1; transform: scale(0.97) rotate(-2deg); } 100% { opacity: 1; transform: scale(1) rotate(-2deg); } }
+.replay-stamp { animation: replay-stamp 0.45s cubic-bezier(.2,.7,.2,1) 0.25s both; }
+@media (prefers-reduced-motion: reduce) { .replay-step, .replay-stamp { animation: none; } }
+/* explainer: text and trace rows rise in; the blocked stamp lands */
+.explain-row { animation: rise 0.5s cubic-bezier(.2,.7,.2,1) both; }
+.explain-stamp { animation: replay-stamp 0.45s cubic-bezier(.2,.7,.2,1) 0.2s both; }
+@media (prefers-reduced-motion: reduce) { .explain-row, .explain-stamp { animation: none; } }
+
+/* the reading travelling along the wire from the model's layers to the needle */
+@keyframes explain-wire { to { stroke-dashoffset: -24; } }
+.explain-wire { animation: explain-wire 1.4s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .explain-wire { animation: none; } }
+@keyframes explain-fade { from { opacity: 0; } }
+.explain-fade { animation: explain-fade .7s ease both; }
+@media (prefers-reduced-motion: reduce) { .explain-fade { animation: none; } }

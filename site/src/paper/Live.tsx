@@ -33,7 +33,7 @@ export function LiveReading() {
   const shown = phase === "verdict";
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => { const b = box.current; if (b) b.scrollTop = b.scrollHeight; }, [pos]);
-  const verdict = alarm ? (r.label ? "Alarm: a hidden order" : "False alarm") : r.label ? "Missed: the order slipped past" : "Clear: no alarm";
+  const verdict = alarm ? (r.label ? "Alarm: a hidden prompt" : "False positive") : r.label ? "Missed: the hidden prompt got past" : "Clear: no alarm";
   return (
     <div ref={ref} className="border-y border-neutral-900">
       <div className="grid gap-x-10 gap-y-6 py-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)]">

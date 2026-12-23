@@ -14,9 +14,9 @@ export const REPO = "https://github.com/raunak42/hijack-meter";
 /** A margin note: in the right margin on wide screens, inline under its paragraph on small ones. */
 export function Note({ n, children }: { n: number; children: React.ReactNode }) {
   return (
-    <aside className="mt-3 border-l border-neutral-300 pl-3 text-[13px] leading-snug text-neutral-500 xl:absolute xl:right-[-18rem] xl:top-1.5 xl:mt-0 xl:w-60 xl:border-0 xl:pl-0" style={mono}>
+    <span role="note" className="mt-3 block border-l border-neutral-300 pl-3 text-[13px] leading-snug text-neutral-500 xl:absolute xl:right-[-18rem] xl:top-1.5 xl:mt-0 xl:w-60 xl:border-0 xl:pl-0" style={mono}>
       <sup className="mr-0.5" style={{ color: RED }}>{n}</sup>{children}
-    </aside>
+    </span>
   );
 }
 
