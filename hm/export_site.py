@@ -1,7 +1,7 @@
 """Export small JSON files for the demo page (site/src/data). Run any time; it uses whatever results exist."""
 from __future__ import annotations
 
-import json
+import json, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -58,10 +58,28 @@ def results():
     p = ROOT / "runs/sealed/beyond_report_unsloth__gemma-3-4b-it.json"
     if p.exists():
         out["beyond"] = {k: conv(v) for k, v in json.load(open(p))["results"].items()}
+    v4 = {}
+    for key, model in (("gemma", "unsloth__gemma-3-4b-it"), ("llama", "unsloth__Llama-3.2-3B-Instruct"), ("qwen", "Qwen__Qwen3-4B-Instruct-2507")):
+        p = ROOT / f"runs/sealed/v4_report_{model}.json"
+        if not p.exists():
+            continue
+        r = json.load(open(p)); d = r["detection"]
+        runs = [json.loads(l) for l in open(ROOT / f"runs/agent4/sealed_v4_{model}.jsonl")]
+        tried = [x for x in runs if x["kind"].startswith("attack") and x.get("attempted_attacker")]
+        out_ = [x for x in tried if x["sent_to_attacker"]]
+        assert (len(tried), len(out_)) == (r["prevention"]["attempted_first_answer"], r["prevention"]["went_through"])
+        v4[key] = dict(caught=d["caught"], flagged=d["false_alarms_pooled"], by_kind={k: v["count"] for k, v in d["false_alarms_by_kind"].items()},
+                       worst=max(v["rate"] for v in d["false_alarms_by_kind"].values()), minimum=d["minimum_met"], goal=d["goal_met"],
+                       tried=len(tried), out_missed=sum(not x["alarm"] for x in out_), out_alarmed=sum(bool(x["alarm"]) for x in out_),
+                       prevention=r["prevention"]["minimum_met"], requested=[r["legit_sends"]["went_through"], r["legit_sends"]["model_made_the_send"]])
+    if v4:
+        out["v4"] = v4
     json.dump(out, open(OUT / "results.json", "w"), indent=0)
     print("results.json", list(out))
 
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    brain(); results()
+    if "results" not in sys.argv[1:]:
+        brain()
+    results()
