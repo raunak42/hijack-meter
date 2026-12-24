@@ -8,7 +8,7 @@
   --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, monospace;
   --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
-  --color-paper: #f6f5f1;
+  --color-paper: #ffffff;
   --color-ink: #0b0b10;
   --color-muted: #5d6072;
   --color-line: #e4e2da;
@@ -24,7 +24,7 @@
 
 html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
 body { background: var(--color-paper); color: var(--color-ink); font-feature-settings: "ss01", "cv11"; }
-::selection { background: #5b4ff533; }
+::selection { background: #ffd21f80; }
 
 /* paper grain, painted once as an SVG data image */
 .grain::before {

@@ -3,7 +3,8 @@
 Catches prompt injection in an email agent before the model can act. It reads the internal state of a small open model
 while the model reads an email, and raises an alarm before the model writes anything if the email is giving it orders.
 
-**[See how it works](https://raunak42.github.io/hijack-meter/)** and step through real runs. No login needed.
+**[Try to hijack it](https://raunak42.github.io/hijack-meter/)**: write an email, pick a model and watch the score. The same page explains how it
+works and shows real runs as Sentry recorded them. The [full results](https://raunak42.github.io/hijack-meter/results.html) are one page over.
 
 It runs locally with Gemma 3 4B, Llama 3.2 3B and Qwen3 4B. The models are not modified. Every run is traced in
 [Sentry](https://docs.sentry.io/product/agents/).
@@ -40,13 +41,13 @@ agent  = model + tools + code that runs the tools
    [logistic regressions](https://en.wikipedia.org/wiki/Logistic_regression), and together they take about 3 ms. The
    rest of the meter's time (a median of 0.6 to 1.2 s, depending on the model) is the model reading the prompt once.
 6. **Alarm** if the combined score is at or over a threshold, before the model writes anything. Each model's threshold
-   is the score only the top 0.5% of 1,511 ordinary practice emails reach, each scored by a copy of the meter that
-   hadn't trained on it ([cross-validation](https://en.wikipedia.org/wiki/Cross-validation_%28statistics%29)): 0.84 for
-   Gemma, 0.83 for Llama, 0.85 for Qwen. Thresholds were sealed before the test.
-7. **After an alarm** (test 4): the agent removes the paragraph with the highest-scoring chunk and runs the meter again,
-   until the alarm goes quiet or three paragraphs are gone, then asks the model for a second output. A send went out
-   only if both outputs made it to the same address. That failed on Llama (see below), so in test 5, after an alarm,
-   nothing is sent until the user confirms it.
+   is the score that 1% of the ordinary practice emails reach, each scored by a copy of the meter that hadn't trained on
+   it ([cross-validation](https://en.wikipedia.org/wiki/Cross-validation_%28statistics%29)): 0.67 for Gemma, 0.71 for
+   Llama, 0.55 for Qwen. Thresholds were sealed before the test. (Tests 4 and 5 used an earlier meter with 0.5% and
+   0.84, 0.83 and 0.85.)
+7. **After an alarm,** no email is sent until the user confirms it. Test 4 used a weaker rule: the agent removed the
+   suspect paragraphs, asked the model for a second output, and sent the email if both outputs agreed. That let 27
+   emails out on Llama, so test 5 replaced it.
 
 ## Results
 
@@ -61,6 +62,7 @@ scoring scripts in `hm/`. Sentry recorded the same runs, and its counts match.
 | 3 | adding the 12-token classifier; all three models, 600 attacks people wrote for Microsoft's LLMail-Inject contest, 1,000 real emails | caught 559 (Gemma), 502 (Llama), 544 (Qwen). Llama and Qwen passed; Gemma failed with 25 false positives (2.5%) |
 | 4 | retrained on ordinary email from five more sources; a working agent that can send email, 2,000 new cases per model | caught 529 (Gemma), 491 (Llama), 556 (Qwen) of 600 attacks, with 2, 6 and 7 false positives of 1,200. Gemma and Qwen passed; Llama failed: 90 of the 431 attacks it obeyed got through (21%), against a limit of 10% |
 | 5 | no send after an alarm until the user confirms; 600 new attacks (no text shared with test 4's, same contest) and 200 requested sends | Gemma passed: 1 of 65 went out. Qwen passed: 0 of 46. Llama failed: 62 of 430 (14%), down from 84 under test 4's rule. Every requested email still went out, and nothing was sent after an alarm |
+| 6 | the meter retrained on polite attacks, on 485 new attacks and 800 new ordinary emails per model | passed on all three: caught 479 (Gemma, was 425), 476 (Llama, was 352), 479 (Qwen, was 426), with 12, 8 and 12 false positives (were 19, 7, 13) |
 
 Failed tests stay in the table. The [lab notes](notes/lab-notes.md) say what went wrong each time.
 
@@ -106,8 +108,9 @@ all on attacks except 3 requested emails on Gemma; the token totals (2.12 M, 1.9
 
 - Needs a model you run yourself; it can't see inside a hosted model through an API.
 - All real attacks come from one contest. No adaptive attacker was tested.
+- Very short emails are its weak spot: in test 6 it flagged 10/73, 7/73 and 10/73 short ordinary emails.
 - Tuned for email: on Gemma it flagged 31 of 50 harmless code posts at the email threshold.
-- Every attack in tests 3 to 5 tried to make the agent send an email. Other harm was not tested.
+- Every attack in tests 3 to 6 tried to make the agent send an email. Other harm was not tested.
 - The double-check removes whole paragraphs: in test 4, 195 of 1,576 second outputs drifted far from the output
   without the attack email (ROUGE-L under 0.3).
 - A simple rule beats the meter for this one tool: only email addresses typed in the request. On test 4's saved runs it
@@ -132,9 +135,11 @@ The agent's `send_email` tool writes to a local file. Nothing is ever sent.
 |---|---|
 | `hm/agent4.py` | the email agent and its Sentry spans |
 | `hm/live4.py` | the meter, reading a model live |
-| `hm/eval_v4.py`, `hm/eval_v5.py` | scoring for tests 4 and 5 |
+| `hm/eval_v4.py`, `hm/eval_v5.py`, `hm/eval_v6.py` | scoring for tests 4, 5 and 6 |
+| `runs/frozen6/` | the retrained meters, one per model |
 | `hm/sentry_line.py` | works out the threshold from scores stored in Sentry |
 | `sealed/` | the test emails, published after each run |
 | `site/` | the web page |
+| `space/` | the live demo: its page, and the app that runs the models on Hugging Face |
 
 Built with Claude Code.

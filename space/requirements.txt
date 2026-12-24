@@ -1,0 +1,6 @@
+torch==2.13.0
+transformers==5.27.1
+accelerate
+scikit-learn==1.10.0
+numpy==2.5.5
+sentry-sdk==3.1.0

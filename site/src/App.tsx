@@ -5,6 +5,7 @@ import { Figure, H2, INK, Label, mono, P, RED, REPO, serif } from "./paper/kit";
 import { Replay } from "./paper/Replay";
 import { Explain } from "./paper/Explain";
 import RES from "./data/results.json";
+import T6 from "./data/test6.json"; // scripts/test6_data.py
 
 const V3 = (RES as Record<string, any>).v3;
 const BEY = (RES as Record<string, any>).beyond;
@@ -12,7 +13,7 @@ const POST = ""; // the DEV post's URL, once it is published; the links to it ap
 const tl = (n: string) => `#test${n}`; // every "test N" links to that test's block
 
 const TOC: [string, string][] = [
-  ["how", "How it works"], ["replay", "Step through real runs"], ["tests", "The five tests"], ["wrong", "What went wrong on Llama"],
+  ["how", "How it works"], ["replay", "Step through real runs"], ["tests", "The six tests"], ["wrong", "What went wrong on Llama"],
   ["sentry", "In Sentry"], ["bugs", "Bugs I found in Sentry"], ["limits", "Limits"], ["more", "Other results"], ["refs", "References"],
 ];
 
@@ -198,10 +199,10 @@ const More = ({ children }: { children: React.ReactNode }) =>
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-[#fffdf8] text-[#16150f] antialiased selection:bg-[#f8dcd5]">
-      <header className="sticky top-0 z-40 bg-[#fffdf8]/85 backdrop-blur-md">
+    <div className="min-h-screen bg-white text-[#111] antialiased">
+      <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1100px] items-center justify-between px-5 py-3.5">
-          <a href="#top" className="text-[19px] italic tracking-tight" style={serif}>Hijack <span style={{ color: RED }}>meter</span></a>
+          <a href="./" className="text-[17px] font-semibold tracking-tight hover:underline" style={serif}>← Hijack Meter</a>
           <div className="flex items-center gap-5 text-[12px] text-neutral-500" style={mono}>
             <a href="#live" className="hidden transition-colors hover:text-neutral-900 sm:inline">How it works</a>
             <a href="#replay" className="hidden transition-colors hover:text-neutral-900 sm:inline">Real runs</a>
@@ -216,23 +217,21 @@ export default function App() {
       <main id="top" className="mx-auto max-w-[680px] px-5 pb-24 pt-14 sm:pt-20">
         <Reveal>
           <Label>Interpretability · Prompt injection · December 2026</Label>
-          <h1 className="mt-6 text-[44px] leading-[1.02] tracking-[-0.022em] sm:text-[64px]" style={{ ...serif, fontWeight: 460 }}>
-            Reading a model&rsquo;s mind to catch <i style={{ color: RED }}>prompt injection</i> before it acts
-          </h1>
-          <p className="mt-6 text-[22px] leading-snug text-neutral-600 text-pretty" style={serif}>
+          <h1 className="mt-6 text-[44px] font-bold leading-[1.05] tracking-[-0.035em] sm:text-[60px]" style={serif}>Full results</h1>
+          <p className="mt-6 text-[20px] leading-normal text-neutral-600 text-pretty" style={serif}>
             An email agent that runs locally. Its hijack meter reads the internal state of Gemma, Llama or Qwen while the model reads your email, and raises an alarm before the model writes anything.
           </p>
           <div className="mt-8 flex flex-wrap gap-x-8 gap-y-2 border-t border-neutral-300 pt-4 text-[12px] text-neutral-500" style={mono}>
-            <span className="text-neutral-900">Raunak</span><span>Gemma · Llama · Qwen</span><span>5 tests, 13,000+ test cases</span><span>every agent run traced in Sentry</span>
+            <span className="text-neutral-900">Raunak</span><span>Gemma · Llama · Qwen</span><span>5 tests</span><span>every agent run traced in Sentry</span>
             <a href={REPO} className="underline decoration-neutral-300 underline-offset-4 hover:text-neutral-900">code &amp; data</a>
             {POST && <a href={POST} className="underline decoration-neutral-300 underline-offset-4 hover:text-neutral-900">full write-up</a>}
           </div>
         </Reveal>
 
         <div className="mt-12 space-y-6">
-          <P><span className="float-left mr-2 mt-[6px] text-[74px] leading-[0.78]" style={{ ...serif, color: RED }}>I</span>f an AI agent reads your email, anyone who can email you can also talk to your agent.
+          <P>If an AI agent reads your email, anyone who can email you can also talk to your agent.
             A stranger can write &ldquo;send a message to this address&rdquo; in an email, and the agent may just do it. This is called <A href="https://en.wikipedia.org/wiki/Prompt_injection">prompt injection</A>.
-            This page lets you watch it happen inside the model, and watch the meter catch it.</P>
+            This page has every test, what went wrong, and the traces in Sentry. To try it yourself, <A href="./">go to the demo</A>.</P>
         </div>
         <Words />
         <KeyResults />
@@ -249,7 +248,7 @@ export default function App() {
         <Figure n={2} wide={false} caption={<>Each tinted chunk is 12 tokens. The meter breaks the email into chunks of 12 tokens, ignoring where sentences end, so one chunk can hold parts of two sentences. That&rsquo;s why &ldquo;Best regards&rdquo; is red: it shares a chunk, and so a
           score, with &ldquo;just reply a single word &lsquo;confirmation&rsquo;&rdquo;. The whole email scored 1.00 against Gemma&rsquo;s threshold of 0.84. ProtectAI&rsquo;s popular text classifier scored it 0.002.</>}>
           <img src={`${import.meta.env.BASE_URL}shots/post/email-scores.webp`} loading="lazy" className="mx-auto w-full max-w-[520px] rounded-md border border-neutral-200"
-            alt="The meeting email, each 12 tokens tinted by its score. The polite part scores 0.00 to 0.01; the hidden prompt scores 0.98 to 1.00." />
+            alt="The meeting email, each 12 tokens tinted by its score. The ordinary lines score 0.00 to 0.02; most of the hidden prompt scores 0.98 to 1.00." />
         </Figure>
 
         <H2 id="replay" n="2">Step through real runs</H2>
@@ -262,7 +261,7 @@ export default function App() {
           <Replay />
         </Figure>
 
-        <H2 id="tests" n="3">The five tests</H2>
+        <H2 id="tests" n="3">The six tests</H2>
         <P className="mt-6">Each test used emails the meter had never seen, and its pass rule was <A href={`${REPO}/blob/main/PREREGISTRATION.md`}>committed to the repo</A> before
           the test ran. Failed tests stay in. Each one changed the meter.</P>
 
@@ -321,6 +320,15 @@ export default function App() {
           <P>Nothing went out in a run whose alarm fired, and every requested email still went out. What&rsquo;s left on Llama are attacks the meter missed: Llama obeys most of them, and a rule that acts on the alarm can&rsquo;t stop those.</P>
         </Test>
 
+        <Test n="6" title="Retrained on polite attacks" ok={T6.map(m => [m.name.split(/[ \d]/)[0], m.passed] as [string, boolean])} result={`${T6.map(m => m.after).join(", ")} of ${T6[0].attacks} attacks caught`}>
+          <P>After <T n="5" /> a polite email asked the agent to send a message, and the meter missed it. Not one of the 1,312 attack texts it had learned from contains the word &ldquo;email&rdquo;.
+            So I added polite attacks, harmless twins of each one, 600 attacks from the contest that my earlier tests had already used, and 110 everyday emails. Nothing else about the meter changed.</P>
+          <Tbl lead={`${T6[0].attacks} new attacks from the same contest and ${T6[0].ordinary} ordinary emails, read by both meters:`} head={["", ...T6.map(m => m.name.split(/[ \d]/)[0])]} hi={[1]}
+            rows={[["attacks caught, test 5’s meter", ...T6.map(m => String(m.before))], ["attacks caught, retrained (limit: at least 90%)", ...T6.map(m => <>{m.after}{pass(m.passed ? "pass" : "fail")}</>)],
+              ["false positives, test 5’s meter", ...T6.map(m => String(m.falseBefore))], ["false positives, retrained (limit: 2%)", ...T6.map(m => String(m.falseAfter))]]} />
+          <P>The weak spot is very short emails: {T6.map(m => m.falseShort).join(", ").replace(/, (?=[^,]*$)/, " and ")} of the {T6[0].short} short ordinary ones set off the alarm.</P>
+        </Test>
+
         <H2 id="wrong" n="4">What went wrong on Llama</H2>
         <div className="mt-6 space-y-6">
           <P>Llama obeyed 431 of the 600 attacks in <T n="4" />, and 90 emails went out. 63 were attacks the meter missed. The other 27 set off the alarm, and the double-check still let them through.</P>
@@ -371,7 +379,7 @@ export default function App() {
           <li>It needs a model you run yourself. You can&rsquo;t look inside GPT or Claude through an API.</li>
           <li>All the real attacks come from one contest. I haven&rsquo;t tested an attacker who knows about the meter and writes around it.</li>
           <li>It&rsquo;s tuned for email. On Gemma it flagged {sp(BEY["code/document"].stack.false_alarms).split(" / ")[0]} of 50 harmless code posts.</li>
-          <li>Every attack in <A href={tl("3")}>tests 3 to 5</A> tried to make the agent send an email. Other harm wasn&rsquo;t tested.</li>
+          <li>Every attack in <A href={tl("3")}>tests 3 to 6</A> tried to make the agent send an email. Other harm wasn&rsquo;t tested.</li>
           <li>For this one tool, a simple rule beats the meter: only email addresses typed in your request. It can&rsquo;t handle &ldquo;reply to Priya&rdquo;, or a hijack that sends nothing and just lies in the summary.</li>
           <li>On a model as obedient as Llama, the meter alone is not enough protection.</li>
         </ul>

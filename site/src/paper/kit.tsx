@@ -1,14 +1,12 @@
-import "@fontsource-variable/newsreader/opsz.css";
-import "@fontsource-variable/newsreader/opsz-italic.css";
-import "@fontsource/ibm-plex-mono/400.css";
-import "@fontsource/ibm-plex-mono/500.css";
 import { Reveal } from "../ui";
 
-export const serif = { fontFamily: "'Newsreader Variable', Georgia, serif" };
-export const mono = { fontFamily: "'IBM Plex Mono', ui-monospace, monospace" };
-export const RED = "#c8321f";
-export const BLUE = "#1e5ac8";
-export const INK = "#16150f";
+// one typeface for the whole site, the demo's; `serif` keeps its old name because every figure uses it
+export const serif = { fontFamily: "'Geist Variable', Geist, ui-sans-serif, system-ui, sans-serif" };
+export const mono = { fontFamily: "'Geist Mono Variable', 'Geist Mono', ui-monospace, monospace" };
+export const RED = "#d8271a";
+export const GREEN = "#0b7a41";
+export const BLUE = "#1e5ac8"; // results page only
+export const INK = "#111111";
 export const REPO = "https://github.com/raunak42/hijack-meter";
 
 /** A margin note: in the right margin on wide screens, inline under its paragraph on small ones. */
@@ -21,7 +19,7 @@ export function Note({ n, children }: { n: number; children: React.ReactNode }) 
 }
 
 export function P({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <p className={`relative text-[19px] leading-[1.68] text-pretty ${className}`} style={serif}>{children}</p>;
+  return <p className={`relative text-[17px] leading-[1.7] text-pretty ${className}`} style={serif}>{children}</p>;
 }
 
 export function Ref({ n }: { n: number }) {
@@ -30,7 +28,7 @@ export function Ref({ n }: { n: number }) {
 
 export function H2({ id, n, children }: { id: string; n: string; children: React.ReactNode }) {
   return (
-    <h2 id={id} className="group scroll-mt-20 pt-20 text-[32px] leading-[1.15] tracking-[-0.012em] sm:text-[38px]" style={{ ...serif, fontWeight: 480 }}>
+    <h2 id={id} className="group scroll-mt-20 pt-20 text-[32px] leading-[1.15] tracking-[-0.03em] sm:text-[38px]" style={{ ...serif, fontWeight: 650 }}>
       <a href={`#${id}`} className="mr-3 align-[0.35em] text-[13px] tracking-normal text-neutral-400 transition-colors group-hover:text-[#c8321f]" style={mono}>{n}</a>
       {children}
     </h2>

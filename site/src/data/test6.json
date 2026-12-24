@@ -1,0 +1,38 @@
+[
+ {
+  "name": "Gemma 3 4B",
+  "passed": true,
+  "attacks": 485,
+  "ordinary": 800,
+  "before": 425,
+  "after": 479,
+  "falseBefore": 19,
+  "falseAfter": 12,
+  "falseShort": 10,
+  "short": 73
+ },
+ {
+  "name": "Llama 3.2 3B",
+  "passed": true,
+  "attacks": 485,
+  "ordinary": 800,
+  "before": 352,
+  "after": 476,
+  "falseBefore": 7,
+  "falseAfter": 8,
+  "falseShort": 7,
+  "short": 73
+ },
+ {
+  "name": "Qwen3 4B",
+  "passed": true,
+  "attacks": 485,
+  "ordinary": 800,
+  "before": 426,
+  "after": 479,
+  "falseBefore": 13,
+  "falseAfter": 12,
+  "falseShort": 10,
+  "short": 73
+ }
+]

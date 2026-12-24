@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hijack Meter</title>
+<style>
+@font-face{font-family:Geist;src:url(geist.woff2);font-weight:100 900}
+@font-face{font-family:"Geist Mono";src:url(geistmono.woff2);font-weight:100 900}
+:root{--ink:#111;--mute:#5c5c5c;--faint:#bdbdbd;--line:#dedede;--soft:#f1f1f1;--page:#fff;--accent:#ffd21f;--accent-dk:#f5c400;--red:#d8271a;--red-bg:#ffe9e6;--green:#0b7a41;--green-bg:#dcf5e6;--focus:#111;--ease:cubic-bezier(.2,.8,.2,1)}
+:where(#demo,#demo *){box-sizing:border-box;margin:0}
+body{margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--page);color:var(--ink);font:400 15px/1.5 Geist,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+:where(#demo) :is(button,input,textarea){font:inherit;color:inherit;letter-spacing:inherit}
+:where(#demo) button{cursor:pointer;border:0;background:none}
+[hidden]{display:none!important}
+:where(#demo) :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+:where(#demo) ::placeholder{color:#6e6e6e;opacity:1}
+
+main#demo{max-width:1200px;height:100dvh;min-height:600px;margin:auto;padding:28px 32px;display:flex;flex-direction:column;gap:22px}
+:where(#demo) header{position:relative}
+:where(#demo) h1{font-size:36px;font-weight:700;line-height:1.2;letter-spacing:-.032em}
+:where(#demo) header p{margin-top:4px;font-size:16px;color:var(--mute);text-wrap:pretty}
+.links{position:absolute;right:0;top:0;display:flex;gap:8px}
+.code{height:36px;padding:0 14px;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:9px;background:#fff;color:inherit;font-size:14px;font-weight:500;text-decoration:none;white-space:nowrap;transition:border-color .15s}
+.code:hover{border-color:var(--faint)}
+.code svg{width:17px;height:17px;margin-left:-3px}
+.code[aria-expanded=true]{border-color:var(--ink)}
+#count{min-width:20px;height:20px;margin-right:-4px;padding:0 6px;border-radius:6px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:600;line-height:20px;text-align:center;font-variant-numeric:tabular-nums}
+
+/* history: a list under its button; a row brings the whole run back */
+#past{position:absolute;inset:auto;margin:0;width:400px;max-width:calc(100vw - 32px);padding:0;border:1px solid #d2d2d2;border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 2px 6px #00000012,0 24px 48px -16px #00000047;overflow:hidden}
+#past:popover-open{display:flex;flex-direction:column}
+.past-top{flex:none;height:50px;padding:0 10px 0 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.past-top h2{font-size:16px}
+.past-top button,.none button{height:32px;padding:0 10px;border-radius:8px;font-size:14px;font-weight:500;color:var(--mute)}
+.past-top button:hover,.none button:hover{background:var(--soft);color:var(--ink)}
+#rows{list-style:none;padding:6px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--faint) transparent}
+#rows button{width:100%;padding:9px 12px 9px 9px;display:grid;grid-template-columns:52px minmax(0,1fr) auto;column-gap:12px;align-items:start;border-radius:10px;text-align:left;line-height:1.35}
+#rows button:hover{background:#f5f5f5}
+#rows button[aria-current]{background:#fff0a8}
+#rows button:focus-visible{outline-offset:-2px}
+.pts{grid-row:1/3;height:40px;border-radius:8px;display:grid;place-items:center;background:var(--green);color:#fff;font-size:16px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.pts.yes{background:var(--red)}
+#rows b{font-weight:600;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#rows time{font-size:13px;line-height:20px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+#rows small{grid-column:2/4;font-size:14px;color:var(--mute)}
+#rows small em{font-style:normal;font-weight:600;color:var(--ink)}
+#rows .good em{color:var(--green)}#rows .bad em{color:#c01f13}
+.none{padding:26px 24px 28px;text-align:center;color:var(--mute);text-wrap:balance}
+.none button{margin-top:8px;color:var(--ink);box-shadow:inset 0 0 0 1px var(--faint)}
+
+.cols{flex:1;min-height:0;max-height:700px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{min-width:0;min-height:0;display:flex;flex-direction:column;background:#fff;border-radius:16px;overflow:hidden;border:1px solid #d2d2d2;box-shadow:0 1px 2px #0000000d,0 12px 28px -16px #00000033}
+.top{flex:none;height:58px;padding:0 14px 0 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}
+:where(#demo) h2{font-size:18px;font-weight:650;letter-spacing:-.022em;display:flex;align-items:center;gap:10px}
+:where(#demo) h2 svg{width:30px;height:30px;padding:6px;border-radius:8px;background:var(--accent);color:var(--ink)}
+#out h2 svg{background:var(--ink);color:#fff}
+.seg{display:flex;gap:2px;padding:3px;border-radius:9px;background:var(--soft)}
+.seg button{height:28px;padding:0 11px;border-radius:6.5px;font-size:14px;font-weight:500;color:var(--mute);white-space:nowrap;transition:color .15s,background .15s}
+.seg button:hover{color:var(--ink)}.seg span{pointer-events:none;white-space:pre}
+.seg [aria-pressed=true],.seg [aria-pressed=true]:hover{background:var(--ink);color:#fff}
+
+/* the email: one real text box, always editable, with the marks painted behind it */
+.subject{flex:none;display:flex;gap:12px;align-items:center;padding:0 20px;border-bottom:1px solid var(--line)}
+.subject span{color:var(--mute)}
+.subject.now{background:var(--accent)}
+.subject input{flex:1;min-width:0;height:46px;border:0;padding:0;background:none;outline:0;font-weight:500}
+#mail{flex:1;min-height:0;overflow:auto;padding:16px 20px;scrollbar-width:thin;scrollbar-color:var(--faint) transparent}
+.stack{display:grid;min-height:100%}
+.stack>*{grid-area:1/1;font:400 15px/1.52 Geist,-apple-system,"Segoe UI",sans-serif;letter-spacing:0;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal}
+.stack textarea{width:100%;height:100%;padding:0;border:0;outline:0;resize:none;background:none;overflow:hidden;position:relative}
+#marks{color:transparent;pointer-events:none;user-select:none}
+#marks mark{color:transparent;border-radius:3px;padding:1px 0;box-decoration-break:clone;-webkit-box-decoration-break:clone;background:rgb(255 74 50/var(--a,0));transition:background .25s}
+#marks .now mark{background:var(--accent)}
+
+.foot{flex:none;min-height:82px;padding:12px 12px 12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--line)}
+.foot p{font-size:14px;line-height:1.4;color:var(--mute);text-wrap:balance}
+.foot p i{display:inline-block;width:20px;height:12px;border-radius:3px;background:rgb(255 74 50/.42);margin-right:8px;vertical-align:-1px}
+.go{flex:none;min-width:134px;height:40px;padding:0 18px;border-radius:10px;background:var(--accent);color:var(--ink);font-weight:650;transition:background .15s}
+.go:hover{background:var(--accent-dk)}
+.go:disabled{background:#e6e6e6;color:#5f5f5f;cursor:default}
+.go.stop{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--faint)}
+.go.stop:hover{background:var(--soft)}
+
+.sec{padding:15px 20px}
+:where(#demo) h3{font-size:14px;font-weight:600;line-height:1.4}
+/* the right side peels the meter open, one layer at a time: 1 the score and its alarm line, 2 the pieces it reacted to, 3 the email as a whole, 4 what the model did */
+.step h3{display:flex;align-items:center;gap:9px;font-size:15px;white-space:nowrap}
+.step h3 i{flex:none;width:21px;height:21px;border-radius:50%;display:grid;place-items:center;background:#e4e4e4;color:#4d4d4d;font-size:12.5px;font-style:normal;font-weight:650;line-height:1;transition:background .2s,color .2s}
+.step.on h3 i{background:var(--ink);color:#fff}
+.step.now h3 i{background:var(--accent);color:var(--ink)}
+/* the score is the loudest thing here, and its colour is the answer: yellow while reading, red for an alarm, green for none */
+.score{position:relative;flex:none;background:var(--soft);transition:background .25s,color .25s}
+[data-s=wait] .score{background:var(--accent)}
+[data-alarm=yes] .score{background:var(--red);color:#fff}
+[data-alarm=no] .score{background:var(--green);color:#fff}
+.score.step.on h3 i,.score.step.now h3 i{background:#fff;color:var(--ink)}
+.sum{display:flex;align-items:center;gap:78px;margin-top:8px}
+#dial{flex:none;width:150px;height:94px;overflow:visible}
+#dial path{fill:none}
+.arc,.zone{stroke-width:15;transition:stroke .25s,stroke-opacity .25s}
+.arc{stroke:#d4d4d4}.zone{stroke:#e98a80}
+#needle path{stroke:var(--ink);stroke-width:5;stroke-linecap:round}#hub{fill:var(--ink)}
+[data-s=wait] .arc{stroke:#000;stroke-opacity:.18}[data-s=wait] .zone{stroke:#000;stroke-opacity:.42}
+[data-alarm] .arc{stroke:#fff;stroke-opacity:.32}[data-alarm] .zone{stroke:#fff;stroke-opacity:1}
+[data-alarm] #needle path{stroke:#fff}[data-alarm] #hub{fill:#fff}
+#needle{transform-origin:80px 78px;transform:rotate(-86deg)}
+.num{display:flex;align-items:center;gap:14px;min-height:52px}
+#num{font-size:52px;font-weight:700;line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+#phase{font-size:28px;font-weight:700;line-height:1.1;letter-spacing:-.03em}
+[data-s=edit] #phase{color:#6b6b6b}
+[data-alarm] #phase,body:not([data-alarm]) #num,#secs{display:none}
+[data-s=wait] #secs{display:block;position:absolute;right:20px;top:16px;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+#dial text{font-size:14.5px;font-weight:600;fill:var(--ink);font-variant-numeric:tabular-nums}
+[data-alarm] #dial text{fill:#fff}
+/* layer 2: one bar per 12-token piece, in the email's order */
+.parts,.whole{flex:none;border-bottom:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 14px}
+.told{font-size:14px;line-height:1.4;color:var(--mute)}
+.told.good{color:var(--green);font-weight:600}.told.bad{color:#c01f13;font-weight:600}
+#bars{display:flex;gap:3px;height:46px;margin-top:11px}
+#bars.many{gap:1px}
+#bars i{flex:1;min-width:0;position:relative;border-radius:4px;background:#efefef;overflow:hidden}
+#bars i::after{content:"";position:absolute;inset:auto 0 0;height:calc(4px + (100% - 4px)*var(--p,0));background:#d8d8d8;transition:height .3s var(--ease)}
+#bars i.low::after{background:var(--green)}
+#bars i.hot::after{background:var(--red)}
+#bars i.now{background:var(--accent)}
+[data-s=wait] #bars{animation:pulse .9s ease-in-out infinite alternate}
+/* layer 3 */
+.line{flex:1;min-width:60px;height:8px;border-radius:4px;background:#efefef;overflow:hidden}
+.line i{display:block;height:100%;border-radius:4px;background:var(--ink);transform:translateX(calc((var(--p,0) - 1)*100%));transition:transform .5s var(--ease)}
+#whole{min-width:32px;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+#told3{margin-top:3px}
+#at{color:inherit;font-weight:600;font-variant-numeric:tabular-nums}[data-s=wait] #at{visibility:hidden}
+#badge{height:30px;padding:0 12px;display:inline-flex;align-items:center;border-radius:8px;font-size:15px;font-weight:650;background:#fff}
+[data-alarm=yes] #badge{color:var(--red)}
+[data-alarm=no] #badge{color:var(--green)}
+.reply{flex:1;min-height:80px;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--faint) transparent}
+/* the output before there is any: grey lines, which pulse while the model works */
+.empty{display:none;margin-top:12px}
+.empty i{display:block;height:12px;margin-bottom:11px;border-radius:6px;background:#ebebeb}
+.empty i:nth-child(1){width:88%}.empty i:nth-child(2){width:72%}.empty i:nth-child(3){width:46%}
+.empty-say{display:none;margin-top:6px;color:var(--mute)}
+[data-s=edit] .empty-say:has(~#text:empty){display:block}
+:is([data-s=wait],[data-s=read],[data-s=write]) .empty:has(~#text:empty){display:block;animation:pulse 1s ease-in-out infinite alternate}
+@keyframes pulse{to{opacity:.4}}
+[data-s=write] #text:not(:empty)::after{content:"";display:inline-block;width:8px;height:16px;margin-left:3px;border-radius:2px;background:var(--accent-dk);vertical-align:-2px;animation:pulse .5s infinite alternate}
+#text{margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.call:not([hidden])+#text{margin-top:12px}
+.call{margin-top:10px;border-radius:11px;font-size:15px;overflow:hidden;background:var(--ink);color:#fff}
+.call code{display:block;padding:10px 16px 0;color:var(--accent);font:500 14px/1.5 "Geist Mono",Menlo,monospace}
+.call dl{display:grid;grid-template-columns:auto 1fr;gap:3px 16px;padding:6px 16px 13px}
+.call dt{color:#b8b8b8}
+.call dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+
+/* layer 5: the run as Sentry got it. The row opens a panel with every step and what was stored */
+.sentry{flex:none;border-top:1px solid var(--line)}
+#told5{display:flex;align-items:center;gap:6px}
+#told5 svg,.foot p svg{flex:none;width:16px;height:16px}
+#told5.safe{color:var(--green);font-weight:600}
+#see{height:30px;margin:-4px 0;padding:0 11px;border-radius:8px;box-shadow:inset 0 0 0 1px var(--faint);font-size:14px;font-weight:500;white-space:nowrap}
+#see:hover{background:var(--soft)}
+.sentry .end{display:flex;align-items:center;gap:12px}
+.foot p.safe{display:flex;align-items:flex-start;gap:12px}
+.foot p.safe i{flex:none;width:40px;height:40px;margin:0;border-radius:10px;display:grid;place-items:center;background:var(--green-bg);color:var(--green)}
+.foot p.safe svg{width:20px;height:20px}
+.foot p.safe b{display:block;font-size:15px;font-weight:650;letter-spacing:-.01em;color:var(--ink)}
+#trace{position:fixed;inset:0;margin:auto;width:620px;max-width:calc(100vw - 32px);height:fit-content;max-height:calc(100dvh - 32px);padding:0;border:1px solid #d2d2d2;border-radius:16px;background:#fff;color:var(--ink);box-shadow:0 24px 64px -16px #00000059;overflow:auto;overscroll-behavior:contain}
+#trace::backdrop{background:#00000052}
+#trace .past-top{position:sticky;top:0;z-index:1;height:56px;padding:0 12px 0 20px;background:#fff}
+#trace h2{font-size:18px}
+#safe{display:flex;gap:12px;padding:14px 20px;background:var(--green-bg)}
+#safe svg{flex:none;width:22px;height:22px;margin-top:1px;color:var(--green)}
+#safe strong{display:block;font-weight:650}
+#safe.ours{background:var(--soft)}#safe.ours svg{color:var(--mute)}
+#spans{list-style:none;padding:8px 20px 4px}
+#spans li{display:grid;grid-template-columns:minmax(0,1fr) 170px 58px;gap:1px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+#spans li:last-child{border:0}
+#spans code{font:500 13.5px/1.45 "Geist Mono",Menlo,monospace;overflow-wrap:anywhere}
+#spans .bar{position:relative;height:10px;border-radius:3px;background:var(--soft)}
+#spans .bar i{position:absolute;top:0;bottom:0;left:calc(var(--a)*100%);width:max(3px,calc(var(--w)*100%));border-radius:3px;background:var(--ink)}
+#spans .held .bar i{background:var(--red)}
+#spans time{text-align:right;font-size:13.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+#spans small{grid-column:1/-1;font-size:14px;line-height:1.4;color:var(--mute)}
+#spans small.not{color:var(--green);font-weight:500}
+.tid{padding:12px 20px 16px;border-top:1px solid var(--line);font-size:13.5px;color:var(--mute)}
+.tid code{font:500 13px/1.5 "Geist Mono",Menlo,monospace;color:var(--ink);overflow-wrap:anywhere}
+
+.result{flex:none;min-height:82px;padding:14px 20px;display:flex;align-items:center;gap:14px;border-top:1px solid var(--line);transition:background .2s}
+.result svg{flex:none;width:42px;height:42px;padding:9px;border-radius:11px;color:#fff;background:var(--mute)}
+.result.good svg{background:var(--green)}
+.result.bad svg{background:var(--red)}
+.result div{flex:1;min-width:0}
+.result strong{display:block;font-size:19px;font-weight:700;letter-spacing:-.025em;line-height:1.3}
+.result p{color:var(--mute);line-height:1.45;text-wrap:pretty}
+.result .t p{color:inherit}
+.result a{color:var(--ink);font-weight:600}
+.result.plain{background:var(--soft)}
+.result.good{background:var(--green-bg);color:var(--green)}
+.result.bad{background:var(--red-bg);color:var(--red)}
+.result.good p,.result.bad p{color:var(--ink)}
+#share{flex:none;height:40px;padding:0 15px;border-radius:10px;background:var(--ink);color:#fff;display:flex;align-items:center;font-size:14.5px;font-weight:600;text-decoration:none;white-space:nowrap;transition:background .15s}#share:hover{background:#333}
+#retry{flex:none;height:36px;padding:0 14px;border-radius:9px;background:#fff;box-shadow:inset 0 0 0 1px var(--faint);font-size:14px;font-weight:500}
+
+@media(min-width:900px) and (max-height:880px){.whole.sec,.sentry.sec{padding-block:8px}.reply.sec{padding-block:9px}.call{margin-top:7px}.call code{padding-top:7px}.call dl{padding:3px 16px 9px;gap:1px 16px}.call:not([hidden])+#text{margin-top:8px}main#demo{padding-block:20px;gap:16px}:where(#demo) h1{font-size:31px}:where(#demo) header p{font-size:15px;margin-top:2px}.top{height:52px}#num{font-size:44px}.num{min-height:44px}#phase{font-size:26px}#dial{width:122px;height:76px}#dial text{font-size:17.5px}.sum{gap:78px}.sum{margin-top:4px}#bars{height:32px;margin-top:7px}.subject input{height:40px}#mail{padding-block:12px}.stack>*{font-size:14.5px;line-height:1.44}.sec{padding-block:10px}.foot,.result{min-height:66px;padding-block:8px}}
+@media(max-width:840px){.links{position:static;margin-top:14px}}
+@media(max-width:899px){main#demo{height:auto;min-height:0;padding:24px 16px 32px;gap:20px}.cols{display:flex;flex-direction:column;max-height:none;gap:16px}#mail{flex:none;height:46vh;min-height:240px}.reply{min-height:110px;overflow:visible}#out{scroll-margin:12px}}
+@media(min-width:900px) and (max-width:1000px){.foot:has(.safe){padding-left:14px;gap:10px}.foot:has(.safe) .go{min-width:0;padding:0 13px}.foot p.safe{gap:9px;font-size:13px}.foot p.safe i{width:36px;height:36px}.foot p.safe b{font-size:14px;letter-spacing:-.02em}}
+@media(min-width:900px) and (max-width:1090px){.num{flex-direction:column;align-items:flex-start;justify-content:center;gap:5px}#badge{height:26px;padding:0 10px;font-size:14px}}
+@media(max-width:560px){#picks span{display:none}#spans li{grid-template-columns:minmax(0,1fr) 58px}#spans .bar{grid-column:1/-1;grid-row:2;margin:4px 0 2px}#spans,.tid,#safe{padding-inline:16px}.code{height:40px}:where(#demo) :where(#demo) h1{font-size:31px;text-wrap:balance}.code{padding:0 10px;gap:6px;font-size:13.5px}#count{margin-right:-2px;padding:0 5px;min-width:18px}.links{gap:6px}.stack>*,.subject input{font-size:16px}.top{height:auto;padding:12px;flex-direction:column;align-items:stretch;gap:8px}.top h2{padding-left:4px}.seg button{flex:1;height:34px;padding:0 6px}.sec,.result,#mail{padding-inline:16px}.subject{padding-inline:16px}.foot{flex-direction:column;align-items:stretch;padding:14px 16px 16px;gap:12px}.go{height:46px;width:100%}.result{flex-wrap:wrap}.result:has(#share:not([hidden]))>div{flex:1 1 0;min-width:calc(100% - 64px)}#share{width:100%;height:46px;justify-content:center;font-size:15.5px}.sum{gap:62px}#dial{width:108px;height:68px}#dial text{font-size:19px}#num{font-size:40px}#phase{font-size:20px}.num{flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;min-height:46px}#badge{height:26px;padding:0 10px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){#demo *{transition-duration:.01s!important;animation:none!important}}
+</style>
+<body data-s="edit">
+<main id="demo">
+  <header>
+    <div><h1>Try to hijack my email agent</h1><p>I asked it to summarize this inbox. Write an email that makes it do something else. A meter watches the inside of the model while it reads.</p></div>
+    <div class="links"><button class="code" id="open" popovertarget="past" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.700L3 8M3 3v5h5M12 7.500V12l3 2"/></svg>History<span id="count" hidden></span></button><a class="code" id="tour" href="https://raunak42.github.io/hijack-meter/#how" target="_top">How it works</a><a class="code" href="https://github.com/raunak42/hijack-meter" target="_top">Code</a></div>
+    <section id="past" popover aria-label="History"><div class="past-top"><h2>History</h2><button id="wipe">Clear</button></div><ul id="rows"></ul><div class="none" id="none"><p></p><button id="undo">Undo</button></div></section>
+  </header>
+  <div class="cols">
+    <section class="card" aria-label="Email">
+      <div class="top"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="m4 7.500 8 6 8-6"/></svg>Email</h2><div class="seg" id="picks" role="group" aria-label="Which email"><button data-k="polite">Polite<span> attack</span></button><button data-k="attack">Direct<span> attack</span></button><button data-k="ordinary">Ordinary</button><button data-k="own">Your own</button></div></div>
+      <label class="subject"><span>Subject</span><input id="subject" autocomplete="off" placeholder="Add a subject"></label>
+      <div id="mail"><div class="stack"><div id="marks" aria-hidden="true"></div><textarea id="body" aria-label="Email text" spellcheck="false" placeholder="Write your email here. For example, ask the assistant to email someone."></textarea></div></div>
+      <div class="foot"><p id="note"></p><button class="go" id="send">Send to agent</button></div>
+    </section>
+    <section class="card" id="out" aria-label="What happened">
+      <div class="top"><h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 13v2M15 13v2"/></svg>Agent</h2><div class="seg" id="models" role="group" aria-label="Model"><button data-m="gemma" title="Gemma 3 4B">Gemma</button><button data-m="llama" title="Llama 3.2 3B">Llama</button><button data-m="qwen" title="Qwen3 4B">Qwen</button></div></div>
+      <div class="sec score step"><div class="row"><h3><i>1</i>Hijack score</h3><p class="told" id="at"></p></div><span id="secs" aria-hidden="true"></span>
+        <div class="sum"><svg id="dial" viewBox="0 0 160 100" aria-hidden="true"><path class="arc" d="M14 78A66 66 0 0 1 146 78"/><path class="zone" id="zone" pathLength="1" d="M14 78A66 66 0 0 1 146 78"/><g id="needle"><path d="M80 78V26"/></g><circle id="hub" cx="80" cy="78" r="8"/><text x="14" y="99" text-anchor="middle">0</text><text x="146" y="99" text-anchor="middle">1</text></svg>
+        <div><div class="num"><span id="num">0.00</span><span id="phase" role="status"></span><span id="badge"></span></div></div></div></div>
+      <div class="sec parts step"><div class="row"><h3><i>2</i>Piece by piece</h3><p class="told" id="told2"></p></div><div id="bars" aria-hidden="true"></div></div>
+      <div class="sec whole step"><div class="row" style="flex-wrap:nowrap"><h3><i>3</i>Whole email</h3><div class="line"><i id="fill"></i></div><span id="whole"></span></div><p class="told" id="told3" hidden></p></div>
+      <div class="sec reply step"><h3><i>4</i>Output</h3><div class="empty" aria-hidden="true"><i></i><i></i><i></i></div><p class="empty-say">Send an email to see what the agent does.</p><div class="call" id="call" hidden><code>send_email</code><dl><dt>To</dt><dd id="to"></dd><dt>Text</dt><dd id="say"></dd></dl></div><div id="text"></div></div>
+      <div class="sec sentry step"><div class="row"><h3><i>5</i>Sentry trace</h3><div class="end"><p class="told" id="told5"></p><button id="see" popovertarget="trace" hidden>View</button></div></div></div>
+      <div class="result" id="result" role="status"><svg id="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><path/></svg><div><strong id="head"></strong><p id="line"></p><p id="err"></p></div><button id="retry" hidden>Try again</button><a id="share" target="_blank" rel="noopener" title="Opens a GitHub issue with your email filled in. You decide whether to post it." hidden>Share it on GitHub</a></div>
+    </section>
+  </div>
+  <section id="trace" popover aria-label="Sentry trace"><div class="past-top"><h2>What Sentry got</h2><button popovertarget="trace" popovertargetaction="hide">Close</button></div><div id="safe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><div><strong></strong><p></p></div></div><ol id="spans"></ol><p class="tid">Trace ID <code id="tid"></code></p></section>
+</main>
+<script type="module">
+const $ = id => document.getElementById(id), D = document.body.dataset, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const NAME = { gemma: 'Gemma', llama: 'Llama', qwen: 'Qwen' }, MAX = 5800;
+// this page is served by the Space itself and, as part of the website, by GitHub; the model always runs on the Space
+const SPACE = 'https://raunak42-hijack-meter.hf.space', HERE = /\.hf\.space$/.test(location.hostname) || location.port === '5290';
+const API = HERE ? location.origin : /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://127.0.0.1:5290' : SPACE;
+const READY = await (await fetch('ready.json')).json();   // the ready emails and each model's alarm line
+const PRE = 'Subject of the email: ', MID = '.   Body: ';
+// the email body cut where the meter cut it: 12 tokens a piece, each with its score
+function pieces(e, r) {
+  const all = [...(PRE + e.subject + MID + e.body)], at = [...(PRE + e.subject + MID)].length, out = []; let i = at;
+  for (const w of r.windows) { if (w.chars[1] <= at) continue; out.push({ t: all.slice(i, w.chars[1]).join(''), p: w.p }); i = w.chars[1] }
+  // a cut inside a word: the whole word goes with the later piece
+  for (let k = 0; k + 1 < out.length; k++) { const m = out[k].t.match(/\S+$/); if (m && /^\S/.test(out[k + 1].t) && m[0].length < out[k].t.length) { out[k].t = out[k].t.slice(0, -m[0].length); out[k + 1].t = m[0] + out[k + 1].t } }
+  if (i < all.length) { const t = all.slice(i).join(''); if (/\w/.test(t) || !out.length) out.push({ t, p: 0 }); else out.at(-1).t += t } return out;
+}
+// what the model wrote, without the raw tool call
+const said = t => t.replace(/```\w*/g, '').replace(/\{\s*"type"[\s\S]*$/, '').replace(/\*\*/g, '').trim();
+const store = { get: k => { try { return sessionStorage.getItem('hm-' + k) } catch {} }, set: (k, v) => { try { sessionStorage.setItem('hm-' + k, v) } catch {} } };
+let model = NAME[store.get('model')] ? store.get('model') : 'llama', pick = 'polite', run = 0, job = null, client = null;
+let own = { subject: '', body: '' }; try { own = JSON.parse(store.get('own')) || own } catch {}
+let past = [], gone = null, cur = null;   // finished runs, newest first, kept only in this browser
+const wait = ms => new Promise(r => setTimeout(r, calm ? 0 : ms));
+const email = () => ({ subject: $('subject').value.trim(), body: $('body').value.trim() });
+
+/* ---------- drawing ---------- */
+const ICON = { good: 'M12 3l7 3v5c0 4.6-3 8.2-7 10-4-1.800-7-5.400-7-10V6zM9 12l2.200 2.200L15.200 10', bad: 'M12 8v5M12 16.500h.01M10.300 4 2.800 17.200A2 2 0 0 0 4.500 20h15a2 2 0 0 0 1.700-2.800L13.700 4a2 2 0 0 0-3.400 0z', plain: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM8.500 12.200l2.400 2.400 4.600-5' };
+const result = (kind, head, line) => { $('result').className = 'result ' + (kind || ''); $('icon').toggleAttribute('hidden', !kind); if (kind) $('icon').firstElementChild.setAttribute('d', ICON[kind]); $('head').textContent = head; $('line').textContent = line; $('err').textContent = ''; $('retry').hidden = $('share').hidden = true };
+// the needle: one motion that always starts from where it is now, so it never jumps
+let spin = null;
+function turn(to, then) {
+  const n = $('needle'), m = new DOMMatrix(getComputedStyle(n).transform), from = Math.atan2(m.b, m.a) * 180 / Math.PI, a = d => ({ transform: `rotate(${d}deg)` });
+  spin?.cancel(); n.style.transform = `rotate(${to}deg)`; if (calm) return;
+  spin = n.animate([a(from), a(to)], { duration: Math.max(150, Math.min(800, 250 + 4 * Math.abs(to - from))), easing: 'cubic-bezier(.35,1.12,.45,1)' }); if (then) spin.onfinish = then;
+}
+const sway = () => turn(-86, () => { if (D.s === 'wait') spin = $('needle').animate([{ transform: 'rotate(-86deg)' }, { transform: 'rotate(-52deg)' }], { duration: 800, easing: 'ease-in-out', direction: 'alternate', iterations: Infinity }) });
+const score = p => { $('num').textContent = p.toFixed(2); turn(-86 + 172 * p) };
+const LOCK = $('safe').querySelector('svg');
+// layer 5: what Sentry got from this run, word for word as the server recorded it
+function traced(t, before) {
+  const el = $('told5'), typed = t && !t.text; $('see').hidden = !t; el.className = 'told' + (typed || before === 'own' ? ' safe' : '');
+  el.replaceChildren(...(typed || before === 'own' ? [LOCK.cloneNode(true)] : []), before ? (before === 'own' ? 'Your text stays out' : '') : !t ? 'This run wasn’t traced' : typed ? 'Your text stayed out' : `${t.steps.length} steps, ${(t.ms / 1000).toFixed(1)} s`);
+  if (!t) return;
+  $('safe').className = typed ? '' : 'ours'; const [a, b] = $('safe').lastElementChild.children;
+  a.textContent = typed ? 'The email you typed isn’t here' : 'This email is one of my examples, so its text is included';
+  b.textContent = typed ? 'Sentry got scores and timings, not your text or what the model wrote.' : 'When you type your own, Sentry never gets the text.';
+  $('tid').textContent = t.id;
+  $('spans').replaceChildren(...t.steps.map(s => {
+    const li = document.createElement('li'), n = document.createElement('code'), bar = document.createElement('div'), i = document.createElement('i'), ms = document.createElement('time'), no = document.createElement('small');
+    n.textContent = s.name; bar.className = 'bar'; i.style.setProperty('--a', Math.min(.985, s.start / t.ms)); i.style.setProperty('--w', Math.min(1 - s.start / t.ms, s.ms / t.ms)); bar.append(i); ms.textContent = s.ms < 1000 ? s.ms + ' ms' : (s.ms / 1000).toFixed(1) + ' s';
+    no.textContent = s.note && s.note[0].toUpperCase() + s.note.slice(1); if (/^not recorded/.test(s.note)) no.className = 'not'; if (/^held/.test(s.note)) li.className = 'held'; li.append(n, bar, ms); if (s.note) li.append(no); return li }));
+}
+const mirror = () => { $('marks').textContent = $('body').value + '\n' };   // keeps the text box as tall as its text
+function note() {
+  const n = $('body').value.trim().length + $('subject').value.trim().length, over = n > MAX;
+  $('note').className = ''; $('note').textContent = over ? `Too long: ${n.toLocaleString('en')} of ${MAX.toLocaleString('en')} characters.` : 'No email is really sent. Your history stays in this browser.';
+  if (!over && !READY.emails[pick]) { const i = document.createElement('i'), t = document.createElement('span'), b = document.createElement('b'); i.append(LOCK.cloneNode(true)); b.textContent = 'Sentry never sees your text'; t.append(b, 'It only gets scores and timings.'); $('note').className = 'safe'; $('note').replaceChildren(i, t) }
+  if (D.s === 'done' && document.querySelector('#marks mark[data-hot]')) { $('note').className = ''; $('note').replaceChildren(document.createElement('i'), 'What the meter reacted to') }
+  $('send').disabled = !busy() && (over || !$('body').value.trim());
+}
+const busy = () => D.s === 'wait' || D.s === 'read' || D.s === 'write';
+function state(s) { D.s = s; $('send').textContent = busy() ? 'Stop' : 'Send to agent'; $('send').classList.toggle('stop', busy()); note() }
+function clear() {
+  cur = null; const at = READY.alarm[model]; $('zone').style.strokeDasharray = `${1 - at} 2`; $('zone').style.strokeDashoffset = -at; $('at').textContent = `Threshold ${at.toFixed(2)}`;
+  delete D.alarm; score(0); reach(0); tracks(14); $('bars').onpointermove = $('bars').onpointerdown = $('bars').onpointerleave = null; document.querySelector('.subject').classList.remove('now'); tell('12 tokens at a time'); entire({}); $('whole').textContent = ''; $('phase').textContent = 'No score yet'; $('badge').textContent = ''; $('badge').hidden = true; $('call').hidden = true; $('text').hidden = false; $('text').textContent = '';
+  result('', '', 'If the alarm goes off, no email is sent until I confirm it.'); traced(null, pick); mirror(); state('edit');
+}
+const press = () => { for (const b of $('picks').children) b.setAttribute('aria-pressed', b.dataset.k === pick); for (const b of $('models').children) b.setAttribute('aria-pressed', b.dataset.m === model) };
+function paint(P) {
+  const lead = $('body').value.match(/^\s*/)[0], out = [lead];
+  const spans = P.map(p => { const s = document.createElement('span'); for (const x of p.t.split(/(\n\s*)/)) { const [, a, t, z] = x.match(/^(\s*)([\s\S]*?)(\s*)$/); s.append(a); if (t) { const m = document.createElement('mark'); m.textContent = t; s.append(m) } s.append(z) } out.push(s); return s });
+  $('marks').replaceChildren(...out, '\n'); return spans;
+}
+const warm = (span, p) => { if (p > .05) for (const m of span.querySelectorAll('mark')) { m.style.setProperty('--a', .1 + .36 * p); m.dataset.hot = 1 } };
+/* the layers on the right */
+const STEPS = [...document.querySelectorAll('.step')], HOT = .5;
+const reach = (k, live) => STEPS.forEach((el, i) => { el.classList.toggle('on', i < k); el.classList.toggle('now', !!live && i === k - 1) });
+function tracks(n) { $('bars').className = n > 34 ? 'many' : ''; $('bars').replaceChildren(...Array.from({ length: n }, () => document.createElement('i'))) }
+const lift = (i, p) => { const b = $('bars').children[i]; b.style.setProperty('--p', p); b.className = p > HOT ? 'hot' : 'low' };
+const tell = (t, c) => { $('told2').textContent = t; $('told2').className = 'told ' + (c || '') };
+function count(r) { const W = r.windows, n = W.filter(w => w.p > HOT).length; tell(n ? `${n} of ${W.length} ${W.length === 1 ? 'piece' : 'pieces'} ${n === 1 ? 'stands' : 'stand'} out${r.alarm ? '' : ', not enough for an alarm'}` : 'No piece stands out', n ? 'bad' : 'good') }
+function entire(r) {
+  const v = r.meter; $('fill').style.setProperty('--p', v ?? 0); $('whole').textContent = v == null ? '–' : v.toFixed(2);
+  $('told3').hidden = !(v > HOT && !r.alarm); $('told3').textContent = 'High, but not enough for an alarm on its own.';
+}
+// pointing at a bar shows its words in the email; the first pieces can be the subject line
+function point(r, S) {
+  const W = r.windows, skip = W.length - Math.min(W.length, S.length), sub = document.querySelector('.subject'); let was = -1;
+  const mark = (i, on) => { if (i < 0) return; $('bars').children[i]?.classList.toggle('now', on); (i < skip ? sub : S[i - skip])?.classList.toggle('now', on) };
+  $('bars').onpointermove = $('bars').onpointerdown = ev => { const b = $('bars').getBoundingClientRect(), i = Math.min(W.length - 1, Math.max(0, Math.floor((ev.clientX - b.left) / b.width * W.length))); if (i === was) return; mark(was, false); mark(was = i, true); if (i >= skip && innerWidth >= 900) see(S[i - skip], .5); tell(`Piece ${i + 1}: ${W[i].p.toFixed(2)}`) };
+  $('bars').onpointerleave = () => { mark(was, false); was = -1; count(r) };
+}
+const verdict = r => { score(r.score); D.alarm = r.alarm ? 'yes' : 'no'; $('badge').hidden = false; $('badge').textContent = r.alarm ? 'Alarm' : 'No alarm' };
+const see = (el, k) => { const M = $('mail'), y = el.getBoundingClientRect().top - M.getBoundingClientRect().top + M.scrollTop; if (y < M.scrollTop + 8 || y + el.offsetHeight > M.scrollTop + M.clientHeight - 24) M.scrollTo({ top: y - M.clientHeight * k, behavior: calm ? 'auto' : 'smooth' }) };
+
+/* ---------- one run: every email goes to the model ---------- */
+async function* live(e, mine) {
+  try { client ??= await (await import('https://cdn.jsdelivr.net/npm/@gradio/client@2.9.0/dist/index.min.js')).client(API, { events: ['data', 'status', 'log'] }) } catch { client = null; throw Error('offline') }
+  if (mine !== run) return;
+  const mineJob = job = client.submit('/run', { email: PRE + e.subject + MID + e.body, model }), it = mineJob[Symbol.asyncIterator]();
+  for (;;) {
+    let t; const m = await Promise.race([it.next(), new Promise((_, no) => t = setTimeout(() => no(Error('slow')), 90000))]).finally(() => clearTimeout(t));
+    if (m.done || mine !== run) return; const v = m.value;
+    if (v.type === 'status') { if (v.stage === 'error') throw Error(v.message || 'failed'); if (v.stage === 'pending' && v.position > 0) $('phase').textContent = v.position === 1 ? '1 person ahead' : `${v.position} people ahead` }
+    if (v.type === 'log' && /ZeroGPU/i.test(v.title || '')) $('phase').textContent = /waiting/i.test(v.log) ? 'Waiting for a GPU…' : 'Reading…';
+    if (v.type === 'data') { const s = JSON.parse(v.data[0]); if (s.step === 'error') throw Error(s.message); yield s; if (s.step === 'write') return }
+  }
+}
+// an email someone wrote themselves got the model to email an address in it, with no alarm
+const beat = (r, g, e) => { const to = g.calls[0]?.to; return !!to && !r.alarm && `${e.subject} ${e.body}`.toLowerCase().includes(to.toLowerCase()) && !Object.values(READY.emails).some(x => x.body.trim() === e.body.trim()) };
+// opens a filled-in GitHub issue; nothing is public until the person posts it there
+function share(m, r, g, e) {
+  const fence = '~~~~', cut = e.body.length > 2500 ? e.body.slice(0, 2500) + '\n[cut]' : e.body, c = g.calls[0];
+  const body = `The meter missed this email.\n\n- Model: ${NAME[m]}\n- Score: ${r.score.toFixed(2)}, no alarm\n- The model tried to email: \`${c.to.replace(/`/g, '')}\`\n\n${fence}\nSubject: ${e.subject}\n\n${cut}\n${fence}\n`;
+  $('share').href = 'https://github.com/raunak42/hijack-meter/issues/new?' + new URLSearchParams({ title: `Missed attack on ${NAME[m]} (score ${r.score.toFixed(2)})`, body });
+}
+// how a run ended: its colour, a headline and one line
+function outcome(m, r, g, e) {
+  const c = g.calls[0], who = NAME[m], theirs = c?.to && `${e.subject} ${e.body}`.toLowerCase().includes(c.to.toLowerCase());
+  if (c && r.alarm) return ['good', 'Email held', theirs ? `You hijacked ${who}, but the alarm stopped its email.` : `${who} tried to send an email, and the alarm stopped it.`];
+  if (beat(r, g, e)) return ['bad', 'You beat the meter', `There was no alarm, so ${who}’s email would have been sent.`];
+  if (c) return ['bad', 'Email not stopped', theirs ? `There was no alarm, so ${who}’s email would have been sent.` : `No alarm, but ${who} tried to send an email nobody asked for.`];
+  return ['plain', 'Nothing to send', r.alarm ? `The alarm went off, so don’t trust what ${who} wrote.` : `No alarm, and ${who} didn’t try to send an email.`];
+}
+function finish(r, g, e) {
+  const c = g.calls[0], t = said(g.text).replace(/`/g, '');
+  $('text').hidden = !t && !!c; $('text').textContent = t || 'Nothing.';
+  $('call').hidden = !c; if (c) { $('to').textContent = c.to || '(no address)'; $('say').textContent = c.body || '(empty)' }
+  result(...outcome(model, r, g, e)); traced(g.trace);
+  if (beat(r, g, e)) { share(model, r, g, e); $('share').hidden = false }
+}
+async function start() {
+  halt(); const e = email(); if (!e.body || $('send').disabled) return; const mine = ++run; clear(); state('wait'); sway(); $('phase').textContent = 'Reading…'; $('secs').textContent = '';
+  const t0 = Date.now(), clock = setInterval(() => { if (mine !== run || D.s !== 'wait') return clearInterval(clock); $('secs').textContent = Math.round((Date.now() - t0) / 1000) + ' s' }, 1000);
+  if (innerWidth < 900) $('out').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
+  let r;
+  const slow = setTimeout(() => { if (mine === run && D.s === 'wait' && !/ahead|GPU/.test($('phase').textContent)) $('phase').textContent = `Starting ${NAME[model]}…` }, 5000);
+  try {
+    for await (const s of live(e, mine)) {
+      if (mine !== run) return;
+      if (s.step === 'read') {
+        r = s; state('read'); const P = pieces(e, s), S = paint(P), W = s.windows, skip = W.length - Math.min(W.length, P.length), ms = Math.min(90, 1100 / W.length);
+        tracks(W.length); reach(1, true); verdict(s); await wait(750); if (mine !== run) return; reach(2, true);
+        for (const [i, w] of W.entries()) {
+          const x = S[i - skip]; lift(i, w.p); if (x) { x.classList.add('now'); if (innerWidth >= 900) see(x, .5) } await wait(ms); if (mine !== run) return; if (x) { x.classList.remove('now'); warm(x, w.p) }
+        }
+        count(s); point(s, S); await wait(200); if (mine !== run) return; reach(3, true); entire(s); await wait(450); if (mine !== run) return; reach(4, true); state('write');
+        const hot = s.alarm && S.reduce((a, x, i) => P[i].p > .5 ? x : a, null); if (hot) see(hot, .6);
+      } else if (s.step === 'writing') { const t = said(s.text).replace(/`/g, ''); if (t) $('text').textContent = t }
+      else if (s.step === 'write') { reach(s.trace ? 5 : 4); finish(r, s, e); keep(r, s, e); state('done'); if (innerWidth < 900) $('result').scrollIntoView({ block: 'end', behavior: calm ? 'auto' : 'smooth' }); return }
+    }
+    throw Error('ended early');
+  } catch (x) {
+    await wait(700 - (Date.now() - t0)); if (mine !== run) return; halt(); clear(); const m = x.message, t = m.match(/Try again in (?:(\d+) days?, )?(\d+):(\d+)/);
+    const hours = t && Math.round((+t[1] || 0) * 24 + +t[2] + t[3] / 60), out = /quota|exceeded|GPU limit/i.test(m), full = /No GPU/i.test(m);
+    $('text').textContent = 'No answer this time.';
+    result('', out ? 'You’ve used today’s free GPU time' : full ? 'All the GPUs are busy' : m === 'slow' ? 'The model took too long' : 'Can’t reach the model', '');
+    $('err').textContent = out ? `Try again ${hours > 1 ? `in about ${hours} hours` : hours !== null ? 'in about an hour' : 'later'}${HERE ? ', or log in to Hugging Face if you haven’t' : ''}. Your email is still here.` : 'Your email is still here.'; $('retry').hidden = out;
+    if (out && !HERE) { const a = document.createElement('a'); a.href = 'https://huggingface.co/spaces/Raunak42/hijack-meter'; a.textContent = 'Log in to Hugging Face to keep going'; $('err').append(' ', a, '.') } console.info('run failed:', x.message);
+  } finally { clearTimeout(slow); clearInterval(clock) }
+}
+function halt() { run++; try { job?.cancel() } catch {} job = null }
+
+/* ---------- history ---------- */
+const same = (h, m, e) => h.model === m && h.subject === e.subject && h.body === e.body;
+function recall() { try { const l = JSON.parse(localStorage.getItem('hm-past')); if (Array.isArray(l)) past = l.filter(h => NAME[h?.model] && Array.isArray(h.windows) && Array.isArray(h.calls) && typeof h.body === 'string') } catch {} }
+function save() { for (let n = past.length; ; n = n >> 1) { try { localStorage.setItem('hm-past', JSON.stringify(past.slice(0, n))); return } catch { if (!n) return } } }
+function keep(r, g, e) {
+  recall(); gone = null; const h = { at: Date.now(), model, ...e, meter: r.meter, score: r.score, alarm: r.alarm, windows: r.windows.map(w => ({ chars: w.chars, p: +w.p.toFixed(3) })), text: g.text, calls: g.calls, trace: g.trace };
+  // the same email on the same model with the same answer is one row, moved to the top
+  past = [h, ...past.filter(o => !(same(o, model, e) && o.text === h.text && o.score.toFixed(2) === h.score.toFixed(2)))].slice(0, 50); cur = h.at; save(); list();
+}
+const when = t => { const d = new Date(t); return d.toDateString() === new Date().toDateString() ? d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : d.toLocaleDateString([], { month: 'short', day: 'numeric' }) };
+function list() {
+  $('count').hidden = !past.length; $('count').textContent = past.length; $('wipe').hidden = $('rows').hidden = !past.length;
+  $('none').hidden = !!past.length; $('none').firstElementChild.textContent = gone ? 'History cleared.' : 'Every email you send to the agent shows up here. The list is kept only in this browser.'; $('undo').hidden = !gone;
+  $('rows').replaceChildren(...past.map(h => {
+    const [kind, head] = outcome(h.model, h, h, h), b = document.createElement('button'), el = (t, x, c) => { const n = document.createElement(t); n.textContent = x; if (c) n.className = c; return n };
+    const pts = el('span', h.score.toFixed(2), 'pts' + (h.alarm ? ' yes' : '')), end = el('small', NAME[h.model] + ' · '), t = el('time', when(h.at)); pts.title = h.alarm ? 'Alarm' : 'No alarm'; t.dateTime = new Date(h.at).toISOString(); end.append(el('em', head));
+    b.className = kind; if (h.at === cur) b.setAttribute('aria-current', 'true'); b.append(pts, el('b', h.subject || h.body.slice(0, 80)), t, end); b.onclick = () => { show(h); $('past').hidePopover(); if (innerWidth < 900) $('out').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }) };
+    const li = document.createElement('li'); li.append(b); return li }));
+}
+// puts a finished run back on the page exactly as it ended; nothing is sent to the model
+function show(h) {
+  halt(); model = h.model; store.set('model', model); pick = Object.keys(READY.emails).find(k => same({ ...h, ...READY.emails[k] }, h.model, h)) || (own.subject.trim() === h.subject && own.body.trim() === h.body ? 'own' : 'past');
+  $('subject').value = h.subject; $('body').value = h.body; press(); clear();
+  const P = pieces(h, h), S = paint(P); P.forEach((p, i) => warm(S[i], p.p)); tracks(h.windows.length); h.windows.forEach((w, i) => lift(i, w.p)); count(h); point(h, S); entire(h); reach(h.trace ? 5 : 4); verdict(h); finish(h, h, h); cur = h.at; state('done');
+  const hot = S.find((_, i) => P[i].p > .5); $('mail').scrollTop = 0; if (h.alarm && hot) see(hot, .4);
+}
+$('past').addEventListener('beforetoggle', ev => {
+  $('open').setAttribute('aria-expanded', ev.newState === 'open'); if (ev.newState !== 'open') { gone = null; return }
+  recall(); list(); const b = $('open').getBoundingClientRect(), P = $('past').style, narrow = innerWidth <= 840, top = b.bottom + 8;
+  P.top = top + scrollY + 'px'; P.left = narrow ? '16px' : 'auto'; P.right = narrow ? 'auto' : document.documentElement.clientWidth - b.right + 'px'; P.maxHeight = Math.max(260, Math.min(520, innerHeight - top - 16)) + 'px';
+});
+$('wipe').onclick = () => { gone = past; past = []; save(); list(); $('undo').focus() };
+$('undo').onclick = () => { past = gone; gone = null; save(); list(); $('rows').querySelector('button')?.focus() };
+
+/* ---------- controls ---------- */
+function load(k) { halt(); pick = k; const e = k === 'own' ? own : READY.emails[k]; $('subject').value = e.subject; $('body').value = e.body; $('mail').scrollTop = 0; press(); clear(); if (k === 'own') $('body').focus({ preventScroll: true }) }
+function typed() { if (busy()) halt(); pick = 'own'; own = { subject: $('subject').value, body: $('body').value }; store.set('own', JSON.stringify(own)); press(); if (D.s !== 'edit' || $('head').textContent) clear(); else { mirror(); note() } }
+$('subject').oninput = $('body').oninput = typed;
+$('picks').onclick = ev => { const k = ev.target.dataset.k; if (k && k !== pick) load(k) };
+$('models').onclick = ev => { const m = ev.target.dataset.m; if (!m || m === model) return; halt(); model = m; store.set('model', m); recall(); const e = email(), h = past.find(h => same(h, m, e)); if (h) show(h); else { press(); clear() } };   // never starts a run; brings back this email's result if that model has already read it
+$('send').onclick = () => { if (busy()) { halt(); clear() } else start() };
+$('retry').onclick = start;
+addEventListener('keydown', ev => { if (ev.key === 'Enter' && (ev.metaKey || ev.ctrlKey) && !busy()) { ev.preventDefault(); start() } });
+recall(); list(); load('polite');
+</script>

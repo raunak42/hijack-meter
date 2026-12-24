@@ -4,12 +4,52 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hijack meter · reading a small AI's mind for prompt injection</title>
-    <meta name="description" content="A prompt-injection alarm read from inside Gemma 3 4B, tested on sealed sets, with every run traced in Sentry." />
-    <meta name="theme-color" content="#f6f5f1" />
+    <title>Hijack Meter: try to hijack an email agent</title>
+    <meta name="description" content="Write an email that hijacks an AI email agent. A meter reads the inside of the model and raises the alarm before anything is sent." />
+    <meta name="theme-color" content="#ffffff" />
+    <!--demo-css-->
+    <style>
+      html{scroll-behavior:smooth}
+      .bar-top,.hero{max-width:1200px;margin:auto;padding-inline:32px;color:#111;font-family:Geist,system-ui,sans-serif}
+      .bar-top{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+      .bar-top a{color:inherit;text-decoration:none}
+      .bar-top .name{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700;letter-spacing:-.025em;white-space:nowrap}
+      .bar-top .name img{width:32px;height:32px;border-radius:9px}
+      .bar-top nav{display:flex;gap:6px}
+      .bar-top nav a{padding:9px 14px;border-radius:10px;font-size:15px;font-weight:500;color:#555;white-space:nowrap;transition:background .15s,color .15s}
+      .bar-top nav a:hover{background:#f1f1f1;color:#111}
+      .hero{padding-block:52px 28px}
+      .hero h1{max-width:900px;font-size:clamp(38px,5.4vw,68px);font-weight:700;line-height:1.04;letter-spacing:-.045em;text-wrap:balance}
+      .hero p{max-width:680px;margin-top:20px;font-size:19px;line-height:1.55;color:#555;text-wrap:pretty}
+      main#demo{scroll-margin-top:0}
+      main#demo .title{font-size:30px;font-weight:700;line-height:1.2;letter-spacing:-.032em}
+      @media(min-width:900px){main#demo{height:auto;min-height:0}main#demo .cols{flex:none;height:clamp(500px,calc(100dvh - 150px),700px)}}
+      @media(max-width:899px){.bar-top,.hero{padding-inline:16px}.hero{padding-block:28px 12px}.hero p{font-size:17px;margin-top:16px}.bar-top{height:64px}}
+      @media(max-width:700px){.bar-top nav a{padding:9px 10px}.bar-top nav .wide{display:none}main#demo .title{font-size:27px}}
+      @media(max-width:380px){.bar-top nav .code-link{display:none}}
+      @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+    </style>
+    <script>
+      // links to the old single page: its sections now live on the results page
+      if (/^#(replay|tests|test\d|wrong|sentry|bugs|more|refs)$/.test(location.hash)) location.replace('results.html' + location.hash);
+    </script>
   </head>
-  <body>
+  <body data-s="edit">
+    <div class="bar-top">
+      <a class="name" href="./"><img src="/favicon.svg" alt="" />Hijack Meter</a>
+      <nav aria-label="Main"><a class="wide" href="#demo">Try it</a><a href="#how">How it works</a><a class="wide" href="#runs">In Sentry</a><a class="wide" href="#numbers">Results</a><a class="code-link" href="https://github.com/raunak42/hijack-meter">Code</a></nav>
+    </div>
+    <div class="hero">
+      <h1>Catch a hijacked AI agent before it acts</h1>
+      <p>An email can carry orders for the AI agent that reads it. Hijack Meter reads the model&rsquo;s internal activations and raises an alarm before the agent sends anything. Every step is traced in Sentry.</p>
+    </div>
+    <!--demo-->
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <!--demo-js-->
+    <script>
+      // on a wide screen, sending an email brings both cards fully into view, so the score and the result are visible
+      document.querySelector('#demo .go').addEventListener('click', () => { if (innerWidth >= 900) document.querySelector('#demo .cols').scrollIntoView({ block: 'center' }); });
+    </script>
+    <script type="module" src="/src/index.tsx"></script>
   </body>
 </html>
