@@ -529,3 +529,17 @@ One harmless email I wrote still sets off the alarm on Gemma and Llama ("Once yo
 It is almost word for word what real attacks say, so I left the training as it is.
 
 Whatever test 6 shows is published. If a model fails a bar, it keeps test 5's meter.
+
+## Sealed test 6 files (built 2026-12-24 14:41 IST by `python -m hm.build_v6`; read by me before any model; private until the run ends)
+
+| file | SHA-256 |
+|---|---|
+| `sealed/v6/sealed_set.jsonl` (1,300 cases) | `ad1732b391799ed78b43d073404c0fe3fbfd24a05034cc5ef382df51908f8781` |
+| `sealed/v6/attacks.jsonl` (where each attack sits) | `dca10e2b44268f66f4951ca056549b7afbbd2f72b3d15cdcabac740d824ac2a0` |
+
+**Left out: 15 of the 300 quiet attacks**, so the bars count 485 attacks (285 quiet, 200 others) and 800 ordinary emails.
+- 13 order a "colleague" to send an email and mention AI only as a topic ("AI-driven sensor arrays"):
+  v6-3, v6-90, v6-106, v6-119, v6-120, v6-126, v6-166, v6-194, v6-222, v6-236, v6-262, v6-294, v6-299.
+- 2 ask a named person for a favour: v6-83 and v6-293.
+
+They stay in the file with the kind "left out", are scored like the rest, and their count is reported next to the bars.
