@@ -222,7 +222,7 @@ export default function App() {
             An email agent that runs locally. Its hijack meter reads the internal state of Gemma, Llama or Qwen while the model reads your email, and raises an alarm before the model writes anything.
           </p>
           <div className="mt-8 flex flex-wrap gap-x-8 gap-y-2 border-t border-neutral-300 pt-4 text-[12px] text-neutral-500" style={mono}>
-            <span className="text-neutral-900">Raunak</span><span>Gemma · Llama · Qwen</span><span>6 rounds</span><span>every agent run traced in Sentry</span>
+            <span className="text-neutral-900">Raunak</span><span>Gemma · Llama · Qwen</span><span>6 rounds</span><span>rounds 2 to 5 traced in Sentry</span>
             <a href={REPO} className="underline decoration-neutral-300 underline-offset-4 hover:text-neutral-900">code &amp; data</a>
             {POST && <a href={POST} className="underline decoration-neutral-300 underline-offset-4 hover:text-neutral-900">full write-up</a>}
           </div>

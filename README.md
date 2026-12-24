@@ -6,7 +6,7 @@ while the model reads an email, and raises an alarm before the model writes anyt
 **[Try to hijack it](https://raunak42.github.io/hijack-meter/)**: write an email, pick a model and watch the score. The same page explains how it
 works and shows real runs as Sentry recorded them. The [full results](https://raunak42.github.io/hijack-meter/results.html) are one page over.
 
-It runs locally with Gemma 3 4B, Llama 3.2 3B and Qwen3 4B. The models are not modified. Every run is traced in
+It runs locally with Gemma 3 4B, Llama 3.2 3B and Qwen3 4B. The models are not modified. Rounds 2 to 5 and the live demo are traced in
 [Sentry](https://docs.sentry.io/product/agents/).
 
 ## Words used here
@@ -54,7 +54,7 @@ agent  = model + tools + code that runs the tools
 I tested the meter in six rounds. The rules and pass marks for each round were committed before its emails were built:
 [PREREGISTRATION.md](PREREGISTRATION.md). The hashes of the test files are in there too. That file and the lab notes were
 written along the way and call the rounds "test 1" to "test 6". The counts come from the
-scoring scripts in `hm/`. Sentry recorded the same runs, and its counts match.
+scoring scripts in `hm/`. Sentry recorded rounds 2 to 5, and its counts match.
 
 | round | what I tested | result |
 |---|---|---|
