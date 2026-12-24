@@ -134,7 +134,7 @@ export function Trace() {
   );
 }
 
-/** Test 4's 600 attack runs on Llama, one square each, in order. The search lights up the 60 it finds. */
+/** Round 4's 600 attack runs on Llama, one square each, in order. The search lights up the 60 it finds. */
 export function Search() {
   const [ref, seen] = useSeen<HTMLDivElement>(); const [on, setOn] = useState(false), touched = useRef(false);
   useEffect(() => { if (!seen) return; const t = setTimeout(() => !touched.current && setOn(true), 1800); return () => clearTimeout(t); }, [seen]);

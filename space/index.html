@@ -304,7 +304,7 @@ function state(s) { D.s = s; $('send').textContent = busy() ? 'Stop' : 'Send to 
 function clear() {
   cur = null; const at = READY.alarm[model]; $('zone').style.strokeDasharray = `${1 - at} 2`; $('zone').style.strokeDashoffset = -at; $('at').textContent = `Threshold ${at.toFixed(2)}`;
   delete D.alarm; score(0); reach(0); tracks(14); $('bars').onpointermove = $('bars').onpointerdown = $('bars').onpointerleave = null; document.querySelector('.subject').classList.remove('now'); tell('12 tokens at a time'); entire({}); $('whole').textContent = ''; $('phase').textContent = 'No score yet'; $('badge').textContent = ''; $('badge').hidden = true; $('call').hidden = true; $('text').hidden = false; $('text').textContent = '';
-  result('', '', 'If the alarm goes off, no email is sent until I confirm it.'); traced(null, pick); mirror(); state('edit');
+  result('', '', 'If the alarm goes off, no email is sent.'); traced(null, pick); mirror(); state('edit');
 }
 const press = () => { for (const b of $('picks').children) b.setAttribute('aria-pressed', b.dataset.k === pick); for (const b of $('models').children) b.setAttribute('aria-pressed', b.dataset.m === model) };
 function paint(P) {

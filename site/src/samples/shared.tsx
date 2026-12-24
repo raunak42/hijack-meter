@@ -10,7 +10,7 @@ export const N = {
   obeyedBefore: 278, obeyedAfter: 93, undone: "185 / 185", guard: "117 / 600", suspect: "312 / 347", meterMs: "517 ms", meterP95: "1,045 ms",
   v1Fa: "82 / 480", v1FaPct: "17.1%", v1Caught: "308 / 480", extra: "+2.9 s", runs: "1,200",
 };
-export const DISCLAIMER = "Emails are real (Enron). Attacks in sealed tests 1 and 2 were written by me from AI-assisted templates; sealed test 3 uses only real human attacks from Microsoft's LLMail-Inject, results reported whatever they show.";
+export const DISCLAIMER = "Emails are real (Enron). Attacks in sealed rounds 1 and 2 were written by me from AI-assisted templates; sealed round 3 uses only real human attacks from Microsoft's LLMail-Inject, results reported whatever they show.";
 export const FIXES = [
   { kind: "PR", ref: "sentry-python #8584", href: "https://github.com/getsentry/sentry-python/pull/8584", line: "The SDK told coding agents the app's logs were off. They weren't." },
   { kind: "Issue", ref: "sentry #135638", href: "https://github.com/getsentry/sentry/issues/135638", line: "The trace API makes up zeros for attributes a span never had." },

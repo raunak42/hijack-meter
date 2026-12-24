@@ -6,7 +6,7 @@ import { useProgress, useSeen } from "./ui";
 
 const POST = ""; // the DEV post's URL, once it is published; the button appears when this is set
 
-/* Test 5: 600 attack emails per model. Counts are emails sent because the model obeyed the attack. */
+/* Round 5: 600 attack emails per model. Counts are emails sent because the model obeyed the attack. */
 const MODELS = [
   { name: "Gemma 3 4B", alone: 65, meter: 1, note: "1 of the 65 still got out." },
   { name: "Qwen3 4B", alone: 46, meter: 0, note: "None got out." },
@@ -49,7 +49,7 @@ function Part({ id, title, children, lead }: { id: string; title: string; lead: 
 
 const list = (a: (string | number)[]) => a.length < 3 ? a.join(" and ") : `${a.slice(0, -1).join(", ")} and ${a.at(-1)}`;
 const LIMITS = [
-  ["It misses some attacks.", `In the last test it missed ${list(TEST6.map(m => m.attacks - m.after))} of the ${TEST6[0].attacks} on ${list(TEST6.map(m => m.name.split(/[ \d]/)[0]))}.`],
+  ["It misses some attacks.", `In the last round of testing it missed ${list(TEST6.map(m => m.attacks - m.after))} of the ${TEST6[0].attacks} on ${list(TEST6.map(m => m.name.split(/[ \d]/)[0]))}.`],
   ["It looks for orders to the agent.", "If an email asks you to send something and the model does it unasked, no alarm goes off."],
   ["You need to run the model yourself.", "You can’t read the inside of GPT or Claude through an API."],
   ["It hasn’t been tested against people who know about it.", "The attacks in my tests were written before the meter existed. Someone who knows how it works will try to get around it."],
@@ -67,7 +67,7 @@ export function Home() {
       <Part id="search" title="One search found 60 runs like it" lead="In the first run above, the alarm went off and the attacker got the email anyway. So I searched Sentry for every run where that had happened.">
         <Search />
         <div className="mt-4 grid gap-4 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] md:gap-5">
-          <div className="rounded-2xl bg-[#111] p-6 text-white sm:p-7"><h3 className="text-[15px] font-medium text-neutral-300">What I changed</h3><p className="mt-2 text-[24px] font-bold leading-[1.2] tracking-[-0.03em] text-balance sm:text-[28px]">After an alarm, no email leaves until I confirm it.</p></div>
+          <div className="rounded-2xl bg-[#111] p-6 text-white sm:p-7"><h3 className="text-[15px] font-medium text-neutral-300">What I changed</h3><p className="mt-2 text-[24px] font-bold leading-[1.2] tracking-[-0.03em] text-balance sm:text-[28px]">After an alarm, the agent doesn’t send anything.</p></div>
           <div className="rounded-2xl bg-[#dcf5e6] p-6 sm:p-7"><h3 className="text-[15px] font-medium text-neutral-700">The same search on the next 600 attacks</h3><p className="mt-2 text-[24px] font-bold leading-[1.2] tracking-[-0.03em] text-[#0b7a41] sm:text-[28px]">0 runs, on all three models</p></div>
         </div>
         <p className="mt-4 text-[15px] text-neutral-600">See the <a className="font-medium text-[#111] underline underline-offset-4" href="shots/post/sentry-5-search.webp">search</a> and the <a className="font-medium text-[#111] underline underline-offset-4" href="shots/post/sentry-3-llama-trace.webp">first run</a> in Sentry itself.</p>
@@ -83,7 +83,7 @@ export function Home() {
         <ul className="grid gap-x-10 gap-y-7 sm:grid-cols-2">{LIMITS.map(([a, b]) => <li key={a}><h3 className="text-[19px] font-semibold tracking-[-0.02em]">{a}</h3><p className="mt-1.5 text-[16px] leading-relaxed text-neutral-600 text-pretty">{b}</p></li>)}</ul>
       </Part>
       <footer className="mx-auto mt-20 max-w-[1200px] border-t border-neutral-200 px-4 pb-20 pt-10 sm:mt-28 sm:px-8">
-        <div className="flex flex-wrap gap-3"><Go href="#demo" main>Try it yourself</Go>{POST && <Go href={POST}>Read the post</Go>}<Go href="results.html">All six tests and 22 runs</Go><Go href={REPO}>Code on GitHub</Go></div>
+        <div className="flex flex-wrap gap-3"><Go href="#demo" main>Try it yourself</Go>{POST && <Go href={POST}>Read the post</Go>}<Go href="results.html">All six rounds and 22 runs</Go><Go href={REPO}>Code on GitHub</Go></div>
       </footer>
     </div>
   );

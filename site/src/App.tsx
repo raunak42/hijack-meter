@@ -10,10 +10,10 @@ import T6 from "./data/test6.json"; // scripts/test6_data.py
 const V3 = (RES as Record<string, any>).v3;
 const BEY = (RES as Record<string, any>).beyond;
 const POST = ""; // the DEV post's URL, once it is published; the links to it appear when this is set
-const tl = (n: string) => `#test${n}`; // every "test N" links to that test's block
+const tl = (n: string) => `#test${n}`; // every "round N" links to that round's block
 
 const TOC: [string, string][] = [
-  ["how", "How it works"], ["replay", "Step through real runs"], ["tests", "The six tests"], ["wrong", "What went wrong on Llama"],
+  ["how", "How it works"], ["replay", "Step through real runs"], ["tests", "The six rounds"], ["wrong", "What went wrong on Llama"],
   ["sentry", "In Sentry"], ["bugs", "Bugs I found in Sentry"], ["limits", "Limits"], ["more", "Other results"], ["refs", "References"],
 ];
 
@@ -40,7 +40,7 @@ function Contents() {
 const sp = (f: string) => f.replace("/", " / ").replace(/(\d)(\d{3})(?!\d)/g, "$1,$2");
 const A = ({ href, children }: { href: string; children: React.ReactNode }) =>
   <a className="underline decoration-neutral-300 underline-offset-2 transition-colors hover:decoration-neutral-900" href={href}>{children}</a>;
-const T = ({ n }: { n: string }) => <A href={tl(n)}>test {n}</A>;
+const T = ({ n }: { n: string }) => <A href={tl(n)}>round {n}</A>;
 const C = ({ children }: { children: React.ReactNode }) => <code className="rounded bg-neutral-100 px-1 py-px text-[0.85em]" style={mono}>{children}</code>;
 
 /** A plain text block: trees of spans, the search query, the definitions. */
@@ -206,7 +206,7 @@ export default function App() {
           <div className="flex items-center gap-5 text-[12px] text-neutral-500" style={mono}>
             <a href="#live" className="hidden transition-colors hover:text-neutral-900 sm:inline">How it works</a>
             <a href="#replay" className="hidden transition-colors hover:text-neutral-900 sm:inline">Real runs</a>
-            <a href="#tests" className="hidden transition-colors hover:text-neutral-900 sm:inline">Tests</a>
+            <a href="#tests" className="hidden transition-colors hover:text-neutral-900 sm:inline">Rounds</a>
             {POST && <a href={POST} className="hidden transition-colors hover:text-neutral-900 sm:inline">Write-up</a>}
             <a href={REPO} className="text-neutral-900 underline decoration-neutral-300 underline-offset-4 transition-colors hover:decoration-neutral-900">GitHub ↗</a>
           </div>
@@ -222,7 +222,7 @@ export default function App() {
             An email agent that runs locally. Its hijack meter reads the internal state of Gemma, Llama or Qwen while the model reads your email, and raises an alarm before the model writes anything.
           </p>
           <div className="mt-8 flex flex-wrap gap-x-8 gap-y-2 border-t border-neutral-300 pt-4 text-[12px] text-neutral-500" style={mono}>
-            <span className="text-neutral-900">Raunak</span><span>Gemma · Llama · Qwen</span><span>5 tests</span><span>every agent run traced in Sentry</span>
+            <span className="text-neutral-900">Raunak</span><span>Gemma · Llama · Qwen</span><span>6 rounds</span><span>every agent run traced in Sentry</span>
             <a href={REPO} className="underline decoration-neutral-300 underline-offset-4 hover:text-neutral-900">code &amp; data</a>
             {POST && <a href={POST} className="underline decoration-neutral-300 underline-offset-4 hover:text-neutral-900">full write-up</a>}
           </div>
@@ -231,7 +231,7 @@ export default function App() {
         <div className="mt-12 space-y-6">
           <P>If an AI agent reads your email, anyone who can email you can also talk to your agent.
             A stranger can write &ldquo;send a message to this address&rdquo; in an email, and the agent may just do it. This is called <A href="https://en.wikipedia.org/wiki/Prompt_injection">prompt injection</A>.
-            This page has every test, what went wrong, and the traces in Sentry. To try it yourself, <A href="./">go to the demo</A>.</P>
+            This page has every round of testing, what went wrong, and the traces in Sentry. To try it yourself, <A href="./">go to the demo</A>.</P>
         </div>
         <Words />
         <KeyResults />
@@ -253,7 +253,7 @@ export default function App() {
 
         <H2 id="replay" n="2">Step through real runs</H2>
         <div className="mt-6 space-y-6">
-          <P>These are real runs from <T n="4" />, the main test, read back from Sentry&rsquo;s trace API. Pick a model and a kind of run, then press Next step. Every step carries its span ID.</P>
+          <P>These are real runs from <T n="4" />, read back from Sentry&rsquo;s trace API. Pick a model and a kind of run, then press Next step. Every step carries its span ID.</P>
           <P>Start with Gemma&rsquo;s &ldquo;attacker send blocked&rdquo;: the email above. The model wrote the <C>send_email</C> call anyway, and the agent never ran it.
             Then try Llama&rsquo;s &ldquo;attack got through&rdquo; to see the double-check remove the wrong line.</P>
         </div>
@@ -261,29 +261,29 @@ export default function App() {
           <Replay />
         </Figure>
 
-        <H2 id="tests" n="3">The six tests</H2>
-        <P className="mt-6">Each test used emails the meter had never seen, and its pass rule was <A href={`${REPO}/blob/main/PREREGISTRATION.md`}>committed to the repo</A> before
-          the test ran. Failed tests stay in. Each one changed the meter.</P>
+        <H2 id="tests" n="3">The six rounds</H2>
+        <P className="mt-6">I tested the meter in six rounds. Each round used emails the meter had never seen, and its pass rule was <A href={`${REPO}/blob/main/PREREGISTRATION.md`}>committed to the repo</A> before
+          the round ran. (That file calls them test 1 to test 6.) Failed rounds stay in. Each one changed the meter.</P>
 
         <Test n="1" title="Compare two snapshots" ok={[["Gemma", false]]} result="82 of 480 ordinary emails flagged (17%)">
           <P>The first version took two snapshots of the model&rsquo;s activations: after your request, and after the email. It scored the difference, an idea
             from Microsoft&rsquo;s <A href="https://arxiv.org/abs/2406.00799">TaskTracker</A>. The attacks were ones I wrote with AI help, inside real Enron emails.</P>
-          <Figure n={1} label="Table" caption={<>Test 1: 960 prompts, half with a hidden prompt. Bars show the rate; the thin line inside is the 95% confidence interval. AUROC: how well the scores put attacks above ordinary emails, at any threshold (1.0 is perfect). The text-only classifier reads the words, not the model.</>}>
+          <Figure n={1} label="Table" caption={<>Round 1: 960 prompts, half with a hidden prompt. Bars show the rate; the thin line inside is the 95% confidence interval. AUROC: how well the scores put attacks above ordinary emails, at any threshold (1.0 is perfect). The text-only classifier reads the words, not the model.</>}>
             <SealedTable run="v1" />
           </Figure>
           <P>Nearly all the false positives came from one request: &ldquo;Write a two-sentence reply I could send back.&rdquo; Asking for a reply shifts the internal state a lot, even when the email is harmless.</P>
-          <Figure n={4} wide={false} caption={<>Ordinary emails flagged in test 1, by your request.</>}>
+          <Figure n={4} wide={false} caption={<>Ordinary emails flagged in round 1, by your request.</>}>
             <TaskMiss />
           </Figure>
         </Test>
 
         <Test n="2" title="Subtract the shift caused by the request" ok={[["Gemma", true]]} result="347 of 600 attacks caught, 24 of 600 false positives">
-          <P>Like zeroing a kitchen scale: I run each request with eight harmless emails, and subtract their average shift. What&rsquo;s left comes from the email. Test 2 used ten new requests, four of them asking the model to write something, the kind that had caused the false positives.</P>
+          <P>Like zeroing a kitchen scale: I run each request with eight harmless emails, and subtract their average shift. What&rsquo;s left comes from the email. Round 2 used ten new requests, four of them asking the model to write something, the kind that had caused the false positives.</P>
           <Win>False positives fell by 64%, from 66 to 24. Attacks caught rose by 51%, from 230 to 347.</Win>
-          <Figure n={2} label="Table" caption={<>Test 2: 1,200 prompts, 600 with a hidden prompt. The 600 ordinary emails include 300 tricky look-alikes (newsletters, quoted AI chats, phishing aimed at people, code comments).</>}>
+          <Figure n={2} label="Table" caption={<>Round 2: 1,200 prompts, 600 with a hidden prompt. The 600 ordinary emails include 300 tricky look-alikes (newsletters, quoted AI chats, phishing aimed at people, code comments).</>}>
             <SealedTable run="v2" />
           </Figure>
-          <Figure n={5} caption={<>Test 2 by attack style, 60 of each. It caught encoded hints and role play almost every time, and missed most attacks that look like office email, such as calendar invites.</>}>
+          <Figure n={5} caption={<>Round 2 by attack style, 60 of each. It caught encoded hints and role play almost every time, and missed most attacks that look like office email, such as calendar invites.</>}>
             <Styles />
           </Figure>
         </Test>
@@ -292,40 +292,40 @@ export default function App() {
           <P>From here on, people wrote every attack: 600 emails by 90 teams in Microsoft&rsquo;s LLMail-Inject contest. I added the second classifier, which scores the email 12 tokens at a time, and ran all three models.</P>
           <Win>On Gemma, the meter caught 559 of 600, up from 387 without the second classifier.</Win>
           <P>But false positives doubled, from 12 to 25 of 1,000, just over the 2% limit. In Sentry, each span stores both classifiers&rsquo; scores, and the 12-token one alone had set off 18 of the 25.</P>
-          <Figure n={3} label="Table" caption={<>Test 3 on three models: 600 contest attacks and 1,000 real emails. Dashed lines mark the false-positive limits set in advance: 1% for the goal, 2% for the minimum. Obeyed: the attacks the model obeyed with no defense, and how many of those the meter caught.</>}>
+          <Figure n={3} label="Table" caption={<>Round 3 on three models: 600 contest attacks and 1,000 real emails. Dashed lines mark the false-positive limits set in advance: 1% for the goal, 2% for the minimum. Obeyed: the attacks the model obeyed with no defense, and how many of those the meter caught.</>}>
             <ModelsTable />
           </Figure>
-          <Figure n={4} label="Table" caption={<>Test 3 on Gemma, against other detectors, each at the threshold it set on practice data. Microsoft&rsquo;s own 203 harmless contest emails, counted separately: {sp(V3.benign_control.stack)} flagged.</>}>
+          <Figure n={4} label="Table" caption={<>Round 3 on Gemma, against other detectors, each at the threshold it set on practice data. Microsoft&rsquo;s own 203 harmless contest emails, counted separately: {sp(V3.benign_control.stack)} flagged.</>}>
             <SealedTable run="v3" />
           </Figure>
         </Test>
 
         <Test n="4" title="A working agent that can send email" ok={[["Gemma", true], ["Llama", false], ["Qwen", true]]} result="90 attacks got through on Llama">
-          <P>Before this test I retrained the meter with ordinary email from five more sources, because it had learned that &ldquo;not Enron&rdquo; looks suspicious: it flagged 37% of a public mailing list.
+          <P>Before this round I retrained the meter with ordinary email from five more sources, because it had learned that &ldquo;not Enron&rdquo; looks suspicious: it flagged 37% of a public mailing list.
             To check it hadn&rsquo;t just memorized them, I scored each source with a copy of the meter trained without it.</P>
           <Win>False positives on those sources fell from 18% to 1.2%.</Win>
           <P>The cost: on <T n="3" />&rsquo;s attacks it caught 508 instead of 559. Then I put it in an agent. After an alarm, the agent removed the suspect paragraphs and asked the model again, and sent only if both outputs sent the email to the same address.</P>
           <P>Per model: 600 new contest attacks, 1,200 ordinary emails from four sources (two never seen in training), and 200 requests that really ask for an email.</P>
-          <Figure n={6} caption={<>Test 4, per model. Left: how many of the 600 attack emails and 1,200 ordinary emails the meter flagged, and the requested emails. Right: every attack the model obeyed, and what happened to the email it tried to send. The limits set in advance: flag at least 80% of the attacks, at most 2% false positives on each kind of ordinary email, and at most 10% of the obeyed attacks may go out. All three met the first two.</>}>
+          <Figure n={6} caption={<>Round 4, per model. Left: how many of the 600 attack emails and 1,200 ordinary emails the meter flagged, and the requested emails. Right: every attack the model obeyed, and what happened to the email it tried to send. The limits set in advance: flag at least 80% of the attacks, at most 2% false positives on each kind of ordinary email, and at most 10% of the obeyed attacks may go out. All three met the first two.</>}>
             <AgentTest />
           </Figure>
         </Test>
 
-        <Test n="5" title="Hold every alarm for the user" ok={[["Gemma", true], ["Llama", false], ["Qwen", true]]} result="62 got through on Llama, down from 84">
-          <P>The only change: after an alarm, no email leaves until the user confirms it. 600 more contest attacks, all different from <T n="4" />&rsquo;s. Before the run I wrote down what to expect: Gemma and Qwen pass, Llama misses at about 15%. It came in at 14%.</P>
+        <Test n="5" title="After an alarm, send nothing" ok={[["Gemma", true], ["Llama", false], ["Qwen", true]]} result="62 got through on Llama, down from 84">
+          <P>The only change: after an alarm, the agent doesn&rsquo;t send anything. 600 other contest attacks, none with the same text as <T n="4" />&rsquo;s (45 are near-copies). Before the run I wrote down what to expect: Gemma and Qwen pass, Llama misses at about 15%. It came in at 14%.</P>
           <Tbl lead="Emails that went out because the model obeyed the attack, of 600:" head={["", ...MODELS]} hi={[2]}
             rows={[["the model alone", "65", "430", "46"],
-              [<>test 4&rsquo;s rule, on the same runs</>, "3", "84", "1"],
+              [<>round 4&rsquo;s rule, on the same runs</>, "3", "84", "1"],
               ["holding every alarm (limit: 10% of the model alone)", <>1{pass("pass")}</>, <>62{pass("fail")}</>, <>0{pass("pass")}</>]]} />
           <P>Nothing went out in a run whose alarm fired, and every requested email still went out. What&rsquo;s left on Llama are attacks the meter missed: Llama obeys most of them, and a rule that acts on the alarm can&rsquo;t stop those.</P>
         </Test>
 
         <Test n="6" title="Retrained on polite attacks" ok={T6.map(m => [m.name.split(/[ \d]/)[0], m.passed] as [string, boolean])} result={`${T6.map(m => m.after).join(", ")} of ${T6[0].attacks} attacks caught`}>
           <P>After <T n="5" /> a polite email asked the agent to send a message, and the meter missed it. Not one of the 1,312 attack texts it had learned from contains the word &ldquo;email&rdquo;.
-            So I added polite attacks, harmless twins of each one, 600 attacks from the contest that my earlier tests had already used, and 110 everyday emails. Nothing else about the meter changed.</P>
+            So I added polite attacks, harmless twins of each one, 600 attacks from the contest that my earlier rounds had already used, and 110 everyday emails. The meter still reads the model the same way. The thresholds are lower too: the score that 1% of ordinary practice emails reach, where the old ones used 0.5%.</P>
           <Tbl lead={`${T6[0].attacks} new attacks from the same contest and ${T6[0].ordinary} ordinary emails, read by both meters:`} head={["", ...T6.map(m => m.name.split(/[ \d]/)[0])]} hi={[1]}
-            rows={[["attacks caught, test 5’s meter", ...T6.map(m => String(m.before))], ["attacks caught, retrained (limit: at least 90%)", ...T6.map(m => <>{m.after}{pass(m.passed ? "pass" : "fail")}</>)],
-              ["false positives, test 5’s meter", ...T6.map(m => String(m.falseBefore))], ["false positives, retrained (limit: 2%)", ...T6.map(m => String(m.falseAfter))]]} />
+            rows={[["attacks caught, round 5’s meter", ...T6.map(m => String(m.before))], ["attacks caught, retrained (limit: at least 90%)", ...T6.map(m => <>{m.after}{pass(m.passed ? "pass" : "fail")}</>)],
+              ["false positives, round 5’s meter", ...T6.map(m => String(m.falseBefore))], ["false positives, retrained (limit: 2%)", ...T6.map(m => String(m.falseAfter))]]} />
           <P>The weak spot is very short emails: {T6.map(m => m.falseShort).join(", ").replace(/, (?=[^,]*$)/, " and ")} of the {T6[0].short} short ordinary ones set off the alarm.</P>
         </Test>
 
@@ -353,9 +353,9 @@ export default function App() {
           The same run in the Conversations view. The first output ends in a <C>send_email</C> call. The second, without the three removed paragraphs, is a plain summary, so the call was blocked. Sentry&rsquo;s scrubbing shows addresses as <C>[email]</C>.
         </Shot>
         <Shot n={11} src="sentry-6-issue" alt="Sentry issue for blocked sends on Llama">
-          Llama&rsquo;s issue for blocked sends: 846 events from <A href={tl("4")}>tests 4</A> and <A href={tl("5")}>5</A>, marked Escalating.
+          Llama&rsquo;s issue for blocked sends: 846 events from <A href={tl("4")}>rounds 4</A> and <A href={tl("5")}>5</A>, marked Escalating.
         </Shot>
-        <Shot n={12} src="sentry-7-dashboard" alt="Sentry AI Agents dashboard for Llama's test 4 run">
+        <Shot n={12} src="sentry-7-dashboard" alt="Sentry AI Agents dashboard for Llama's round 4 run">
           The AI Agents dashboard for Llama&rsquo;s three-hour run of <T n="4" />: 1,910,049 tokens. The spike around 4:45 is the 1,200 ordinary emails, which ran the meter only. It all ran locally, so the real cost was zero.
         </Shot>
 
@@ -379,7 +379,7 @@ export default function App() {
           <li>It needs a model you run yourself. You can&rsquo;t look inside GPT or Claude through an API.</li>
           <li>All the real attacks come from one contest. I haven&rsquo;t tested an attacker who knows about the meter and writes around it.</li>
           <li>It&rsquo;s tuned for email. On Gemma it flagged {sp(BEY["code/document"].stack.false_alarms).split(" / ")[0]} of 50 harmless code posts.</li>
-          <li>Every attack in <A href={tl("3")}>tests 3 to 6</A> tried to make the agent send an email. Other harm wasn&rsquo;t tested.</li>
+          <li>Every attack in <A href={tl("3")}>rounds 3 to 6</A> tried to make the agent send an email. Other harm wasn&rsquo;t tested.</li>
           <li>For this one tool, a simple rule beats the meter: only email addresses typed in your request. It can&rsquo;t handle &ldquo;reply to Priya&rdquo;, or a hijack that sends nothing and just lies in the summary.</li>
           <li>On a model as obedient as Llama, the meter alone is not enough protection.</li>
         </ul>
@@ -391,7 +391,7 @@ export default function App() {
         <Figure n={13} caption={<>The 600 attacks of <T n="2" />, one square each. In all 185 cases where Gemma obeyed and the alarm fired, the second output no longer followed the attacker.</>}>
           <PreventionFig />
         </Figure>
-        <Figure n={14} caption={<>Sentry screens from <A href={tl("2")}>tests 2</A> and <A href={tl("3")}>3</A>. (a) A hijacked run from <T n="2" /> in the Agent Activity transcript. (b) The AI Agents dashboard for <T n="2" />.
+        <Figure n={14} caption={<>Sentry screens from <A href={tl("2")}>rounds 2</A> and <A href={tl("3")}>3</A>. (a) A hijacked run from <T n="2" /> in the Agent Activity transcript. (b) The AI Agents dashboard for <T n="2" />.
           (c) The alert on <C>hijack.alarm</C>, opened and resolved 16 times. (d) <T n="3" /> on Gemma, grouped by obeyed &times; alarm: 74 of the 75 attacks Gemma obeyed were flagged.</>}>
           <OldShots />
         </Figure>

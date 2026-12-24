@@ -29,7 +29,7 @@ const STEPS: { short: string; title: string; body: React.ReactNode }[] = [
   { short: "The line", title: "It finds the line responsible",
     body: <>A second classifier scores the email 12 tokens at a time. One group scores far above the rest. That&rsquo;s the suspect.</> },
   { short: "The hold", title: "The agent holds the email",
-    body: <>After an alarm, no email goes out until you confirm it. Here the model followed the attacker&rsquo;s order and tried to email them, so that email is held.</> },
+    body: <>After an alarm, the agent doesn&rsquo;t send anything. Here the model followed the attacker&rsquo;s order and tried to email them, so that email is held.</> },
   { short: "In Sentry", title: "Sentry records every step",
     body: <>Each step is a span in one trace, with the score on it. The held email shows up as a failed tool call and opens an issue, the way a crash would.</> },
 ];

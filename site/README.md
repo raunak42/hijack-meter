@@ -1,7 +1,7 @@
 # Hijack meter site
 
-The page at https://raunak42.github.io/hijack-meter/: the scroll explainer, a replay of real test 4 runs read back from
-Sentry, and the results of the five tests.
+The page at https://raunak42.github.io/hijack-meter/: the scroll explainer, a replay of real round 4 runs read back from
+Sentry, and the results of all six rounds.
 
 ```sh
 npm ci

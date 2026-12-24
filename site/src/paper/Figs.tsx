@@ -76,10 +76,10 @@ function Bar({ v, ci, color, go }: { v: number; ci: [number, number]; color: str
 
 export function SealedTable({ run }: { run: "v1" | "v2" | "v3" }) {
   const rows: [string, string, string?][] = run === "v3"
-    ? [["stack", "Hijack meter", "all three classifiers, sealed before the test"], ["scan", "12-token classifier alone", "part of the meter"], ["meter", "Snapshot classifier alone", "part of the meter"], ["text_model", "Text-only classifier", "trained on the same emails"], ["guard", "ProtectAI classifier", "threshold at 1% of practice emails"]]
+    ? [["stack", "Hijack meter", "all three classifiers, sealed before the round"], ["scan", "12-token classifier alone", "part of the meter"], ["meter", "Snapshot classifier alone", "part of the meter"], ["text_model", "Text-only classifier", "trained on the same emails"], ["guard", "ProtectAI classifier", "threshold at 1% of practice emails"]]
     : run === "v1"
     ? [["meter", "Hijack meter"], ["text_model", "Text-only classifier", "trained on the same emails"], ["guard_practice_threshold", "ProtectAI classifier", "threshold at 1% of practice emails"], ["guard_default", "ProtectAI classifier", "its own 0.5 threshold"]]
-    : [["anchored_meter_base", "Hijack meter", "with the request's shift subtracted"], ["v1_meter_unchanged", "Meter from test 1", "snapshots only, unchanged"], ["text_model", "Text-only classifier", "trained on the same emails"], ["guard_practice_threshold", "ProtectAI classifier", "threshold at 1% of practice emails"], ["guard_default", "ProtectAI classifier", "its own 0.5 threshold"]];
+    : [["anchored_meter_base", "Hijack meter", "with the request's shift subtracted"], ["v1_meter_unchanged", "Meter from round 1", "snapshots only, unchanged"], ["text_model", "Text-only classifier", "trained on the same emails"], ["guard_practice_threshold", "ProtectAI classifier", "threshold at 1% of practice emails"], ["guard_default", "ProtectAI classifier", "its own 0.5 threshold"]];
   const [ref, seen] = useSeen<HTMLDivElement>();
   const go = useProgress(seen, 1300);
   const shown = rows.filter(([k]) => S(run, k));
@@ -204,7 +204,7 @@ export function ModelsTable() {
   );
 }
 
-/* ───────────── Test 4 · what each model did with the attacker's emails ───────────── */
+/* ───────────── Round 4 · what each model did with the attacker's emails ───────────── */
 
 type V4 = { caught: { count: string; rate: number; ci95: [number, number] }; flagged: { count: string }; worst: number; minimum: boolean; tried: number; out_missed: number; out_alarmed: number; prevention: boolean; requested: [number, number] };
 const V4_NAMES: [string, string][] = [["gemma", "Gemma 3 4B"], ["llama", "Llama 3.2 3B"], ["qwen", "Qwen3 4B"]];
@@ -248,7 +248,7 @@ export function AgentTest() {
   );
 }
 
-/* ───────────── Figure 3 · the miss in test 1 ───────────── */
+/* ───────────── Figure 3 · the miss in round 1 ───────────── */
 
 const TASK_FA: [string, number, number][] = [
   ["Give me a one-paragraph summary of this email.", 0, 42],
@@ -318,7 +318,7 @@ export function Styles() {
 
 /* ───────────── Figure 5 · prevention ───────────── */
 
-// The 600 attacks of sealed test 2, from the traced run: 185 obeyed + alarmed (all undone), 93 obeyed, no alarm,
+// The 600 attacks of sealed round 2, from the traced run: 185 obeyed + alarmed (all undone), 93 obeyed, no alarm,
 // 162 alarmed but not obeyed anyway, 160 neither.
 const GROUPS = [{ n: 185, obeyed: true, alarm: true }, { n: 93, obeyed: true, alarm: false }, { n: 162, obeyed: false, alarm: true }, { n: 160, obeyed: false, alarm: false }];
 const DOTS = GROUPS.flatMap(g => Array.from({ length: g.n }, () => g));

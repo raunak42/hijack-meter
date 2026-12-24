@@ -92,7 +92,7 @@ def record(task, model, asked, read, write, ready=None):
                 "gen_ai.operation.name": "execute_tool", "gen_ai.tool.name": "send_email",
                 "gen_ai.tool.call.arguments": json.dumps(ready["calls"][i]) if ready else HIDDEN,
                 "hijack.tool_outcome": "held" if alarm else "not stopped",
-                "gen_ai.tool.call.result": "held: the alarm went off, waiting for the user to confirm" if alarm else "not stopped (the demo sends nothing)"},
+                "gen_ai.tool.call.result": "held: the alarm went off, so the email isn't sent" if alarm else "not stopped (the demo sends nothing)"},
                 root, ("held by the alarm" if alarm else "not stopped") + ("" if ready else "; address and text not recorded"))
             if alarm:
                 s.status = "error"  # a held email shows as a failed tool call, as in the test agent
