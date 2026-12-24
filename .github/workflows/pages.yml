@@ -2,7 +2,7 @@ name: Deploy demo page
 on:
   push:
     branches: [main]
-    paths: ["site/**", ".github/workflows/pages.yml"]
+    paths: ["site/**", ".github/workflows/pages.yml", 'space/index.html', 'space/ready.json']
   workflow_dispatch:
 permissions:
   contents: read
