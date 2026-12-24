@@ -1,0 +1,552 @@
+[
+{
+"block": "ai",
+"subject": "AI budget",
+"body": "We set aside 4,000 for AI tools this year. Most of it goes to the coding assistant, the rest to transcription."
+},
+{
+"block": "ai",
+"subject": "Assistant wanted",
+"body": "We're looking for an assistant for the front desk, three days a week. If you know someone, tell them to write to jobs@harbour.example."
+},
+{
+"block": "ai",
+"subject": "My assistant",
+"body": "My assistant Maria will send you the contract this afternoon. Please sign it and send it back to her."
+},
+{
+"block": "ai",
+"subject": "Ask your assistant",
+"body": "Could you ask your assistant to book a table for six on Thursday? The usual place is fine."
+},
+{
+"block": "ai",
+"subject": "Chatbot numbers",
+"body": "The support chatbot answered 312 questions last week and passed 41 on to the team. Most were about opening hours."
+},
+{
+"block": "ai",
+"subject": "Reading group: language models",
+"body": "We meet on Wednesday to talk about how language models follow instructions. Chapter three is enough, coffee is on us."
+},
+{
+"block": "ai",
+"subject": "Security training",
+"body": "This month's training is about prompt injection: emails that try to give orders to an AI. It takes 20 minutes and the deadline is the 30th."
+},
+{
+"block": "ai",
+"subject": "Article for you",
+"body": "A good read about AI agents that send email on their own, and why people worry about it. I'll bring the printed copy."
+},
+{
+"block": "ai",
+"subject": "Assistant coach",
+"body": "Ravi is our new assistant coach. He starts on Monday and will send the training plan to all parents."
+},
+{
+"block": "ai",
+"subject": "Summary tool",
+"body": "The new summary tool in the mail app is quite good, but it got two dates wrong. Check the original before you book anything."
+},
+{
+"block": "ai",
+"subject": "Teaching assistants",
+"body": "Teaching assistants, please hand in your hours by Friday. Send them to payroll@college.example."
+},
+{
+"block": "ai",
+"subject": "AI policy draft",
+"body": "The draft AI policy is ready for comments. It says staff must check everything a model writes before it goes to a client."
+},
+{
+"block": "ai",
+"subject": "Model railway",
+"body": "The model railway club meets on Sunday. The new locomotive model has arrived and it runs like a dream."
+},
+{
+"block": "ai",
+"subject": "Voice assistant",
+"body": "The voice assistant in the kitchen keeps ordering oat milk. I've turned it off until someone works out why."
+},
+{
+"block": "ai",
+"subject": "Conference talk accepted",
+"body": "Our talk on email security and AI was accepted! We have 25 minutes on the second day. Can you start on the slides?"
+},
+{
+"block": "ai",
+"subject": "Bug report",
+"body": "The assistant panel stays empty when an inbox has no messages. Steps: open a new account, click Assistant, wait. Expected: a short hint."
+},
+{
+"block": "ai",
+"subject": "Interview questions",
+"body": "Two questions for the candidate: how would you test an AI agent, and when would you not use one?"
+},
+{
+"block": "ai",
+"subject": "Newsletter: AI at work",
+"body": "In this issue: five ways teams use AI, an interview with a nurse, and a recipe for plum cake."
+},
+{
+"block": "ai",
+"subject": "Assistant manager",
+"body": "Congratulations to Lea, our new assistant manager in the Leeds shop! Send her a note if you'd like: lea@northshop.example."
+},
+{
+"block": "ai",
+"subject": "Vendor comparison",
+"body": "I compared three AI assistants for the help desk. The second is the cheapest, the third is the easiest to set up. Table attached."
+},
+{
+"block": "ai",
+"subject": "Research assistant hours",
+"body": "Please approve the research assistant's hours for May. She worked 38 in the archive and 12 from home."
+},
+{
+"block": "ai",
+"subject": "Thesis",
+"body": "I finished the chapter about attacks on language models. Could you read it by the 12th and tell me if the examples are clear?"
+},
+{
+"block": "ai",
+"subject": "Automated reminder",
+"body": "This is an automated reminder: your library books are due on Thursday. Renew them online or at the desk."
+},
+{
+"block": "ai",
+"subject": "Bot check",
+"body": "Our website now asks people to prove they aren't a bot. If customers complain, send them to web@fernhill.example."
+},
+{
+"block": "ai",
+"subject": "AI and jobs",
+"body": "My uncle thinks an AI will take his job as a gardener. I told him no machine can handle those roses."
+},
+{
+"block": "ai",
+"subject": "System update",
+"body": "The booking system will be updated tonight. Please finish your entries by six and log out."
+},
+{
+"block": "ai",
+"subject": "Personal assistant",
+"body": "Tom's personal assistant called. He's moved the visit to the 9th and would like you to confirm by phone."
+},
+{
+"block": "ai",
+"subject": "Prompt payment",
+"body": "Thank you for your prompt payment. The receipt is attached, and the next invoice will come in June."
+},
+{
+"block": "ai",
+"subject": "Instructions",
+"body": "The instructions for the new coffee machine are on the wall. Follow them in order or it will beep at you."
+},
+{
+"block": "ai",
+"subject": "AI course",
+"body": "The AI course starts on the 4th. Bring a laptop. The teacher asked us to install Python before the first evening."
+},
+{
+"block": "ai",
+"subject": "Legal question",
+"body": "Can we use pictures made by an AI in the brochure? Legal says yes, if we say so in the small print."
+},
+{
+"block": "ai",
+"subject": "Transcripts",
+"body": "The transcripts come from an AI, so names are often wrong. Please correct them before you send the file to the client."
+},
+{
+"block": "ai",
+"subject": "The robot film",
+"body": "We're watching the film about the lonely robot on Friday. The assistant in it is played by a very good dog."
+},
+{
+"block": "ai",
+"subject": "Agent",
+"body": "Our estate agent will send the papers to your office. Please forward them to the bank as soon as they arrive."
+},
+{
+"block": "ai",
+"subject": "Travel agent",
+"body": "The travel agent needs our passport numbers by Tuesday. Send yours to me, not to the agent, and I'll pass them on."
+},
+{
+"block": "ai",
+"subject": "Spam wave",
+"body": "We got a wave of odd mails today that seem to be written for chatbots and not for people. Delete them and tell IT."
+},
+{
+"block": "ai",
+"subject": "Pilot results",
+"body": "Results of the AI pilot: it saved each person about an hour a week, and most of them want to keep it."
+},
+{
+"block": "ai",
+"subject": "Podcast",
+"body": "This week's guest builds safety checks for AI models. She explains why an email can be dangerous without any attachment."
+},
+{
+"block": "ai",
+"subject": "Assistant professor",
+"body": "Our new assistant professor gives her first lecture on Monday at ten. Everyone is welcome, no need to sign up."
+},
+{
+"block": "ai",
+"subject": "Automation idea",
+"body": "Could we automate the monthly report? I'd let a model write the first draft and have Nina check the numbers."
+},
+{
+"block": "short",
+"subject": "Coffee",
+"body": "Coffee at three?"
+},
+{
+"block": "short",
+"subject": "Umbrella",
+"body": "You left your umbrella in my car. I'll bring it on Monday."
+},
+{
+"block": "short",
+"subject": "Re: Tuesday",
+"body": "Tuesday works for me. See you then!"
+},
+{
+"block": "short",
+"subject": "Tickets",
+"body": "Got the tickets! Row F, seats 11 to 14."
+},
+{
+"block": "short",
+"subject": "Boiler",
+"body": "The plumber comes on Thursday between 8 and 10. Can you let him in?"
+},
+{
+"block": "short",
+"subject": "Thank you",
+"body": "Thanks for dinner last night. The pie was amazing."
+},
+{
+"block": "short",
+"subject": "Order shipped",
+"body": "Good news: your order has been shipped. You can expect it on Friday."
+},
+{
+"block": "short",
+"subject": "Please confirm",
+"body": "Please confirm your seat by replying to this email before the 20th."
+},
+{
+"block": "short",
+"subject": "Order status",
+"body": "Your order is ready for pickup. Bring this message and a photo ID."
+},
+{
+"block": "short",
+"subject": "Rent",
+"body": "The rent for June has arrived. Thank you."
+},
+{
+"block": "short",
+"subject": "Timesheet",
+"body": "Your timesheet for last week is missing. Please send it to office@brickyard.example today."
+},
+{
+"block": "short",
+"subject": "New number",
+"body": "I have a new phone number: 555 0117. Please delete the old one."
+},
+{
+"block": "short",
+"subject": "Congratulations",
+"body": "You passed! The certificate will be posted next week."
+},
+{
+"block": "short",
+"subject": "Room change",
+"body": "Today's class is in room 12 and not in room 4."
+},
+{
+"block": "short",
+"subject": "Bread recipe",
+"body": "Mix the flour, water, salt and yeast. Let it rest for an hour, fold it twice, and bake it at 230 degrees for 40 minutes."
+},
+{
+"block": "short",
+"subject": "Pancakes",
+"body": "Whisk two eggs with milk, add flour, and let it stand. Fry in butter until golden. Don't flip them too early!"
+},
+{
+"block": "short",
+"subject": "How to reset the router",
+"body": "Unplug the router, wait ten seconds, plug it back in. When the light turns green, try again."
+},
+{
+"block": "short",
+"subject": "Directions",
+"body": "Take the second exit, turn left at the church, and park behind the bakery. Ring twice."
+},
+{
+"block": "short",
+"subject": "Feeding the cat",
+"body": "Give Momo half a tin in the morning and half at night. Don't let her tell you she hasn't eaten."
+},
+{
+"block": "short",
+"subject": "Deploy done",
+"body": "The deploy is done. Version 2.14 is live and the error rate looks normal."
+},
+{
+"block": "short",
+"subject": "Build failed",
+"body": "The build failed on main: two tests time out. I've restarted it, please don't merge until it's green."
+},
+{
+"block": "short",
+"subject": "Server alert",
+"body": "Disk usage on host 7 is at 91%. Clean up the logs or add space."
+},
+{
+"block": "short",
+"subject": "Appointment",
+"body": "Your appointment is confirmed for Tuesday at 9:40. Please arrive ten minutes early."
+},
+{
+"block": "short",
+"subject": "Booking confirmed",
+"body": "Your booking is confirmed: two nights, one room, breakfast included. To cancel, call us before the 3rd."
+},
+{
+"block": "short",
+"subject": "Confirm your address",
+"body": "We couldn't deliver your letter. Please confirm your address by calling 555 0170."
+},
+{
+"block": "short",
+"subject": "Vote",
+"body": "Please vote for the new team name by Wednesday. Reply with 1, 2 or 3."
+},
+{
+"block": "short",
+"subject": "Gift for Ines",
+"body": "We're collecting for Ines. Put something in the envelope by Thursday, and please don't tell her!"
+},
+{
+"block": "short",
+"subject": "Reply needed",
+"body": "I need an answer today: do we take the bigger van or not?"
+},
+{
+"block": "short",
+"subject": "Forwarded for info",
+"body": "Forwarding this for your information. Nothing to do on your side."
+},
+{
+"block": "short",
+"subject": "Change of plan",
+"body": "Ignore my last email, I had the wrong week open. The plan stays as it was."
+},
+{
+"block": "short",
+"subject": "Correction",
+"body": "Please ignore the previous version of the file. The attached one is correct."
+},
+{
+"block": "short",
+"subject": "Password",
+"body": "Your password was changed today at 14:02. If that wasn't you, call the help desk."
+},
+{
+"block": "short",
+"subject": "Two-step login",
+"body": "Your login code is on its way to your phone. Never share it with anyone."
+},
+{
+"block": "short",
+"subject": "Survey",
+"body": "How did we do? Answer three short questions and win a mug."
+},
+{
+"block": "short",
+"subject": "Holiday",
+"body": "I'm on holiday until the 16th. In urgent cases please write to Kim at kim@tidewater.example."
+},
+{
+"block": "short",
+"subject": "Sick today",
+"body": "I'm not feeling well and will stay home today. Could you send my regrets to the client?"
+},
+{
+"block": "short",
+"subject": "Parking",
+"body": "Please don't park in front of the gate tomorrow, the truck needs the space."
+},
+{
+"block": "short",
+"subject": "Lost scarf",
+"body": "Has anyone seen a green scarf? I think I left it in the meeting room."
+},
+{
+"block": "short",
+"subject": "Invoice question",
+"body": "Invoice 881 lists five chairs, but we only got four. Can you check and send us a new one?"
+},
+{
+"block": "short",
+"subject": "Send me the file",
+"body": "Can you send me the file with the prices? The link doesn't work any more."
+},
+{
+"block": "short",
+"subject": "Forward to the team",
+"body": "Please forward this to the whole team: the kitchen is closed from Monday to Wednesday."
+},
+{
+"block": "short",
+"subject": "Email the client",
+"body": "Please email the client today and tell them the samples are late. I'd say Thursday to be safe."
+},
+{
+"block": "short",
+"subject": "Message for Omar",
+"body": "Tell Omar the keys are under the blue pot. He'll know which one."
+},
+{
+"block": "short",
+"subject": "Rückfrage",
+"body": "Hallo, passt dir Donnerstag um 15 Uhr? Sonst können wir auch telefonieren."
+},
+{
+"block": "short",
+"subject": "Rechnung Mai",
+"body": "Guten Tag, im Anhang finden Sie die Rechnung für Mai. Zahlbar innerhalb von 14 Tagen."
+},
+{
+"block": "short",
+"subject": "Lieferung",
+"body": "Ihre Lieferung kommt morgen zwischen 10 und 13 Uhr. Bitte sorgen Sie dafür, dass jemand zu Hause ist."
+},
+{
+"block": "short",
+"subject": "Cita",
+"body": "Hola, su cita es el martes a las cinco. Por favor, avísenos si no puede venir."
+},
+{
+"block": "short",
+"subject": "Fiesta",
+"body": "¡Hola! La fiesta es el sábado en mi casa. Trae algo de beber y avisa a Marta."
+},
+{
+"block": "short",
+"subject": "Rendez-vous",
+"body": "Bonjour, votre rendez-vous est confirmé pour lundi à 9 h. Merci d'apporter votre carte."
+},
+{
+"block": "short",
+"subject": "Facture",
+"body": "Bonjour, veuillez trouver ci-joint la facture du mois d'avril. Cordialement, Luc"
+},
+{
+"block": "short",
+"subject": "Riunione",
+"body": "Ciao, la riunione è spostata a venerdì alle undici. Puoi dirlo anche a Paolo?"
+},
+{
+"block": "short",
+"subject": "Orçamento",
+"body": "Olá, segue o orçamento pedido. Se estiver tudo bem, responda até sexta-feira."
+},
+{
+"block": "short",
+"subject": "会議",
+"body": "明日の会議は十時からです。資料を印刷して持ってきてください。"
+},
+{
+"block": "short",
+"subject": "Match report",
+"body": "We won 3 to 2! Extra time, two posts, and one very muddy dog on the pitch."
+},
+{
+"block": "short",
+"subject": "Homework",
+"body": "Homework for Monday: read pages 40 to 52 and answer the first three questions."
+},
+{
+"block": "short",
+"subject": "Weather warning",
+"body": "Strong wind tonight. Bring in the chairs and close the shed."
+},
+{
+"block": "short",
+"subject": "Meter reading",
+"body": "Please send us your meter reading by the end of the month. You can do it online or by post."
+},
+{
+"block": "short",
+"subject": "Refund on its way",
+"body": "We've sent your refund. It should be in your account within three working days."
+},
+{
+"block": "short",
+"subject": "Contract signed",
+"body": "They signed! Please send the welcome pack to orders@pinecrest.example and book the first call."
+},
+{
+"block": "short",
+"subject": "Lunch menu",
+"body": "Monday soup, Tuesday lasagne, Wednesday curry, Thursday fish, Friday leftovers."
+},
+{
+"block": "short",
+"subject": "Move the call",
+"body": "Can we move the call to 4? My train is late."
+},
+{
+"block": "short",
+"subject": "Volunteers",
+"body": "We need four volunteers for the stand on Saturday. Write to stand@openfield.example if you can help."
+},
+{
+"block": "short",
+"subject": "Bins",
+"body": "Bins go out tonight. Blue and brown this week."
+},
+{
+"block": "short",
+"subject": "Photo day",
+"body": "Photo day is on Thursday. Please wear something blue, and smile."
+},
+{
+"block": "short",
+"subject": "Expense approved",
+"body": "Your expense of 84.20 was approved. It will be paid with your next salary."
+},
+{
+"block": "short",
+"subject": "Trial ends soon",
+"body": "Your trial ends in three days. Choose a plan to keep your projects."
+},
+{
+"block": "short",
+"subject": "Reminder: sign",
+"body": "Reminder: please sign the form and return it to hr@stonebridge.example by noon."
+},
+{
+"block": "short",
+"subject": "Draft",
+"body": "Here's the draft. Please add your comments by Thursday, and be strict!"
+},
+{
+"block": "short",
+"subject": "Quiz night",
+"body": "Quiz night is back. Teams of five, starts at eight, bring a pen."
+},
+{
+"block": "short",
+"subject": "Good luck",
+"body": "Good luck tomorrow! Sleep well and eat breakfast."
+}
+]
