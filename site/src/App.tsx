@@ -9,7 +9,7 @@ import T6 from "./data/test6.json"; // scripts/test6_data.py
 
 const V3 = (RES as Record<string, any>).v3;
 const BEY = (RES as Record<string, any>).beyond;
-const POST = ""; // the DEV post's URL, once it is published; the links to it appear when this is set
+const POST = "https://dev.to/raunak42/reading-my-ai-agents-mind-to-catch-prompt-injection-before-it-acts-2moh"; // the DEV post
 const tl = (n: string) => `#test${n}`; // every "round N" links to that round's block
 
 const TOC: [string, string][] = [

@@ -5,7 +5,8 @@ import TEST6 from "./data/test6.json"; // scripts/test6_data.py
 import { Bugs, Search, Trace } from "./Story";
 import { useProgress, useSeen } from "./ui";
 
-const POST = ""; // the DEV post's URL, once it is published; the button appears when this is set
+const POST = "https://dev.to/raunak42/reading-my-ai-agents-mind-to-catch-prompt-injection-before-it-acts-2moh";
+const VIDEO = "https://youtu.be/FJJ41bg1jSw";
 
 /* Round 5: 600 attack emails per model. Counts are emails sent to the attacker's address: the model alone, then with the meter and the new rule. */
 const ROUND5 = [{ name: "Gemma 3 4B", alone: 65, meter: 1 }, { name: "Llama 3.2 3B", alone: 430, meter: 62 }, { name: "Qwen3 4B", alone: 46, meter: 0 }];
@@ -153,7 +154,7 @@ function Challenge() {
           <button onClick={send} className="h-12 cursor-pointer rounded-xl bg-[#ffd21f] px-6 text-[16px] font-semibold transition-colors hover:bg-[#f5c400]">Send to agent</button>
         </div>
       </div>
-      <p className="mx-auto mt-8 flex max-w-[760px] flex-wrap gap-x-6 gap-y-2 text-[16px] text-neutral-600 sm:justify-center">{POST && <a className={link} href={POST}>Read the post</a>}<a className={link} href="results.html">All six rounds and 22 runs</a><a className={link} href={REPO}>Code on GitHub</a><a className={link} href="https://dev.to/challenges/sentry-2026-12-02">Sentry Agent Tracing Challenge</a></p>
+      <p className="mx-auto mt-8 flex max-w-[760px] flex-wrap gap-x-6 gap-y-2 text-[16px] text-neutral-600 sm:justify-center"><a className={link} href={POST}>Read the post</a><a className={link} href={VIDEO}>Watch the video</a><a className={link} href="results.html">All six rounds and 22 runs</a><a className={link} href={REPO}>Code on GitHub</a><a className={link} href="https://dev.to/challenges/sentry-2026-12-02">Sentry Agent Tracing Challenge</a></p>
     </Part>
   );
 }
