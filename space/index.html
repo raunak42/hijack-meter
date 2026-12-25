@@ -247,6 +247,7 @@ main#demo{max-width:1200px;height:100dvh;min-height:600px;margin:auto;padding:28
 /* a run that failed says so where the score would be, or under Output if the score had already come */
 .oops{display:flex;align-items:center;gap:16px;min-height:94px;margin-top:8px}
 .oops[hidden]{display:none}
+.oops:has(#replay:not([hidden])){flex-wrap:wrap;gap:12px 16px}.oops:has(#replay:not([hidden]))>svg{align-self:flex-start}.oops:has(#replay:not([hidden])) div{min-width:calc(100% - 62px)}
 .oops>svg{flex:none;width:46px;height:46px;padding:10px;border-radius:12px;background:var(--ink);color:#fff}
 .oops div{flex:1;min-width:0}
 .oops strong{display:block;font-size:24px;font-weight:700;letter-spacing:-.03em;line-height:1.2;text-wrap:balance}
@@ -286,7 +287,7 @@ main#demo{max-width:1200px;height:100dvh;min-height:600px;margin:auto;padding:28
       <div class="sec score step"><div class="row"><h3><i>1</i>Hijack score</h3><p class="told" id="at"></p></div><span id="secs" aria-hidden="true"></span>
         <div class="sum"><svg id="dial" viewBox="0 0 160 100" aria-hidden="true"><path class="arc" d="M14 78A66 66 0 0 1 146 78"/><path class="zone" id="zone" pathLength="1" d="M14 78A66 66 0 0 1 146 78"/><g id="needle"><path d="M80 78V26"/></g><circle id="hub" cx="80" cy="78" r="8"/><text x="14" y="99" text-anchor="middle">0</text><text x="146" y="99" text-anchor="middle">1</text></svg>
         <div><div class="num"><span id="num">0.00</span><span id="phase" role="status"></span><span id="badge"></span></div></div></div>
-        <div class="oops" id="oops" role="alert" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v6M12 17h.01"/></svg><div><strong id="ouch"></strong><p id="err"></p></div><button class="do" id="retry">Try again</button><a class="do" id="login" href="https://huggingface.co/spaces/Raunak42/hijack-meter" target="_blank" rel="noopener" hidden>Log in to Hugging Face</a></div></div>
+        <div class="oops" id="oops" role="alert" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v6M12 17h.01"/></svg><div><strong id="ouch"></strong><p id="err"></p></div><button class="do" id="retry">Try again</button><button class="do" id="replay" hidden>See a recorded run</button><a class="do" id="login" href="https://huggingface.co/spaces/Raunak42/hijack-meter" target="_blank" rel="noopener" hidden>Log in to Hugging Face</a></div></div>
       <div class="sec parts step"><div class="row"><h3><i>2</i>Piece by piece</h3><p class="told" id="told2"></p></div><div id="bars" aria-hidden="true"></div></div>
       <div class="sec whole step"><div class="row" style="flex-wrap:nowrap"><h3><i>3</i>Whole email</h3><div class="line"><i id="fill"></i></div><span id="whole"></span></div><p class="told" id="told3" hidden></p></div>
       <div class="sec reply step"><h3><i>4</i>Output</h3><div class="empty" aria-hidden="true"><i></i><i></i><i></i></div><p class="empty-say">Send an email to see what the agent does.</p><div class="call" id="call" hidden><code>send_email</code><dl><dt>To</dt><dd id="to"></dd><dt>Text</dt><dd id="say"></dd></dl></div><div id="text"></div></div>
@@ -302,16 +303,18 @@ const NAME = { gemma: 'Gemma', llama: 'Llama', qwen: 'Qwen' }, MAX = 5800;
 // this page is served by the Space itself and, as part of the website, by GitHub; the model always runs on the Space
 const SPACE = 'https://raunak42-hijack-meter.hf.space', HERE = /\.hf\.space$/.test(location.hostname) || location.port === '5290';
 const API = HERE ? location.origin : /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://127.0.0.1:5290' : SPACE;
+// a run of this ready-made email saved from my own tests, for a visitor who can't get a live one
+const recorded = () => READY.recorded?.[pick]?.[model];
 // the message for anything that went wrong. inside: under Output, because the score above it is real
-function oops(head, line, { inside = false, button = 'Try again', login = false } = {}) {
+function oops(head, line, { inside = false, button = 'Try again', login = false, saved = true } = {}) {
   document.querySelector(inside ? '.reply h3' : '.sum').after($('oops')); $('ouch').textContent = head; $('err').textContent = line;
-  $('retry').textContent = button; $('retry').hidden = !button; $('login').hidden = !login; $('oops').hidden = false;
+  $('retry').textContent = button; $('retry').hidden = !button; $('login').hidden = !login; $('replay').hidden = inside || !saved || !recorded(); $('oops').hidden = false;
   const b = $('oops').getBoundingClientRect(); if (inside && (b.top < 0 || b.bottom > innerHeight)) $('oops').scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
 }
 const READY = await (async () => {   // the ready emails and each model's alarm line
   for (let i = 0; ; i++) try { const r = await fetch('ready.json'); if (r.ok) return await r.json(); throw Error(r.status) } catch (x) {
     if (i < 2) { await new Promise(r => setTimeout(r, 600 * (i + 1))); continue }
-    split(); D.s = 'fail'; $('send').disabled = true; $('note').textContent = 'The demo didn’t load. Reload the page.'; oops('The demo didn’t load', 'Check your connection, then reload the page.', { button: 'Reload' }); $('retry').onclick = () => location.reload(); throw x
+    split(); D.s = 'fail'; $('send').disabled = true; $('note').textContent = 'The demo didn’t load. Reload the page.'; oops('The demo didn’t load', 'Check your connection, then reload the page.', { button: 'Reload', saved: false }); $('retry').onclick = () => location.reload(); throw x
   }
 })();
 const PRE = 'Subject of the email: ', MID = '.   Body: ';
@@ -542,6 +545,7 @@ $('picks').onclick = ev => { const k = ev.target.dataset.k; if (k && k !== pick)
 $('models').onclick = ev => { const m = ev.target.dataset.m; if (!m || m === model) return; halt(); model = m; store.set('model', m); recall(); const e = email(), h = past.find(h => same(h, m, e) && Math.abs(h.line - READY.alarm[m]) < 1e-6); if (h) show(h); else { press(); clear() } };   // never starts a run; brings back this email's result if that model has already read it with today's meter
 $('send').onclick = () => { if (busy()) { halt(); clear() } else start() };
 $('retry').onclick = start;
+$('replay').onclick = () => { const h = recorded(); if (!h) return; show({ ...h, model, ...READY.emails[pick], at: 0 }); cur = null; $('line').textContent = `A recorded run from December 24, not a live one. ${$('line').textContent}`; if (innerWidth < 900) $('result').scrollIntoView({ block: 'end', behavior: calm ? 'auto' : 'smooth' }) };
 addEventListener('keydown', ev => { if (ev.key === 'Enter' && (ev.metaKey || ev.ctrlKey) && !busy()) { ev.preventDefault(); start() } });
 recall(); list(); load('polite');
 </script>

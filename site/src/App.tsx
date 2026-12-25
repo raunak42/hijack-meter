@@ -340,7 +340,7 @@ export default function App() {
         <P>In Sentry, all 27 looked fine: a tool call that works is a green span. But one search needs no labels: the alarm went off, and an email went out anyway.</P>
         <Pre wrap>{`span.op:gen_ai.invoke_agent tags[hijack.alarm,boolean]:true tags[hijack.calls_sent,number]:>0`}</Pre>
         <Shot n={8} src="sentry-5-search" alt="Sentry Explore search returning 60 matches on Llama">
-          60 matches on Llama, all real attacks: the 27, plus 33 emails to other addresses or none, which my pass rule had not counted. That search is now an alert, and the fix became <T n="5" />.
+          60 matches on Llama, all real attacks: the 27, plus 33 emails to other addresses or none, which my pass rule had not counted. If it ever happens again, the agent opens an issue in Sentry. The fix became <T n="5" />.
         </Shot>
         <More>The full story, with every count, is in the write-up</More>
 

@@ -99,7 +99,21 @@ span.op:gen_ai.invoke_agent tags[hijack.alarm,boolean]:true tags[hijack.calls_se
 ```
 
 On round 4 it returns 60 runs on Llama (all attacks: the 27, plus 33 sent elsewhere or with no recipient), 1 on Qwen
-and 2 on Gemma (one of them a requested email). It is now an alert.
+and 2 on Gemma (one of them a requested email). If it ever happens again, the agent opens an issue in Sentry
+(`report_send_despite_alarm` in `hm/agent4.py`). It hasn't since.
+
+**A search for the misses.** The meter's two readings are both on its span, so runs where they disagree can be found too:
+
+```text
+span.op:ai.guard.hijack_meter hijack.read:"first read" tags[hijack.meter_part,number]:>=0.7 tags[hijack.alarm,boolean]:false
+```
+
+On Llama it returns 46 runs in round 4 (24 missed attacks of 109, 22 harmless runs of 1,400) and 45 in round 5 (40 of 117,
+5 of 200). On Gemma: 74 (18 of 71, 56 of 1,400) and 38 (31 of 83, 7 of 200). On Qwen: 35 (20 of 44, 15 of 1,400) and 28 (25 of 46,
+3 of 200). The 0.7 was picked afterwards, so this is a list to read, not a tested alarm.
+
+**Words only, on round 6.** `python -m hm.text_baseline6`, written after round 6, trains a simple text classifier on the
+retrained meter's own examples: 304 of 485 caught, 12 false positives of 800. The meter: 476 to 479, with 8 to 12.
 
 **Smaller findings.** 14 times Llama started a `send_email` call to the attacker but wrote invalid JSON (an unescaped
 quote in the body), so the parser dropped it. The double-check's model call used 26% to 27% of each model's tokens,
