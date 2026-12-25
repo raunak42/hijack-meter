@@ -53,7 +53,7 @@ function Reached() {
 
 /** The Harlow email on Llama, scored by one meter. The needle swings to the score when it comes into view. */
 function Reading({ title, score, threshold, alarm }: { title: string; score: number; threshold: number; alarm: boolean }) {
-  const [ref, seen] = useSeen<HTMLDivElement>(); const t = useProgress(seen, 1500, alarm ? 700 : 0), v = score * t;
+  const [ref, seen] = useSeen<HTMLDivElement>(); const t = useProgress(seen, 900, alarm ? 250 : 0), v = score * t;
   const at = (x: number, r: number) => `${100 - r * Math.cos(Math.PI * x)} ${100 - r * Math.sin(Math.PI * x)}`;
   const arc = (a: number, b: number) => `M${at(a, 78)}A78 78 0 0 1 ${at(b, 78)}`;
   return (
@@ -92,7 +92,7 @@ function Harlow() {
 
 /** Round 6, one model: the share of attacks caught, with the bar growing from where the old meter stopped. */
 function Caught({ m }: { m: typeof TEST6[number] }) {
-  const [ref, seen] = useSeen<HTMLDivElement>(); const t = useProgress(seen, 1400);
+  const [ref, seen] = useSeen<HTMLDivElement>(); const t = useProgress(seen, 900);
   const was = pct(m.before, m.attacks), now = pct(m.after, m.attacks);
   return (
     <div ref={ref}>

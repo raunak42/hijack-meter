@@ -137,7 +137,7 @@ export function Trace() {
 /** Round 4's 600 attack runs on Llama, one square each, in order. The search lights up the 60 it finds. */
 export function Search() {
   const [ref, seen] = useSeen<HTMLDivElement>(); const [on, setOn] = useState(false), touched = useRef(false);
-  useEffect(() => { if (!seen) return; const t = setTimeout(() => !touched.current && setOn(true), 1800); return () => clearTimeout(t); }, [seen]);
+  useEffect(() => { if (!seen) return; const t = setTimeout(() => !touched.current && setOn(true), 200); return () => clearTimeout(t); }, [seen]);
   const go = () => { touched.current = true; setOn(o => !o); };
   const chip = (a: string, op: string, b: string) => <span className={`rounded-lg bg-[#f1f1f1] px-2.5 py-1.5 text-[13px] leading-snug ${MONO}`}>{a} <span className="text-neutral-500">{op}</span> <b className="font-semibold">{b}</b></span>;
   const key = (c: string, n: number, t: string) => <li className="flex items-baseline gap-2.5 text-[16px] leading-snug"><i className="h-3.5 w-3.5 shrink-0 translate-y-0.5 rounded-[4px]" style={{ background: c }} /><span><b className="font-semibold">{n}</b> {t}</span></li>;
@@ -149,9 +149,9 @@ export function Search() {
       </div>
       <div className="p-4 sm:p-5">
         <div className="grid grid-cols-[repeat(25,minmax(0,1fr))] gap-[3px] sm:grid-cols-[repeat(50,minmax(0,1fr))] sm:gap-1" role="img" aria-label="600 attack runs on Llama, one square each. The search matches 60 of them.">
-          {[...story.grid].map((c, k) => <i key={k} className="aspect-square rounded-[3px] transition-[background-color,transform] duration-300 sm:rounded-[4px]" style={{ background: on ? (c === "1" ? RED : c === "2" ? "#f39a26" : "#ececec") : "#c9c9c9", transform: on && c !== "0" ? "scale(1.12)" : undefined, transitionDelay: on ? `${(k % 50) * 12}ms` : "0ms" }} />)}
+          {[...story.grid].map((c, k) => <i key={k} className="aspect-square rounded-[3px] transition-[background-color,transform] duration-300 sm:rounded-[4px]" style={{ background: on ? (c === "1" ? RED : c === "2" ? "#f39a26" : "#ececec") : "#c9c9c9", transform: on && c !== "0" ? "scale(1.12)" : undefined, transitionDelay: on ? `${(k % 50) * 6}ms` : "0ms" }} />)}
         </div>
-        <div className="mt-5 min-h-[104px] sm:min-h-[56px]" role="status">
+        <div className="mt-5 min-h-[104px] sm:min-h-[28px]" role="status">
           {on ? <div className="explain-fade flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-8"><b className="text-[28px] font-bold leading-none tracking-[-0.03em]">60 of 600 runs</b>
             <ul className="flex flex-col gap-2 sm:flex-row sm:gap-7">{key(RED, 27, "sent the email to the attacker")}{key("#f39a26", 33, "sent it somewhere else, or with no address")}</ul></div>
             : <p className="text-[16px] text-neutral-600">600 attack emails, one Llama run each. Which ones got an email out after the alarm?</p>}
