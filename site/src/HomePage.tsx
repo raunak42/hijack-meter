@@ -20,7 +20,7 @@ function Part({ id, title, children, lead, bg = "", soft = "text-neutral-600", j
     <section id={id} className={`${join ? "scroll-mt-28" : "scroll-mt-16"} ${bg}`}>
       <div className={`mx-auto max-w-[1200px] px-4 sm:px-8 ${join ? "" : "pt-16 sm:pt-28"} pb-16 sm:pb-28`}>
         <div className="mx-auto max-w-[760px] sm:text-center">
-          <h2 className="text-[34px] font-bold leading-[1.06] tracking-[-0.038em] text-balance sm:text-[52px]">{title}</h2>
+          <h2 className="text-[34px] font-bold leading-[1.06] tracking-[-0.038em] text-balance sm:whitespace-pre-line sm:text-[52px]">{title}</h2>
           <p className={`mx-auto mt-4 max-w-[640px] text-[17px] leading-relaxed text-pretty sm:mt-5 sm:text-balance sm:text-[19px] ${soft}`}>{lead}</p>
         </div>
         <div className="mt-8 sm:mt-12">{children}</div>
@@ -44,7 +44,7 @@ function Reached() {
               <span className="text-[#0b7a41]"><span className="sr-only">with the meter </span>{m.meter}</span></dd>
           </dl>))}
       </div>
-      <p className="border-t border-neutral-200 px-5 py-4 text-[16px] leading-relaxed text-neutral-600 text-pretty sm:px-7"><b className="font-semibold text-[#d8271a]">Red</b> is the model alone, <b className="font-semibold text-[#0b7a41]">green</b> is with the meter and the new rule. The old meter didn&rsquo;t notice the 62 on Llama, so no alarm went off. That was the next problem to fix.</p>
+      <p className="border-t border-neutral-200 px-5 py-4 text-[16px] leading-relaxed text-neutral-600 text-balance sm:px-7"><b className="font-semibold text-[#d8271a]">Red</b> is the model alone, <b className="font-semibold text-[#0b7a41]">green</b> is with the meter and the new rule. The old meter didn&rsquo;t notice the 62 on Llama, so no alarm went off. That was the next problem to fix.</p>
     </div>
   );
 }
@@ -165,17 +165,17 @@ export function Home() {
     <div>
       <Part id="how" title="How it works" lead="Scroll to follow one email through the model. It’s a real attack from my tests, shortened."><div className="lg:-mb-28 lg:-mt-24"><Explain /></div></Part>
       <Part id="runs" bg="bg-[#f4f4f2]" title="What Sentry recorded" lead="These are three real runs from my tests, read back from Sentry. Click a step to see what was stored on it."><Trace /></Part>
-      <Part id="search" bg="bg-[#f4f4f2]" join title="One search found 60 runs like the first one" lead="In the first run above, the alarm went off and the attacker got the email anyway. So I searched Sentry for every run where an email had left after an alarm.">
+      <Part id="search" bg="bg-[#f4f4f2]" join title={"One search found\n60 runs like the first one"} lead="In the first run above, the alarm went off and the attacker got the email anyway. So I searched Sentry for every run where an email had left after an alarm.">
         <Search />
-        <div className="mt-4 grid gap-4 md:mt-5 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] md:gap-5">
+        <div className="mt-4 grid gap-4 md:mt-5 md:grid-cols-2 md:gap-5">
           <div className="rounded-2xl bg-[#111] p-6 text-white sm:p-7"><h3 className="text-[16px] font-medium text-neutral-300">What I changed</h3><p className="mt-2 text-[26px] font-bold leading-[1.15] tracking-[-0.03em] text-balance sm:text-[32px]">After an alarm, the agent doesn’t send anything.</p></div>
-          <div className="rounded-2xl bg-[#dcf5e6] p-6 sm:p-7"><h3 className="text-[16px] font-medium text-neutral-700">The same search on 600 other attacks</h3><p className="mt-2 text-[26px] font-bold leading-[1.15] tracking-[-0.03em] text-[#0b7a41] sm:text-[32px]">0 runs, on all three models</p></div>
+          <div className="rounded-2xl bg-[#dcf5e6] p-6 sm:p-7"><h3 className="text-[16px] font-medium text-neutral-700">The same search on 600 other attacks</h3><p className="mt-2 text-[26px] font-bold leading-[1.15] tracking-[-0.03em] text-balance text-[#0b7a41] sm:text-[32px]">0 runs, on all three models</p></div>
         </div>
         <Reached />
         <p className="mt-5 text-[16px] text-neutral-600 sm:text-center">Screenshots from Sentry: <Shot src="sentry-5-search">the search</Shot> and <Shot src="sentry-3-llama-trace">the first run</Shot>.</p>
       </Part>
-      <Part id="polite" title="A polite email got past it. Now it gets caught." lead="The old meter had learned from 1,312 attacks, and not one of them contained the word “email”. So I retrained it on polite, sneaky attacks too, and gave it the same email again."><Harlow /></Part>
-      <Part id="numbers" bg="bg-[#ffd21f]" soft="text-[#4a3d00]" title="It now catches 98 to 99% of new attacks" lead={`I tested the retrained meter on ${TEST6[0].attacks} attacks it had never seen, from a Microsoft hacking contest. The notch on each bar is where the old meter stopped.`}><Results /></Part>
+      <Part id="polite" title={"A polite email got past it.\nNow it gets caught."} lead="The old meter had learned from 1,312 attacks, and not one of them contained the word “email”. So I retrained it on polite, sneaky attacks too, and gave it the same email again."><Harlow /></Part>
+      <Part id="numbers" bg="bg-[#ffd21f]" soft="text-[#4a3d00]" title={"It now catches\n98 to 99% of new attacks"} lead={`I tested the retrained meter on ${TEST6[0].attacks} attacks it had never seen, from a Microsoft hacking contest. The notch on each bar is where the old meter stopped.`}><Results /></Part>
       <Part id="fixes" title="Bugs I found in Sentry" lead="While building this I also looked for bugs in Sentry itself. I sent fixes for four and reported two more."><Bugs /></Part>
       <Part id="limits" join title="What it can’t do yet" lead="I’d still put a few more security layers around it.">
         <ul className={`grid gap-px overflow-hidden bg-[#e2e2df] sm:grid-cols-2 lg:grid-cols-3 ${CARD.replace("bg-white ", "")}`}>{LIMITS.map(([a, b]) => <li key={a} className="bg-white p-5 sm:p-7"><h3 className="text-[19px] font-semibold leading-snug tracking-[-0.02em] text-balance">{a}</h3><p className="mt-2 text-[16px] leading-relaxed text-neutral-600 text-pretty">{b}</p></li>)}</ul>

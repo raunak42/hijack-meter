@@ -66,7 +66,7 @@
         addEventListener('scroll', mark, { passive: true }); mark();
       });
       // on a wide screen, sending an email brings both cards fully into view, so the score and the result are visible
-      document.querySelector('#demo .go').addEventListener('click', () => { if (innerWidth >= 900) document.querySelector('#demo .cols').scrollIntoView({ block: 'center' }); });
+      document.querySelector('#demo .go').addEventListener('click', () => { if (innerWidth >= 900) document.querySelector('#demo').scrollIntoView(); });
     </script>
     <script type="module" src="/src/index.tsx"></script>
   </body>

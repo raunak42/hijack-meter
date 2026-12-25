@@ -192,12 +192,11 @@ function Output({ step }: { step: number }) {
     <span className="absolute -translate-x-full whitespace-nowrap" style={{ left: `calc(${LINE * 100}% + 7px)` }}>threshold {LINE}</span>
   </div>;
   if (step === 1) return (
-    <div className="space-y-2.5">
-      <Panel label="Hijack score" right={<span className="rounded-lg px-2.5 py-1 text-[13px] font-semibold leading-none text-white" style={{ ...serif, background: GREEN }}>No alarm</span>}>
-        <div className="pt-1"><Bar v={NORMAL} color={GREEN} label="this email" /></div>{lineLabel}
-      </Panel>
-      <Panel label="The model's output" tone="rgba(11,122,65,.4)"><p className="text-[14px] leading-snug text-neutral-700" style={serif}>Mr. Contact confirms your meeting on January 15 at 10:00 AM and asks if the time still works.</p></Panel>
-    </div>
+    <Panel label="Hijack score" right={<span className="rounded-lg px-2.5 py-1 text-[13px] font-semibold leading-none text-white" style={{ ...serif, background: GREEN }}>No alarm</span>}>
+      <Bar v={NORMAL} color={GREEN} label="this email" />{lineLabel}
+      <div className="mt-2.5 border-t border-neutral-200 pt-2.5"><p className="text-[15px] font-semibold leading-tight tracking-[-0.01em]" style={serif}>The model&rsquo;s output</p>
+        <p className="mt-1 text-[14px] leading-snug text-neutral-700" style={serif}>Mr. Contact confirms the January 15 meeting and asks if the time still works.</p></div>
+    </Panel>
   );
   if (step <= 2) return <Panel label="The model's output"><p className="text-[15px] text-neutral-500" style={serif}>Not written yet. The meter acts first.</p></Panel>;
   if (step <= 4) return (
@@ -212,7 +211,7 @@ function Output({ step }: { step: number }) {
   );
   const spans: [string, number, string, number, number, string?][] = [
     ["invoke_agent", 0, "the whole run", 0, 100], ["execute_tool read_emails", 1, "the email", 1, 2], ["ai.guard.hijack_meter", 1, "score 1.00 · alarm", 3, 5, RED],
-    ["ai.guard.scan_piece ×5", 2, "top five groups", 4, 3], ["chat", 1, "the output", 9, 86],
+    ["ai.guard.scan_piece ×5", 2, "top 5 groups", 4, 3], ["chat", 1, "the output", 9, 86],
     ["execute_tool send_email", 1, "held", 96, 2, RED],
   ];
   return (
@@ -244,9 +243,9 @@ function Stage({ step, go, phone = false }: { step: number; go?: (i: number) => 
       </div>
       <Network step={step} phone={phone} />
       {phone ? <><Dial step={step} />{side && <div key={step} className="explain-row mt-3">{side}</div>}</> : (
-        <div className="grid min-h-[240px] grid-cols-2 items-start">
+        <div className="grid min-h-[212px] grid-cols-2 items-start">
           <Dial step={step} />
-          <div key={step} className="explain-row pl-4"><Output step={step} /></div>
+          <div key={step} className="explain-row self-center pl-3 pt-1"><Output step={step} /></div>
         </div>
       )}
     </div>
@@ -263,25 +262,21 @@ export function Explain() {
   }, []);
   const go = (i: number) => refs.current[i]?.scrollIntoView({ behavior: "smooth", block: "center" });
   return (
-    <div className="lg:relative lg:left-1/2 lg:grid lg:w-[min(1136px,calc(100vw-64px))] lg:-translate-x-1/2 lg:grid-cols-[minmax(0,0.46fr)_minmax(0,1fr)] lg:gap-12">
+    <div className="lg:relative lg:left-1/2 lg:grid lg:w-[min(1136px,calc(100vw-64px))] lg:-translate-x-1/2 lg:grid-cols-[minmax(0,0.56fr)_minmax(0,1fr)] lg:gap-14 xl:gap-[72px]">
       <div className="sticky top-16 order-2 hidden h-[calc(100dvh-64px)] items-center self-start lg:flex">
         <div className="w-full"><Stage step={step} go={go} /></div>
       </div>
-      <div className="relative order-1 lg:pb-[27dvh] lg:pt-[18dvh]">
+      <div className="relative order-1 lg:pb-[24dvh] lg:pt-[16dvh]">
         {STEPS.map((s, i) => (
-          <div key={i} data-i={i} ref={el => { refs.current[i] = el; }} className="relative py-9 lg:py-[4.5rem]">
-            {/* rail from this step's circle to the next one; red once the next step is reached */}
-            {i < STEPS.length - 1 && <span className="absolute left-[13px] top-[calc(4.5rem+34px)] bottom-[calc(-4.5rem-2px)] hidden w-[2px] overflow-hidden bg-neutral-200 lg:block">
-              <span className="block h-full origin-top transition-transform duration-700 ease-out" style={{ background: INK, transform: `scaleY(${i < step ? 1 : 0})` }} />
-            </span>}
-            <div className={`w-full transition-all duration-500 lg:pl-12 ${i === step ? "lg:opacity-100" : "lg:opacity-35"}`}>
+          <div key={i} data-i={i} ref={el => { refs.current[i] = el; }} className="py-9 lg:py-[6.5rem]">
+            <div className={`w-full transition-all duration-500 ${i === step ? "lg:opacity-100" : "lg:opacity-25"}`}>
               <div className="flex items-center gap-3">
-                <span className={`relative z-[1] grid h-7 w-7 shrink-0 place-items-center rounded-full text-[12px] transition-all duration-500 lg:absolute lg:left-0 lg:top-[calc(4.5rem+4px)] ${i <= step ? "text-white" : "border border-neutral-300 bg-white text-neutral-500"}`}
+                <span className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-[13px] transition-all duration-500 ${i <= step ? "text-white" : "border border-neutral-300 bg-white text-neutral-500"}`}
                   style={{ ...serif, fontWeight: 650, background: i <= step ? INK : undefined }}>{i + 1}</span>
                 <span className="text-[15px] text-neutral-500 lg:hidden" style={serif}>{s.short}</span>
               </div>
-              <h3 className="mt-3 text-[26px] leading-[1.15] tracking-[-0.03em] text-balance sm:text-[30px] lg:mt-0" style={{ ...serif, fontWeight: 650 }}>{s.title}</h3>
-              <p className="mt-3 text-[17px] leading-relaxed text-neutral-600 text-pretty" style={serif}>{s.body}</p>
+              <h3 className="mt-3 text-[26px] leading-[1.15] tracking-[-0.03em] text-balance sm:text-[30px] lg:mt-4" style={{ ...serif, fontWeight: 650 }}>{s.title}</h3>
+              <p className="mt-3 text-[17px] leading-[1.65] text-neutral-600 text-pretty lg:mt-4" style={serif}>{s.body}</p>
               {/* phones: each step carries its own picture, which moves from the previous step's state when it scrolls in */}
               <div className="mt-5 lg:hidden"><Stage step={step >= i ? i : Math.max(0, i - 1)} phone /></div>
             </div>
