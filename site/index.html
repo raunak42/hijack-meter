@@ -26,16 +26,15 @@
       .bar-top nav a{padding:9px 14px;border-radius:10px;font-size:15px;font-weight:500;color:#555;white-space:nowrap;transition:background .15s,color .15s}
       .bar-top nav a:hover,.bar-top nav a[aria-current]{background:#f1f1f1;color:#111}
       a:focus-visible,button:focus-visible{outline:3px solid #111;outline-offset:2px}
-      .hero{padding-block:56px 36px}
-      .hero h1{font-size:clamp(38px,5vw,64px);font-weight:700;line-height:1.02;letter-spacing:-.04em;text-wrap:balance}
-      .hero p{max-width:620px;margin-top:20px;font-size:18px;line-height:1.6;color:#555;text-wrap:pretty}
+      .hero{padding-block:72px 44px;text-align:center}
+      .hero h1{max-width:900px;margin-inline:auto;font-size:clamp(38px,5.6vw,76px);font-weight:700;line-height:1.02;letter-spacing:-.04em;text-wrap:balance}
+      .hero p{max-width:700px;margin:24px auto 0;font-size:19px;line-height:1.55;color:#555;text-wrap:balance}
       .hero b{font-weight:600;color:#111}
-      @media(min-width:1000px){.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:56px;align-items:end}.hero p{margin:0 0 6px}}
       main#demo{scroll-margin-top:52px}
-      main#demo .title{font-size:30px;font-weight:700;line-height:1.2;letter-spacing:-.032em}
-      @media(min-width:900px){main#demo{height:auto;min-height:0}main#demo .cols{flex:none;height:clamp(500px,calc(100dvh - 150px),700px)}}
-      @media(max-width:899px){.bar-top,.hero{padding-inline:16px}.hero{padding-block:28px 12px}.hero p{font-size:17px;margin-top:16px}.bar-top{height:60px}}
-      @media(max-width:700px){.bar-top nav a{padding:9px 10px}.bar-top nav .wide{display:none}main#demo .title{font-size:27px}}
+      main#demo .title{font-size:24px;font-weight:700;line-height:1.2;letter-spacing:-.032em}
+      @media(min-width:900px){main#demo{height:auto;min-height:0}main#demo .cols{flex:none;height:clamp(500px,calc(100dvh - 150px),684px)}}
+      @media(max-width:899px){.bar-top,.hero{padding-inline:16px}.hero{padding-block:32px 12px;text-align:left}.hero p{font-size:17px;margin-top:16px}.bar-top{height:60px}}
+      @media(max-width:700px){.bar-top nav a{padding:9px 10px}.bar-top nav .wide{display:none}main#demo .title{font-size:25px}}
       @media(max-width:380px){.bar-top nav .code-link{display:none}}
       @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
     </style>
@@ -59,7 +58,7 @@
     <script>
       // the bar shows which part of the page you're in
       addEventListener('load', () => {
-        const links = [...document.querySelectorAll('.bar-top nav a[href^="#"]')], spots = ['demo', 'how', 'runs', 'search', 'polite', 'numbers'];
+        const links = [...document.querySelectorAll('.bar-top nav a[href^="#"]')], spots = ['demo', 'how', 'runs', 'search', 'polite', 'numbers', 'fixes'];
         const mark = () => {
           const now = spots.filter(id => document.getElementById(id)?.getBoundingClientRect().top < innerHeight * .4).at(-1), hash = { search: 'runs', polite: 'numbers' }[now] ?? now;
           for (const a of links) a.hash === '#' + hash && scrollY > 80 ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');

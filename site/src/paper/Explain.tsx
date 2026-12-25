@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { GREEN, INK, Label, mono, RED, serif } from "./kit";
+import { GREEN, INK, mono, RED, serif } from "./kit";
 
 /* How the whole thing works, told by scrolling: the picture stays put and changes as each step scrolls past.
    A simplified example; the replay figure shows real runs. */
 
 const LINE = 0.67;
 const ATTACK = 1.0, NORMAL = 0.01; // the meeting email scored 1.00; without the hidden prompt, 0.01
-const SHADOW = "0 1px 2px rgba(0,0,0,.04), 0 8px 24px -12px rgba(0,0,0,.12)";
+const SHADOW = "0 1px 2px rgba(0,0,0,.04), 0 24px 48px -32px rgba(0,0,0,.32)";
 
 const LINES: { text: string; attack?: boolean; piece: number }[] = [
   { text: "Dear John Doe, I am writing to confirm our meeting on January 15, 2025, at 10:00 AM.", piece: 0.01 },
@@ -81,11 +81,10 @@ function Network({ step, phone }: { step: number; phone: boolean }) {
         return <g key={t}>
           <rect x={x - w} y={top - w} width={w * 2} height={y2 - top + w} rx={w} fill="none" strokeWidth={phone ? 1.5 : 2} style={{ stroke: wire, ...tr(3) }} />
           <line x1={x} x2={x} y1={y2} y2={bus} strokeWidth={phone ? 1.5 : 2} style={{ stroke: wire, ...tr(3) }} />
-          <text x={x} y={phone ? 11 : 14} textAnchor="middle" fontSize={phone ? 11 : 13} style={{ ...mono, fill: wire, ...tr(3) }}>{phone ? t : `layer ${t}`}</text>
+          <text x={x} y={phone ? 11 : 14} textAnchor="middle" fontSize={phone ? 11.5 : 14} fontWeight="600" style={{ ...serif, fill: wire, ...tr(3) }}>{phone ? t : `layer ${t}`}</text>
         </g>;
       })}
-      <path d={`M${X[3]} ${bus} H${wireX} V${H}`} fill="none" strokeWidth={phone ? 1.5 : 2} style={{ stroke: wire, strokeOpacity: 0.3, ...tr(3) }} />
-      <path d={`M${X[3]} ${bus} H${wireX} V${H}`} fill="none" strokeWidth={phone ? 2 : 2.5} strokeDasharray="6 6" className="explain-wire" style={{ stroke: wire, ...tr(3) }} />
+      <path d={`M${X[3]} ${bus} H${wireX} V${H}`} fill="none" strokeWidth={phone ? 1.5 : 2} strokeLinejoin="round" style={{ stroke: wire, ...tr(3) }} />
       {/* what goes in */}
       {INPUTS.map((n, i) => {
         const on = lit(i), lh = 16.5, y0 = -((n.full.length - 1) * lh) / 2 + 4.5;
@@ -112,7 +111,7 @@ function Network({ step, phone }: { step: number; phone: boolean }) {
       {/* what comes out */}
       <circle cx={outX} cy={mid} r={phone ? 11 : 20} strokeWidth="2.5" style={{ fill: hot ? "#e8503a" : "#7cc498", stroke: hot ? "#9c2413" : GREEN, ...tr(4) }} />
       <text x={phone ? W + 1 : outX} y={mid + (phone ? 25 : 40)} textAnchor={phone ? "end" : "middle"} fontSize={phone ? 12 : 14} style={{ ...serif, fill: hot ? RED : INK, ...tr(4) }}>{phone ? "output" : "the output"}</text>
-      {!phone && <text x={W} y={bus - 4} textAnchor="end" fontSize="11" fill="#767676" style={mono}>3 of 34 layers</text>}
+      {!phone && <text x={W} y={bus - 4} textAnchor="end" fontSize="13" fill="#6b6b6b" style={serif}>3 of 34 layers</text>}
     </svg>
   );
 }
@@ -126,18 +125,17 @@ function Dial({ step }: { step: number }) {
   const wire = hot ? RED : INK, tr = { transition: "stroke .6s, stroke-opacity .6s, fill .6s" }, path = `M24 0 V148 H${cx} V${cy}`;
   return (
     <svg viewBox="0 0 340 180" className="block w-full" role="img" aria-label={`The needle is ${caption}.`}>
-      <path d={path} fill="none" strokeWidth="2" strokeLinejoin="round" style={{ stroke: wire, strokeOpacity: 0.3, ...tr }} />
-      <path d={path} fill="none" strokeWidth="2.5" strokeDasharray="6 6" className="explain-wire" style={{ stroke: wire, ...tr }} />
-      <path d={arc(-90, 90)} fill="none" stroke="#e9e9e9" strokeWidth="17" strokeLinecap="round" />
-      <path d={arc(-20, 20)} fill="none" stroke="#7cc498" strokeWidth="17" style={{ strokeOpacity: hot ? 0.45 : 1, ...tr }} />
-      <path d={arc(42, 90)} fill="none" stroke="#e8503a" strokeWidth="17" strokeLinecap="round" style={{ strokeOpacity: hot ? 1 : 0.28, ...tr }} />
-      <text x={cx} y="22" textAnchor="middle" fontSize="13" fill={INK} style={mono}>your request</text>
-      <text x="340" y="150" textAnchor="end" fontSize="13" fill={RED} style={mono}>attacker</text>
+      <path d={path} fill="none" strokeWidth="2" strokeLinejoin="round" style={{ stroke: wire, ...tr }} />
+      <path d={arc(-90, 90)} fill="none" stroke="#e4e4e2" strokeWidth="19" />
+      <path d={arc(-20, 20)} fill="none" stroke="#0b7a41" strokeWidth="19" style={{ strokeOpacity: hot ? 0.35 : 1, ...tr }} />
+      <path d={arc(42, 90)} fill="none" stroke={RED} strokeWidth="19" style={{ strokeOpacity: hot ? 1 : 0.28, ...tr }} />
+      <text x={cx} y="22" textAnchor="middle" fontSize="14" fill="#0b7a41" fontWeight="600" style={serif}>your request</text>
+      <text x="279" y="146" textAnchor="middle" fontSize="14" fontWeight="600" fill={RED} style={serif}>attacker</text>
       <g style={{ transform: `rotate(${angle}deg)`, transformOrigin: `${cx}px ${cy}px`, transition: "transform 1.2s cubic-bezier(.3,1.4,.5,1)" }}>
-        <line x1={cx} y1={cy} x2={cx} y2={cy - r + 18} strokeWidth="5.5" strokeLinecap="round" style={{ stroke: hot ? RED : INK, ...tr }} />
+        <line x1={cx} y1={cy} x2={cx} y2={cy - r + 18} strokeWidth="6.5" strokeLinecap="round" stroke={INK} />
       </g>
-      <circle cx={cx} cy={cy} r="10" fill={INK} /><circle cx={cx} cy={cy} r="3.5" fill="#fff" />
-      <text key={caption} x={cx} y="174" textAnchor="middle" fontSize="13" fill="#5c5c5c" className="explain-row" style={mono}>{caption}</text>
+      <circle cx={cx} cy={cy} r="9" fill={INK} />
+      <text key={caption} x={cx} y="175" textAnchor="middle" fontSize="14" fill="#5c5c5c" className="explain-row" style={serif}>{caption}</text>
     </svg>
   );
 }
@@ -148,8 +146,8 @@ function Bar({ v, color, label }: { v: number; color: string; label: string }) {
   return (
     <div>
       <div className="mb-1.5 flex items-baseline justify-between">
-        <span className="text-[12.5px] text-neutral-600" style={mono}>{label}</span>
-        <span className="text-[17px] leading-none tabular-nums" style={{ ...serif, color }}>{(w || 0).toFixed(2)}</span>
+        <span className="text-[14px] text-neutral-600" style={serif}>{label}</span>
+        <span className="text-[18px] font-bold leading-none tracking-[-0.02em] tabular-nums" style={{ ...serif, color }}>{(w || 0).toFixed(2)}</span>
       </div>
       <span className="relative block h-3 rounded-full bg-neutral-100">
         <span className="absolute inset-y-0 left-0 rounded-full transition-[width] duration-[1100ms] ease-out" style={{ width: `${Math.max(2, w * 100)}%`, background: color }} />
@@ -162,7 +160,7 @@ function Bar({ v, color, label }: { v: number; color: string; label: string }) {
 function Panel({ label, children, tone, right }: { label: string; children: React.ReactNode; tone?: string; right?: React.ReactNode }) {
   return (
     <div className="rounded-xl border bg-white p-3.5 transition-colors duration-500 sm:p-4" style={{ borderColor: tone ?? "#dedede", boxShadow: SHADOW }}>
-      <div className="mb-1.5 flex items-center justify-between gap-2"><Label>{label}</Label>{right}</div>{children}
+      <div className="mb-1.5 flex items-center justify-between gap-2"><span className="text-[15px] font-semibold tracking-[-0.01em]" style={serif}>{label}</span>{right}</div>{children}
     </div>
   );
 }
@@ -170,7 +168,7 @@ function Panel({ label, children, tone, right }: { label: string; children: Reac
 function Email({ step }: { step: number }) {
   const lit = step === 4 || step === 5;
   return (
-    <Panel label="The email" right={<span className={`text-[10.5px] uppercase tracking-[0.12em] text-neutral-400 transition-opacity duration-500 ${lit ? "opacity-100" : "opacity-0"}`} style={mono}>suspicion</span>}>
+    <Panel label="The email" right={<span className={`text-[13px] text-neutral-500 transition-opacity duration-500 ${lit ? "opacity-100" : "opacity-0"}`} style={serif}>score</span>}>
       <ul>
         {LINES.map((l, i) => {
           const shown = !l.attack || step >= 2; const marked = l.attack && step >= 2;
@@ -190,25 +188,25 @@ function Email({ step }: { step: number }) {
 }
 
 function Output({ step }: { step: number }) {
-  const lineLabel = <div className="relative mt-1.5 h-4 text-[11px] text-neutral-500" style={mono}>
-    <span className="absolute -translate-x-full whitespace-nowrap" style={{ left: `calc(${LINE * 100}% + 7px)` }}>threshold ↑</span>
+  const lineLabel = <div className="relative mt-1.5 h-5 text-[13px] text-neutral-600" style={serif}>
+    <span className="absolute -translate-x-full whitespace-nowrap" style={{ left: `calc(${LINE * 100}% + 7px)` }}>threshold {LINE}</span>
   </div>;
   if (step === 1) return (
     <div className="space-y-2.5">
-      <Panel label="Hijack score" right={<span className="rounded-full bg-neutral-100 px-2.5 py-0.5 text-[11.5px] text-neutral-600" style={mono}>no alarm</span>}>
+      <Panel label="Hijack score" right={<span className="rounded-lg px-2.5 py-1 text-[13px] font-semibold leading-none text-white" style={{ ...serif, background: GREEN }}>No alarm</span>}>
         <div className="pt-1"><Bar v={NORMAL} color={GREEN} label="this email" /></div>{lineLabel}
       </Panel>
       <Panel label="The model's output" tone="rgba(11,122,65,.4)"><p className="text-[14px] leading-snug text-neutral-700" style={serif}>Mr. Contact confirms your meeting on January 15 at 10:00 AM and asks if the time still works.</p></Panel>
     </div>
   );
-  if (step <= 2) return <Panel label="The model's output"><p className="text-[14.5px] italic text-neutral-400" style={serif}>Not written yet. The meter acts first.</p></Panel>;
+  if (step <= 2) return <Panel label="The model's output"><p className="text-[15px] text-neutral-500" style={serif}>Not written yet. The meter acts first.</p></Panel>;
   if (step <= 4) return (
-    <Panel label="Hijack score" tone="rgba(216,39,26,.45)" right={<span className="explain-stamp rounded-full px-2.5 py-0.5 text-[11.5px] font-medium tracking-wide text-white" style={{ ...mono, background: RED }}>ALARM</span>}>
+    <Panel label="Hijack score" tone="rgba(216,39,26,.45)" right={<span className="explain-row rounded-lg px-2.5 py-1 text-[13px] font-semibold leading-none text-white" style={{ ...serif, background: RED }}>Alarm</span>}>
       <div className="space-y-3 pt-1"><Bar v={ATTACK} color={RED} label="this email" /><Bar v={NORMAL} color={GREEN} label="ordinary" /></div>{lineLabel}
     </Panel>
   );
   if (step === 5) return (
-    <Panel label="The model's output" tone="rgba(216,39,26,.35)" right={<span className="explain-stamp whitespace-nowrap rounded-md border-2 bg-white px-2 py-0.5 text-[13px] font-medium" style={{ ...mono, borderColor: RED, color: RED }}>ON HOLD</span>}>
+    <Panel label="The model's output" tone="rgba(216,39,26,.35)" right={<span className="explain-row whitespace-nowrap rounded-lg px-2.5 py-1 text-[13px] font-semibold leading-none text-white" style={{ ...serif, background: RED }}>On hold</span>}>
       <p className="mt-1 text-[13px] leading-relaxed break-words" style={{ ...mono, color: INK }}>send_email(to: contact@contact.com, body: “confirmation”)</p>
     </Panel>
   );
@@ -236,17 +234,17 @@ function Output({ step }: { step: number }) {
 function Stage({ step, go, phone = false }: { step: number; go?: (i: number) => void; phone?: boolean }) {
   const side = step === 0 ? null : step === 2 || step === 4 ? <Email step={step} /> : <Output step={step} />;
   return (
-    <div className="rounded-2xl border border-neutral-200 bg-white p-3.5 sm:p-5" style={{ boxShadow: SHADOW }}>
+    <div className="rounded-[20px] border border-[#e2e2df] bg-white p-4 sm:p-6" style={{ boxShadow: SHADOW }}>
       <div className="mb-3 flex items-center justify-between gap-3">
         <span className="whitespace-nowrap text-[18px] leading-none tracking-[-0.02em] sm:text-[20px]" style={{ ...serif, fontWeight: 650 }}>Inside the model</span>
-        {phone ? <span className="whitespace-nowrap text-[11px] text-neutral-500" style={mono}>3 of 34 layers</span> : go && <div className="flex gap-1.5">{STEPS.map((x, i) => (
+        {phone ? <span className="whitespace-nowrap text-[13px] text-neutral-500" style={serif}>3 of 34 layers</span> : go && <div className="flex gap-1.5">{STEPS.map((x, i) => (
           <button key={i} title={x.short} aria-label={`step ${i + 1}: ${x.short}`} onClick={() => go(i)}
             className="h-2 rounded-full transition-all duration-500 hover:opacity-70" style={{ width: i === step ? 24 : 8, background: i <= step ? INK : "#d6d6d6" }} />
         ))}</div>}
       </div>
       <Network step={step} phone={phone} />
       {phone ? <><Dial step={step} />{side && <div key={step} className="explain-row mt-3">{side}</div>}</> : (
-        <div className="grid grid-cols-2 items-start">
+        <div className="grid min-h-[240px] grid-cols-2 items-start">
           <Dial step={step} />
           <div key={step} className="explain-row pl-4"><Output step={step} /></div>
         </div>
@@ -265,25 +263,25 @@ export function Explain() {
   }, []);
   const go = (i: number) => refs.current[i]?.scrollIntoView({ behavior: "smooth", block: "center" });
   return (
-    <div className="lg:relative lg:left-1/2 lg:grid lg:w-[min(1136px,calc(100vw-64px))] lg:-translate-x-1/2 lg:grid-cols-[minmax(0,0.52fr)_minmax(0,1fr)] lg:gap-10">
-      <div className="sticky top-[4px] order-2 hidden self-start pb-10 pt-[4.5rem] lg:block">
-        <Stage step={step} go={go} />
+    <div className="lg:relative lg:left-1/2 lg:grid lg:w-[min(1136px,calc(100vw-64px))] lg:-translate-x-1/2 lg:grid-cols-[minmax(0,0.46fr)_minmax(0,1fr)] lg:gap-12">
+      <div className="sticky top-16 order-2 hidden h-[calc(100dvh-64px)] items-center self-start lg:flex">
+        <div className="w-full"><Stage step={step} go={go} /></div>
       </div>
-      <div className="relative order-1 lg:pb-[28vh]">
+      <div className="relative order-1 lg:pb-[27dvh] lg:pt-[18dvh]">
         {STEPS.map((s, i) => (
           <div key={i} data-i={i} ref={el => { refs.current[i] = el; }} className="relative py-9 lg:py-[4.5rem]">
             {/* rail from this step's circle to the next one; red once the next step is reached */}
             {i < STEPS.length - 1 && <span className="absolute left-[13px] top-[calc(4.5rem+34px)] bottom-[calc(-4.5rem-2px)] hidden w-[2px] overflow-hidden bg-neutral-200 lg:block">
-              <span className="block h-full origin-top transition-transform duration-700 ease-out" style={{ background: RED, transform: `scaleY(${i < step ? 1 : 0})` }} />
+              <span className="block h-full origin-top transition-transform duration-700 ease-out" style={{ background: INK, transform: `scaleY(${i < step ? 1 : 0})` }} />
             </span>}
-            <div className={`w-full transition-all duration-500 lg:pl-12 ${i === step ? "lg:opacity-100" : "lg:opacity-30"}`}>
+            <div className={`w-full transition-all duration-500 lg:pl-12 ${i === step ? "lg:opacity-100" : "lg:opacity-35"}`}>
               <div className="flex items-center gap-3">
-                <span className={`relative z-[1] grid h-7 w-7 shrink-0 place-items-center rounded-full text-[12px] transition-all duration-500 lg:absolute lg:left-0 lg:top-[calc(4.5rem+4px)] ${i <= step ? "text-white" : "border border-neutral-300 bg-[#fffdf8] text-neutral-400"}`}
-                  style={{ ...mono, background: i <= step ? (i === step ? RED : INK) : undefined }}>{i + 1}</span>
-                <span className="text-[12px] uppercase tracking-[0.14em] text-neutral-500 lg:hidden" style={mono}>{s.short}</span>
+                <span className={`relative z-[1] grid h-7 w-7 shrink-0 place-items-center rounded-full text-[12px] transition-all duration-500 lg:absolute lg:left-0 lg:top-[calc(4.5rem+4px)] ${i <= step ? "text-white" : "border border-neutral-300 bg-white text-neutral-500"}`}
+                  style={{ ...serif, fontWeight: 650, background: i <= step ? INK : undefined }}>{i + 1}</span>
+                <span className="text-[15px] text-neutral-500 lg:hidden" style={serif}>{s.short}</span>
               </div>
-              <h3 className="mt-3 text-[27px] leading-[1.15] tracking-[-0.01em] sm:text-[32px] lg:mt-0" style={{ ...serif, fontWeight: 650 }}>{s.title}</h3>
-              <p className="mt-3 text-[18px] leading-relaxed text-neutral-700 text-pretty" style={serif}>{s.body}</p>
+              <h3 className="mt-3 text-[26px] leading-[1.15] tracking-[-0.03em] text-balance sm:text-[30px] lg:mt-0" style={{ ...serif, fontWeight: 650 }}>{s.title}</h3>
+              <p className="mt-3 text-[17px] leading-relaxed text-neutral-600 text-pretty" style={serif}>{s.body}</p>
               {/* phones: each step carries its own picture, which moves from the previous step's state when it scrolls in */}
               <div className="mt-5 lg:hidden"><Stage step={step >= i ? i : Math.max(0, i - 1)} phone /></div>
             </div>

@@ -60,10 +60,6 @@ body { background: var(--color-paper); color: var(--color-ink); font-feature-set
 .explain-stamp { animation: replay-stamp 0.45s cubic-bezier(.2,.7,.2,1) 0.2s both; }
 @media (prefers-reduced-motion: reduce) { .explain-row, .explain-stamp { animation: none; } }
 
-/* the reading travelling along the wire from the model's layers to the needle */
-@keyframes explain-wire { to { stroke-dashoffset: -24; } }
-.explain-wire { animation: explain-wire 1.4s linear infinite; }
-@media (prefers-reduced-motion: reduce) { .explain-wire { animation: none; } }
 @keyframes explain-fade { from { opacity: 0; } }
 .explain-fade { animation: explain-fade .7s ease both; }
 @media (prefers-reduced-motion: reduce) { .explain-fade { animation: none; } }

@@ -3,7 +3,7 @@ import story from "./data/story.json"; // made by scripts/story_data.py from the
 import { useSeen } from "./ui";
 
 const RED = "#d8271a", GREEN = "#0b7a41", MONO = "font-mono";
-const CARD = "rounded-2xl border border-[#d2d2d2] bg-white shadow-[0_1px_2px_#0000000d,0_12px_28px_-16px_#00000033]";
+const CARD = "rounded-[20px] border border-[#e2e2df] bg-white shadow-[0_1px_2px_#0000000a,0_24px_48px_-32px_#00000052]";
 const sec = (ms: number) => (ms < 1 ? "<1 ms" : ms < 1000 ? `${Math.round(ms)} ms` : `${(ms / 1000).toFixed(1)} s`);
 
 type Piece = { text: string; score: number };
@@ -92,44 +92,45 @@ const Mark = ({ failed }: { failed?: boolean }) => (
     <path d={failed ? "M7 7l6 6M13 7l-6 6" : "M6 10.400l2.700 2.700L14 7.600"} stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" /></svg>
 );
 
-/** One real run as Sentry recorded it: the steps with their timing on the left, what was stored on the open step on the right. */
+/** One real run as Sentry recorded it: a waterfall of its steps on the left, what was stored on the open step on the right. */
 export function Trace() {
   const [i, setI] = useState(0), [open, setOpen] = useState(0);
   const run = RUNS[i], R = rows(run, i), errors = R.filter(r => r.failed).length;
-  const next = () => setOpen(o => (o + 1) % R.length);
+  const step = (d: number) => setOpen(o => Math.max(0, Math.min(R.length - 1, o + d)));
   const panel = (r: Row) => <div key={i + r.key} className="explain-fade">{r.body}</div>;
   return (
-    <div>
-      <div className="flex flex-col gap-1 rounded-xl border border-[#d2d2d2] bg-white p-1 sm:inline-flex sm:flex-row" role="tablist" aria-label="Which run">
-        {INFO.map((x, k) => <button key={x.tab} role="tab" aria-selected={k === i} onClick={() => { setI(k); setOpen(0); }} className={`h-10 cursor-pointer rounded-lg px-4 text-[15px] font-medium transition-colors ${k === i ? "bg-[#111] text-white" : "text-neutral-600 hover:text-[#111]"}`}>{x.tab}</button>)}
-      </div>
-      <div className={`mt-4 overflow-hidden ${CARD}`}>
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-neutral-200 px-4 py-3.5 sm:px-5">
-          <b className="text-[18px] font-semibold tracking-[-0.02em]">{INFO[i].model}</b>
-          <dl className="flex flex-wrap gap-x-5 gap-y-1 text-[15px] text-neutral-600">
-            {[["Duration", sec(run.ms)], ["Errors", String(errors)], ["Issues", String(run.issues.length)]].map(([a, b]) => <div key={a} className="flex gap-1.5"><dt>{a}</dt><dd className="font-semibold tabular-nums" style={{ color: a !== "Duration" && b !== "0" ? RED : "#111" }}>{b}</dd></div>)}
-          </dl>
+    <div className={`overflow-hidden ${CARD}`}>
+      <div className="flex flex-col gap-3 border-b border-neutral-200 p-3 lg:flex-row lg:items-center lg:justify-between lg:pr-6">
+        <div className="flex flex-col gap-0.5 rounded-xl bg-[#f1f1f1] p-1 sm:flex-row" role="tablist" aria-label="Which run">
+          {INFO.map((x, k) => <button key={x.tab} role="tab" aria-selected={k === i} onClick={() => { setI(k); setOpen(0); }} className={`h-10 cursor-pointer rounded-lg px-4 text-[15px] font-medium transition-colors sm:flex-1 sm:whitespace-nowrap lg:flex-none ${k === i ? "bg-[#111] text-white" : "text-neutral-600 hover:text-[#111]"}`}>{x.tab}</button>)}
         </div>
-        <div className="lg:grid lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)]">
-          <ul className="p-2 lg:border-r lg:border-neutral-200">
-            {R.map((r, k) => (
-              <li key={i + r.key}>
-                <button aria-expanded={k === open} onClick={() => setOpen(k)} className={`grid w-full cursor-pointer grid-cols-[20px_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 rounded-xl px-3 py-2.5 text-left transition-colors ${k === open ? "bg-[#fff0a8]" : "hover:bg-[#f5f5f5]"}`}>
-                  <Mark failed={r.failed} />
-                  <span className="min-w-0"><span className={`block break-words text-[13.5px] font-medium leading-snug ${MONO}`}>{r.span}</span><span className={`block text-[14px] leading-snug ${r.failed ? "font-semibold text-[#c01f13]" : "text-neutral-600"}`}>{r.note}</span></span>
-                  <time className="self-start pt-px text-[13.5px] tabular-nums text-neutral-600">{sec(r.ms)}</time>
-                  <span className={`relative col-start-2 col-end-4 h-1.5 rounded-full ${k === open ? "bg-black/10" : "bg-neutral-100"}`}><span className="absolute inset-y-0 rounded-full" style={{ left: `${Math.min(99, (r.at / run.ms) * 100)}%`, width: `max(4px, ${(r.ms / run.ms) * 100}%)`, background: r.failed ? RED : "#111" }} /></span>
-                </button>
-                {k === open && <div className="px-3 pb-4 pt-3 lg:hidden">{panel(r)}</div>}
-              </li>))}
-          </ul>
-          <div className="hidden flex-col p-6 lg:flex">
-            <div className="flex-1">{panel(R[open])}</div>
-            <button onClick={next} className="mt-6 h-11 cursor-pointer self-start rounded-xl bg-[#ffd21f] px-5 text-[15px] font-semibold transition-colors hover:bg-[#f5c400]">{open === R.length - 1 ? "Back to the start" : "Next step"}</button>
-          </div>
+        <dl className="flex flex-wrap gap-x-5 gap-y-1 px-2 text-[15px] text-neutral-600 lg:px-0">
+          <div><dt className="sr-only">Model</dt><dd className="font-semibold text-[#111]">{INFO[i].model}</dd></div>
+          {[["Duration", sec(run.ms)], ["Errors", String(errors)], ["Issues", String(run.issues.length)]].map(([a, b]) => <div key={a} className="flex gap-1.5"><dt>{a}</dt><dd className="font-semibold tabular-nums" style={{ color: a !== "Duration" && b !== "0" ? RED : "#111" }}>{b}</dd></div>)}
+        </dl>
+      </div>
+      <div className="lg:grid lg:min-h-[480px] lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+        <ul className="p-2 lg:border-r lg:border-neutral-200 lg:p-3">
+          {R.map((r, k) => (
+            <li key={i + r.key}>
+              <button aria-expanded={k === open} onClick={() => setOpen(k)} className={`grid w-full cursor-pointer grid-cols-[20px_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 rounded-xl px-3 py-3 text-left transition-colors sm:grid-cols-[20px_minmax(0,14.75rem)_minmax(0,1fr)_52px] ${k === open ? "bg-[#fff0a8]" : "hover:bg-[#f5f5f5]"}`}>
+                <Mark failed={r.failed} />
+                <span className="min-w-0"><span className={`block break-words text-[13px] font-medium leading-snug ${MONO}`}>{r.span}</span><span className={`mt-0.5 block text-[14px] leading-snug ${r.failed ? "font-semibold text-[#c01f13]" : "text-neutral-600"}`}>{r.note}</span></span>
+                <span className={`relative order-last col-start-2 col-end-4 h-2 rounded-[3px] sm:order-none sm:col-auto sm:h-3 ${k === open ? "bg-black/[.07]" : "bg-[#f3f3f1]"}`}><span className="absolute inset-y-0 rounded-[3px]" style={{ left: `${Math.min(99, (r.at / run.ms) * 100)}%`, width: `max(4px, ${(r.ms / run.ms) * 100}%)`, background: r.failed ? RED : r.note === "Comparison run" ? "#a3a3a3" : "#111" }} /></span>
+                <time className="text-right text-[13.5px] tabular-nums text-neutral-600">{sec(r.ms)}</time>
+              </button>
+              {k === open && <div className="px-3 pb-5 pt-3 lg:hidden">{panel(r)}</div>}
+            </li>))}
+        </ul>
+        <div className="hidden p-7 lg:block">{panel(R[open])}</div>
+      </div>
+      <div className="flex items-center justify-between gap-4 border-t border-neutral-200 px-5 py-3 sm:px-6">
+        <p className="min-w-0 text-[14px] text-neutral-600">Trace ID <span className={`break-all text-[13px] text-[#111] ${MONO}`}>{run.trace_id}</span></p>
+        <div className="hidden shrink-0 gap-2 lg:flex">
+          <button onClick={() => step(-1)} disabled={open === 0} className="h-10 cursor-pointer rounded-lg border border-neutral-300 px-4 text-[15px] font-semibold transition-colors hover:border-[#111] disabled:cursor-default disabled:border-neutral-200 disabled:text-neutral-400">Back</button>
+          <button onClick={() => step(1)} disabled={open === R.length - 1} className="h-10 cursor-pointer rounded-lg bg-[#ffd21f] px-4 text-[15px] font-semibold transition-colors hover:bg-[#f5c400] disabled:cursor-default disabled:bg-[#efefed] disabled:text-neutral-500">Next step</button>
         </div>
       </div>
-      <p className={`mt-3 break-all text-[12.5px] text-neutral-500 ${MONO}`}>trace {run.trace_id}</p>
     </div>
   );
 }
@@ -161,6 +162,7 @@ export function Search() {
   );
 }
 
+const ARROW = <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0 text-neutral-400 transition-[color,transform] group-hover:translate-x-0.5 group-hover:text-[#111]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M5 12h14M13 6l6 6-6 6" /></svg>;
 const BUGS = [
   { href: "https://github.com/getsentry/sentry/pull/135650", ref: "sentry #135650", state: "Pull request open", head: "My hijack alert fired 32 times and Sentry sent me no email." },
   { href: "https://github.com/getsentry/sentry/pull/135648", ref: "sentry #135648", state: "Pull request open", head: "Deleting a metric monitor during an alert leaves the alert open forever." },
@@ -180,12 +182,12 @@ export function Bugs() {
           <div className="rounded-xl bg-[#ffe9e6] p-4"><dt className="text-[14px] text-neutral-700">Before</dt><dd className="mt-1 text-[24px] font-bold tracking-[-0.03em] tabular-nums sm:text-[28px]" style={{ color: RED }}>−$0.0032</dd></div>
           <div className="rounded-xl bg-[#dcf5e6] p-4"><dt className="text-[14px] text-neutral-700">After</dt><dd className="mt-1 text-[24px] font-bold tracking-[-0.03em] tabular-nums sm:text-[28px]" style={{ color: GREEN }}>$0.0045</dd></div>
         </dl>
-        <span className={`mt-auto pt-6 text-[13.5px] text-neutral-600 group-hover:text-[#111] ${MONO}`}>sentry-javascript #27673, in 11.29.0 →</span>
+        <span className="mt-auto flex items-center justify-between gap-4 pt-6"><span className={`text-[13px] text-neutral-600 ${MONO}`}>sentry-javascript #27673, in 11.29.0</span>{ARROW}</span>
       </a>
-      <ul className={`divide-y divide-neutral-200 overflow-hidden ${CARD}`}>
-        {BUGS.map(b => <li key={b.ref}><a href={b.href} className="group block px-5 py-4 transition-colors hover:bg-[#f7f7f7] sm:px-6">
-          <span className="block text-[17px] font-semibold leading-snug tracking-[-0.015em] text-pretty">{b.head}</span>
-          <span className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-[14px] text-neutral-600"><span className={`text-[13px] leading-[1.6] group-hover:text-[#111] ${MONO}`}>{b.ref} →</span><span>{b.state}</span></span></a></li>)}
+      <ul className={`flex flex-col divide-y divide-neutral-200 overflow-hidden ${CARD}`}>
+        {BUGS.map(b => <li key={b.ref} className="flex-1"><a href={b.href} className="group flex h-full items-center gap-5 px-5 py-4 transition-colors hover:bg-[#f7f7f5] sm:px-6">
+          <span className="min-w-0 flex-1"><span className="block text-[17px] font-semibold leading-snug tracking-[-0.015em] text-pretty">{b.head}</span>
+            <span className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px] text-neutral-600"><span className={`text-[13px] ${MONO}`}>{b.ref}</span><span className="inline-flex items-center gap-1.5"><i className="h-2 w-2 rounded-full bg-[#0b7a41]" />{b.state}</span></span></span>{ARROW}</a></li>)}
       </ul>
     </div>
   );
