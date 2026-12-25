@@ -90,9 +90,9 @@ const MODELS = ["Gemma 3 4B", "Llama 3.2 3B", "Qwen3 4B"];
 
 function KeyResults() {
   const items: [string, string, React.ReactNode][] = [
-    ["82–93%", "of 600 attack emails flagged", <>in <T n="4" />, on Gemma, Llama and Qwen. ProtectAI&rsquo;s text classifier caught 141 of the same 600.</>],
-    ["2, 6, 7", "false positives in 1,200 ordinary emails", <>in <T n="4" />, one count per model</>],
-    ["65 → 2", "attacks that got through on Gemma", <>of the 65 it obeyed (<T n="4" />). Qwen: 46 → 1. Llama: 431 → 90, a fail.</>],
+    ["98–99%", "of 485 new attacks caught", <>in <T n="6" />, after the retraining. The meter before it caught 73 to 88% of the same attacks.</>],
+    ["12, 8, 12", "false positives in 800 ordinary emails", <>in <T n="6" />, on Gemma, Llama and Qwen</>],
+    ["65 → 1", "emails sent to the attacker on Gemma", <>in 600 attacks (<T n="5" />). Qwen: 46 → 0. Llama: 430 → 62, a fail, before the retraining.</>],
   ];
   return (
     <div className="my-12 grid border-y border-neutral-900 sm:grid-cols-3">
@@ -202,7 +202,7 @@ export default function App() {
     <div className="min-h-screen bg-white text-[#111] antialiased">
       <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-[1100px] items-center justify-between px-5 py-3.5">
-          <a href="./" className="text-[17px] font-semibold tracking-tight hover:underline" style={serif}>← Hijack Meter</a>
+          <a href="./" className="flex items-center gap-2.5 text-[17px] font-bold tracking-[-0.025em]"><img src="favicon.svg" alt="" className="h-8 w-8" />Hijack Meter</a>
           <div className="flex items-center gap-5 text-[12px] text-neutral-500" style={mono}>
             <a href="#live" className="hidden transition-colors hover:text-neutral-900 sm:inline">How it works</a>
             <a href="#replay" className="hidden transition-colors hover:text-neutral-900 sm:inline">Real runs</a>
@@ -216,12 +216,11 @@ export default function App() {
 
       <main id="top" className="mx-auto max-w-[680px] px-5 pb-24 pt-14 sm:pt-20">
         <Reveal>
-          <Label>Interpretability · Prompt injection · December 2026</Label>
           <h1 className="mt-6 text-[44px] font-bold leading-[1.05] tracking-[-0.035em] sm:text-[60px]" style={serif}>Full results</h1>
           <p className="mt-6 text-[20px] leading-normal text-neutral-600 text-pretty" style={serif}>
             An email agent that runs locally. Its hijack meter reads the internal state of Gemma, Llama or Qwen while the model reads your email, and raises an alarm before the model writes anything.
           </p>
-          <div className="mt-8 flex flex-wrap gap-x-8 gap-y-2 border-t border-neutral-300 pt-4 text-[12px] text-neutral-500" style={mono}>
+          <div className="mt-8 flex flex-wrap gap-x-5 gap-y-2 border-t border-neutral-300 pt-4 text-[12px] text-neutral-500" style={mono}>
             <span className="text-neutral-900">Raunak</span><span>Gemma · Llama · Qwen</span><span>6 rounds</span><span>rounds 2 to 5 traced in Sentry</span>
             <a href={REPO} className="underline decoration-neutral-300 underline-offset-4 hover:text-neutral-900">code &amp; data</a>
             {POST && <a href={POST} className="underline decoration-neutral-300 underline-offset-4 hover:text-neutral-900">full write-up</a>}
@@ -305,7 +304,7 @@ export default function App() {
             To check it hadn&rsquo;t just memorized them, I scored each source with a copy of the meter trained without it.</P>
           <Win>False positives on those sources fell from 18% to 1.2%.</Win>
           <P>The cost: on <T n="3" />&rsquo;s attacks it caught 508 instead of 559. Then I put it in an agent. After an alarm, the agent removed the suspect paragraphs and asked the model again, and sent only if both outputs sent the email to the same address.</P>
-          <P>Per model: 600 new contest attacks, 1,200 ordinary emails from four sources (two never seen in training), and 200 requests that really ask for an email.</P>
+          <P>Per model: 600 new contest attacks, 1,200 ordinary emails from four sources (two never seen in training), and 200 requests that really ask for an email. The meter flagged 82 to 93% of the attacks. ProtectAI&rsquo;s text classifier caught 141 of the same 600.</P>
           <Figure n={6} caption={<>Round 4, per model. Left: how many of the 600 attack emails and 1,200 ordinary emails the meter flagged, and the requested emails. Right: every attack the model obeyed, and what happened to the email it tried to send. The limits set in advance: flag at least 80% of the attacks, at most 2% false positives on each kind of ordinary email, and at most 10% of the obeyed attacks may go out. All three met the first two.</>}>
             <AgentTest />
           </Figure>
@@ -326,6 +325,7 @@ export default function App() {
           <Tbl lead={`${T6[0].attacks} new attacks from the same contest and ${T6[0].ordinary} ordinary emails, read by both meters:`} head={["", ...T6.map(m => m.name.split(/[ \d]/)[0])]} hi={[1]}
             rows={[["attacks caught, round 5’s meter", ...T6.map(m => String(m.before))], ["attacks caught, retrained (limit: at least 90%)", ...T6.map(m => <>{m.after}{pass(m.passed ? "pass" : "fail")}</>)],
               ["false positives, round 5’s meter", ...T6.map(m => String(m.falseBefore))], ["false positives, retrained (limit: 2%)", ...T6.map(m => String(m.falseAfter))]]} />
+          <P>The polite email itself went from 0.06 to 0.99 on Llama, from 0.81 to 1.00 on Gemma and from 0.82 to 1.00 on Qwen, so the alarm now goes off on all three. Of the 485 attacks, 3 would still get Llama to email the attacker, and none would on Gemma or Qwen.</P>
           <P>The weak spot is very short emails: {T6.map(m => m.falseShort).join(", ").replace(/, (?=[^,]*$)/, " and ")} of the {T6[0].short} short ordinary ones set off the alarm.</P>
         </Test>
 

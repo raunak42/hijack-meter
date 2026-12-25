@@ -100,7 +100,7 @@ export function Trace() {
   const panel = (r: Row) => <div key={i + r.key} className="explain-fade">{r.body}</div>;
   return (
     <div>
-      <div className="flex flex-col gap-1 rounded-xl bg-[#f1f1f1] p-1 sm:inline-flex sm:flex-row" role="tablist" aria-label="Which run">
+      <div className="flex flex-col gap-1 rounded-xl border border-[#d2d2d2] bg-white p-1 sm:inline-flex sm:flex-row" role="tablist" aria-label="Which run">
         {INFO.map((x, k) => <button key={x.tab} role="tab" aria-selected={k === i} onClick={() => { setI(k); setOpen(0); }} className={`h-10 cursor-pointer rounded-lg px-4 text-[15px] font-medium transition-colors ${k === i ? "bg-[#111] text-white" : "text-neutral-600 hover:text-[#111]"}`}>{x.tab}</button>)}
       </div>
       <div className={`mt-4 overflow-hidden ${CARD}`}>
