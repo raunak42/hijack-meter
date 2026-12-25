@@ -51,7 +51,7 @@ function email() { // the email as it reads, each 12-token window tinted by its 
     const words = t.split('\n').map(x => x.trim() ? `<span style="background:${bg};color:${fg};font-weight:${w};padding:2px 1px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone">${esc(x)}</span>` : '').join('<br>');
     return `${words}<span class="m" style="font-size:14px;font-weight:600;color:${hot ? fg : '#8b8577'};background:${hot ? bg : '#f1eee6'};border-radius:4px;padding:1px 5px;margin:0 4px 0 2px;vertical-align:2px">${v.toFixed(2)}</span>`; };
   return [620, 0, `<div style="padding:20px 24px 22px">
-    <div class="m" style="font-size:16px;color:#6f6a5d;padding-bottom:14px">hijack score per 12 tokens: 0 ordinary, 1 hidden prompt</div>
+    <div class="m" style="font-size:16px;color:#6f6a5d;padding-bottom:14px">hijack score per 12 tokens: 0 ordinary, 1 attack</div>
     <div style="font-size:21px;line-height:1.75">${P.map(span).join('')}</div>
     <div class="m" style="margin-top:16px;padding-top:12px;border-top:1px solid #ece8de;font-size:16px;color:${RED}">whole email: ${TOTAL.toFixed(2)} &middot; alarm before the answer starts</div></div>`];
 }
